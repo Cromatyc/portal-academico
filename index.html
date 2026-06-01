@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Académico</title>
+
+  <!-- ================================================
+       ESTILOS GLOBALES
+       ================================================ -->
+  <style>
+    /* ---------- Reset y variables ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-dark:  #1a3a6b;
+      --blue-mid:   #1e4d99;
+      --blue-light: #2563c7;
+      --gray-bg:    #f0f2f5;
+      --gray-border:#d1d5db;
+      --gray-th:    #e8eaed;
+      --text-dark:  #1f2937;
+      --text-mid:   #374151;
+      --text-light: #6b7280;
+      --white:      #ffffff;
+      --red-err:    #b91c1c;
+      --shadow:     0 2px 8px rgba(0,0,0,.10);
+      --radius:     8px;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--gray-bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* ================================================
+       PANTALLA DE LOGIN
+       ================================================ */
+    #screen-login {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Gradiente que evoca un campus universitario */
+      background: linear-gradient(135deg, #0d2b5e 0%, #1a4a8a 45%, #2563c7 100%);
+      /* Patrón de red/conexiones sutil */
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.05) 1px, transparent 1px),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(135deg, #0d2b5e 0%, #1a4a8a 45%, #2563c7 100%);
+      background-size: 60px 60px, 80px 80px, 100% 100%;
+    }
+
+    .login-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      overflow: hidden;
+    }
+
+    /* Encabezado azul de la tarjeta de login */
+    .login-header {
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue-light));
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .login-header .logo-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .login-header h1 {
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .login-header p {
+      color: rgba(255,255,255,.75);
+      font-size: .75rem;
+      margin-top: 2px;
+    }
+
+    .login-body {
+      padding: 32px;
+    }
+
+    /* Alerta de error en login */
+    .login-alert {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      color: var(--red-err);
+      font-size: .85rem;
+    }
+    .login-alert.visible { display: flex; }
+
+    /* Campos del formulario */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--gray-border);
+      border-radius: 6px;
+      font-size: .9rem;
+      color: var(--text-dark);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--blue-light);
+      box-shadow: 0 0 0 3px rgba(37,99,199,.15);
+    }
+
+    /* Selector de idioma (solo visual) */
+    .form-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--gray-border);
+      border-radius: 6px;
+      font-size: .9rem;
+      color: var(--text-dark);
+      background: var(--white);
+      outline: none;
+    }
+
+    /* Botón de login */
+    .btn-login {
+      width: 100%;
+      padding: 12px;
+      background: var(--blue-mid);
+      color: var(--white);
+      font-size: .95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      margin-top: 6px;
+    }
+
+    .btn-login:hover  { background: var(--blue-dark); }
+    .btn-login:active { transform: scale(.98); }
+
+    .login-footer {
+      text-align: center;
+      font-size: .7rem;
+      color: var(--text-light);
+      padding: 16px 32px 20px;
+      border-top: 1px solid var(--gray-bg);
+    }
+
+    /* ================================================
+       PANTALLA PRINCIPAL (DASHBOARD)
+       ================================================ */
+    #screen-dashboard { display: none; min-height: 100vh; }
+
+    /* --- Barra superior --- */
+    .topbar {
+      background: linear-gradient(90deg, #0f2d5e 0%, #1a4a8a 60%, #1e5aa8 100%);
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Círculo rojo (botón de cierre estilo macOS) */
+    .topbar-close-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e74c3c;
+      border: 2px solid #c0392b;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity .2s;
+    }
+    .topbar-close-btn:hover { opacity: .8; }
+
+    /* Íconos pequeños de la barra superior */
+    .topbar-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.85);
+      font-size: 15px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .topbar-icon:hover { background: rgba(255,255,255,.15); }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* --- Sub-barra con selector "Alumnos" --- */
+    .subbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-border);
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+    }
+
+    .alumnos-selector {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: border-color .2s;
+    }
+    .alumnos-selector:hover { border-color: var(--blue-light); }
+
+    .alumnos-selector .arrow { color: var(--text-light); font-size: .7rem; }
+
+    /* --- Área de contenido (tarjetas) --- */
+    .dashboard-content {
+      padding: 28px 24px;
+      /* Patrón sutil en el fondo */
+      background-color: #eff1f4;
+      background-image: radial-gradient(circle, #d0d4db 1px, transparent 1px);
+      background-size: 28px 28px;
+      min-height: calc(100vh - 96px);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 16px;
+      max-width: 1400px;
+    }
+
+    /* --- Tarjeta individual --- */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--radius);
+      padding: 14px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      cursor: default;
+      transition: box-shadow .2s, transform .15s, border-color .2s;
+      min-height: 140px;
+      position: relative;
+      user-select: none;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,.14);
+      transform: translateY(-2px);
+      border-color: #b0b8c8;
+    }
+
+    .card.clickable { cursor: pointer; }
+
+    /* Título de la tarjeta (parte superior) */
+    .card-title {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    /* Ícono central */
+    .card-icon {
+      font-size: 2.6rem;
+      line-height: 1;
+      margin: 6px 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Texto inferior informativo */
+    .card-badge {
+      font-size: .68rem;
+      color: var(--text-light);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .badge-num {
+      display: inline-block;
+      background: #e67e22;
+      color: var(--white);
+      border-radius: 10px;
+      padding: 1px 6px;
+      font-size: .65rem;
+      font-weight: 700;
+      margin-right: 3px;
+    }
+
+    .badge-red {
+      color: #c0392b;
+      font-weight: 600;
+    }
+
+    /* ================================================
+       PANTALLA DE CALIFICACIONES
+       ================================================ */
+    #screen-grades { display: none; }
+
+    /* Barra superior reutilizada pero con botones de acción */
+    .grades-topbar {
+      background: linear-gradient(90deg, #0f2d5e 0%, #1a4a8a 60%, #1e5aa8 100%);
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+
+    .grades-topbar-title {
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+
+    .grades-topbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Botones de la barra superior de calificaciones */
+    .btn-action {
+      padding: 6px 16px;
+      border: none;
+      border-radius: 5px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s, transform .1s;
+    }
+    .btn-action:hover  { opacity: .85; }
+    .btn-action:active { transform: scale(.97); }
+
+    .btn-back    { background: rgba(255,255,255,.2); color: var(--white); }
+    .btn-logout  { background: #e74c3c; color: var(--white); }
+
+    /* --- Área de calificaciones --- */
+    .grades-content {
+      padding: 28px 32px;
+      background: var(--white);
+      min-height: calc(100vh - 52px);
+    }
+
+    .grades-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gray-border);
+    }
+
+    /* Info del estudiante */
+    .student-info-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 24px;
+      margin-bottom: 24px;
+      font-size: .88rem;
+    }
+
+    .info-label {
+      font-weight: 700;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+
+    .info-value { color: var(--text-mid); }
+
+    /* Sección del periodo */
+    .period-section {
+      margin-bottom: 16px;
+    }
+
+    .period-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--gray-border);
+      margin-bottom: 14px;
+    }
+
+    .period-meta {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 24px;
+      font-size: .83rem;
+      margin-bottom: 18px;
+    }
+
+    .meta-label {
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .meta-value { color: var(--text-mid); }
+
+    /* --- Tabla de calificaciones --- */
+    .grades-table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--gray-border);
+      border-radius: 6px;
+    }
+
+    .grades-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .78rem;
+      min-width: 900px;
+    }
+
+    .grades-table thead tr {
+      background: var(--gray-th);
+    }
+
+    .grades-table th {
+      padding: 8px 10px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--text-dark);
+      border: 1px solid #cdd1d6;
+      white-space: nowrap;
+    }
+
+    .grades-table th:nth-child(3) { text-align: left; }
+
+    .grades-table td {
+      padding: 7px 10px;
+      border: 1px solid #e2e5e8;
+      text-align: center;
+      color: var(--text-mid);
+      white-space: nowrap;
+    }
+
+    .grades-table td:nth-child(3) { text-align: left; }
+
+    .grades-table tbody tr:nth-child(even) { background: #f9fafb; }
+    .grades-table tbody tr:hover { background: #eef3fb; }
+
+    /* Nota baja resaltada en rojo suave */
+    .nota-low {
+      color: #c0392b;
+      font-weight: 700;
+    }
+
+    /* Estado "Inscrito" */
+    .estado-inscrito {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      border-radius: 10px;
+      padding: 2px 8px;
+      font-size: .7rem;
+      font-weight: 600;
+    }
+
+    /* ================================================
+       UTILIDADES
+       ================================================ */
+    .hidden { display: none !important; }
+
+    /* Responsive: en pantallas pequeñas reducir padding */
+    @media (max-width: 600px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .dashboard-content { padding: 16px 12px; }
+      .grades-content { padding: 16px 14px; }
+      .grades-table { font-size: .7rem; }
+      .grades-table th,
+      .grades-table td { padding: 6px 7px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       PANTALLA 1: LOGIN
+       ================================================ -->
+  <div id="screen-login">
+    <div class="login-card">
+
+      <!-- Encabezado con logo y título -->
+      <div class="login-header">
+        <div class="logo-circle">🎓</div>
+        <div>
+          <h1>Portal Académico</h1>
+          <p>Sistema de gestión estudiantil</p>
+        </div>
+      </div>
+
+      <!-- Formulario de login -->
+      <div class="login-body">
+
+        <!-- Mensaje de error (oculto por defecto) -->
+        <div class="login-alert" id="login-error" role="alert">
+          ⚠️ &nbsp;ID de usuario o contraseña incorrectos. Verifique sus datos.
+        </div>
+
+        <div class="form-group">
+          <label for="input-user">ID Usuario</label>
+          <input
+            type="text"
+            id="input-user"
+            placeholder="Ej: usuario.apellido-i"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="input-pass">Contraseña</label>
+          <input
+            type="password"
+            id="input-pass"
+            placeholder="Ingrese su contraseña"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="input-lang">Seleccione un idioma</label>
+          <select id="input-lang">
+            <option>Español</option>
+            <option>English</option>
+          </select>
+        </div>
+
+        <button class="btn-login" id="btn-connect" onclick="handleLogin()">
+          Conectar
+        </button>
+
+      </div>
+
+      <div class="login-footer">
+        Copyright © 2000, 2024, Oracle y/o sus filiales.
+      </div>
+
+    </div>
+  </div><!-- /screen-login -->
+
+
+  <!-- ================================================
+       PANTALLA 2: DASHBOARD PRINCIPAL
+       ================================================ -->
+  <div id="screen-dashboard">
+
+    <!-- Barra superior azul oscuro -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <!-- Botón rojo estilo cierre (decorativo) -->
+        <div class="topbar-close-btn"></div>
+
+        <!-- Íconos decorativos de la barra superior -->
+        <div class="topbar-icons">
+          <div class="topbar-icon" title="Inicio">⌚</div>
+          <div class="topbar-icon" title="Favoritos">♡</div>
+          <div class="topbar-icon" title="Info">ⓘ</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="topbar-icon" title="Inicio">🏠</div>
+        <div class="topbar-icon" title="Notificaciones">🔔</div>
+        <div class="topbar-icon" title="Opciones">⋮</div>
+        <div class="topbar-icon" title="Mi cuenta">👤</div>
+      </div>
+    </div>
+
+    <!-- Sub-barra con selector "Alumnos" -->
+    <div class="subbar">
+      <div class="alumnos-selector">
+        Alumnos <span class="arrow">▾</span>
+      </div>
+      <div class="topbar-icon" style="color:#6b7280;" title="Más opciones">⋮</div>
+    </div>
+
+    <!-- Cuadrícula de tarjetas -->
+    <div class="dashboard-content">
+      <div class="cards-grid">
+
+        <!-- Tarjeta 1: Registros Académicos -->
+        <div class="card">
+          <div class="card-title">Registros Académicos</div>
+          <div class="card-icon">🎓</div>
+          <div class="card-badge"></div>
+        </div>
+
+        <!-- Tarjeta 2: Cuenta Financiera -->
+        <div class="card">
+          <div class="card-title">Cuenta Financiera</div>
+          <div class="card-icon">🏦</div>
+          <div class="card-badge"></div>
+        </div>
+
+        <!-- Tarjeta 3: Gestión de Clases -->
+        <div class="card">
+          <div class="card-title">Gestión de Clases</div>
+          <div class="card-icon">📅</div>
+          <div class="card-badge">
+            <span class="badge-num">1</span> Active Appointment
+          </div>
+        </div>
+
+        <!-- Tarjeta 4: Mi Perfil -->
+        <div class="card">
+          <div class="card-title">Mi Perfil</div>
+          <div class="card-icon">✏️</div>
+          <div class="card-badge"></div>
+        </div>
+
+        <!-- Tarjeta 5: Centro de Alumnado -->
+        <div class="card">
+          <div class="card-title">Centro de Alumnado</div>
+          <div class="card-icon">🧑‍🎓</div>
+          <div class="card-badge"></div>
+        </div>
+
+        <!-- Tarjeta 6: Tareas -->
+        <div class="card">
+          <div class="card-title">Tareas</div>
+          <div class="card-icon">⚠️</div>
+          <div class="card-badge">
+            <span class="badge-num">5</span> Tareas
+            &nbsp;<span class="badge-red">1 Retención</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta 7: Calificaciones Parciales (CLICKEABLE) -->
+        <div class="card clickable" onclick="showGrades()" title="Ver Calificaciones Parciales">
+          <div class="card-title">Calificaciones Parciales</div>
+          <div class="card-icon">📋</div>
+          <div class="card-badge"></div>
+        </div>
+
+        <!-- Tarjeta 8: Semáforo Plan de Estudios -->
+        <div class="card">
+          <div class="card-title">Semáforo Plan de Estudios</div>
+          <div class="card-icon">🚦</div>
+          <div class="card-badge"></div>
+        </div>
+
+        <!-- Tarjeta 9: Mi Horario -->
+        <div class="card">
+          <div class="card-title">Mi Horario</div>
+          <div class="card-icon">🗓️</div>
+          <div class="card-badge"></div>
+        </div>
+
+        <!-- Tarjeta 10: Financiación Directa -->
+        <div class="card">
+          <div class="card-title">Financiación Directa</div>
+          <div class="card-icon">💵</div>
+          <div class="card-badge"></div>
+        </div>
+
+        <!-- Tarjeta 11: Mi Horario de Exámenes -->
+        <div class="card">
+          <div class="card-title">Mi Horario de Exámenes</div>
+          <div class="card-icon">📆</div>
+          <div class="card-badge"></div>
+        </div>
+
+        <!-- Tarjeta 12: Simular Plan de Estudios -->
+        <div class="card">
+          <div class="card-title">Simular Plan de Estudios</div>
+          <div class="card-icon">👤</div>
+          <div class="card-badge"></div>
+        </div>
+
+      </div><!-- /cards-grid -->
+    </div><!-- /dashboard-content -->
+
+  </div><!-- /screen-dashboard -->
+
+
+  <!-- ================================================
+       PANTALLA 3: CALIFICACIONES PARCIALES
+       ================================================ -->
+  <div id="screen-grades">
+
+    <!-- Barra superior de la vista de calificaciones -->
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">📋 Calificaciones Parciales</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <!-- Contenido principal de calificaciones -->
+    <div class="grades-content">
+
+      <h2 class="grades-title">Calificaciones</h2>
+
+      <!-- Datos del estudiante -->
+      <div class="student-info-grid">
+        <span class="info-label">ID Estudiante</span>
+        <span class="info-value">1000102331 &nbsp;&nbsp; LAURA DANIELA SANCHEZ ESCOBAR</span>
+
+        <span class="info-label">N° Identificación</span>
+        <span class="info-value">1058352701</span>
+      </div>
+
+      <!-- Sección del periodo académico -->
+      <div class="period-section">
+        <div class="period-title">2610 - 2026-Primer Periodo</div>
+
+        <!-- Meta-información del programa -->
+        <div class="period-meta">
+          <span class="meta-label">Grado Académico</span>
+          <span class="meta-value">PREG &nbsp;&nbsp; Pregrado</span>
+
+          <span class="meta-label">Programa Académico</span>
+          <span class="meta-value">IBIO &nbsp;&nbsp; Ingeniería Biomédica</span>
+
+          <span class="meta-label">Plan Académico</span>
+          <span class="meta-value">IBIO_314 &nbsp;&nbsp; IBIO - Plan de Estudios 1</span>
+        </div>
+
+        <!-- Tabla de notas -->
+        <div class="grades-table-wrapper">
+          <table class="grades-table" aria-label="Tabla de calificaciones parciales">
+            <thead>
+              <tr>
+                <th>N°</th>
+                <th>Catálogo</th>
+                <th>Asignatura</th>
+                <th>Sección Clase</th>
+                <th>Componente</th>
+                <th>N° Clase</th>
+                <th>Crédito</th>
+                <th>Nota 1</th>
+                <th>Nota 2</th>
+                <th>Nota 3</th>
+                <th>Nota 4</th>
+                <th>Nota 5</th>
+                <th>Nota Final</th>
+                <th>Inasis1</th>
+                <th>Inasis2</th>
+                <th>Inasis3</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Fila 1: Biofísica -->
+              <tr>
+                <td>1</td>
+                <td>BIF1R</td>
+                <td>Biofísica 1-r</td>
+                <td>80</td>
+                <td>Clase</td>
+                <td>4303</td>
+                <td>3.00</td>
+                <td>3,5</td>
+                <td>3,7</td>
+                <td>4,1</td><td>3,8</td><td></td><td></td>
+                <td>0</td>
+                <td>1</td>
+                <td>0</td>
+                <td><span class="estado-inscrito">Inscrito</span></td>
+              </tr>
+              <!-- Fila 2: Circuitos Eléctricos 1 -->
+              <tr>
+                <td>2</td>
+                <td>CIE1</td>
+                <td>Circuitos Eléctricos 1</td>
+                <td>80</td>
+                <td>Clase</td>
+                <td>5308</td>
+                <td>3.00</td>
+                <td>3,0</td>
+                <td>3,8</td>
+                <td>3,9</td><td>3,6</td><td></td><td></td>
+                <td>1</td>
+                <td>3</td>
+                <td>0</td>
+                <td><span class="estado-inscrito">Inscrito</span></td>
+              </tr>
+              <!-- Fila 3: Cuerpo y movimiento -->
+              <tr>
+                <td>3</td>
+                <td>CYMOR</td>
+                <td>Cuerpo y movimiento-r</td>
+                <td>80</td>
+                <td>Clase</td>
+                <td>4905</td>
+                <td>2.00</td>
+                <td>3,9</td>
+                <td>5,0</td>
+                <td>4,0</td><td>4,3</td><td></td><td></td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+                <td><span class="estado-inscrito">Inscrito</span></td>
+              </tr>
+              <!-- Fila 4: Informática Médica -->
+              <tr>
+                <td>4</td>
+                <td>INME</td>
+                <td>Informática Médica</td>
+                <td>81</td>
+                <td>Clase</td>
+                <td>5025</td>
+                <td>3.00</td>
+                <td>4,2</td>
+                <td>3,9</td>
+                <td>4,3</td><td>4,2</td><td></td><td></td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+                <td><span class="estado-inscrito">Inscrito</span></td>
+              </tr>
+              <!-- Fila 5: Expresión Gráfica -->
+              <tr>
+                <td>5</td>
+                <td>EGR1</td>
+                <td>Expresión Gráfica 1</td>
+                <td>81</td>
+                <td>Clase</td>
+                <td>5031</td>
+                <td>3.00</td>
+                <td>4,3</td>
+                <td>4,0</td>
+                <td>3,9</td><td>4,1</td><td></td><td></td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+                <td><span class="estado-inscrito">Inscrito</span></td>
+              </tr>
+              <!-- Fila 6: Introducción a la Programación -->
+              <tr>
+                <td>6</td>
+                <td>IPRO</td>
+                <td>Introducción a la Programación</td>
+                <td>28</td>
+                <td>Clase</td>
+                <td>5725</td>
+                <td>3.00</td>
+                <td>3,9</td>
+                <td>4,3</td>
+                <td>4,2</td><td>4,1</td><td></td><td></td>
+                <td>1</td>
+                <td>1</td>
+                <td>0</td>
+                <td><span class="estado-inscrito">Inscrito</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div><!-- /grades-table-wrapper -->
+
+      </div><!-- /period-section -->
+    </div><!-- /grades-content -->
+
+  </div><!-- /screen-grades -->
+
+
+  <!-- ================================================
+       LÓGICA DE NAVEGACIÓN (JavaScript)
+       ================================================ -->
+  <script>
+    const APP_USER = 'laura.sanchez-e';
+    const APP_PASS = 'Malaja191602$';
+
+    /* ---------- Referencias a pantallas ---------- */
+    const screenLogin     = document.getElementById('screen-login');
+    const screenDashboard = document.getElementById('screen-dashboard');
+    const screenGrades    = document.getElementById('screen-grades');
+    const loginError      = document.getElementById('login-error');
+
+    /* ---------- Función: intentar login ---------- */
+    function handleLogin() {
+      const user = document.getElementById('input-user').value.trim();
+      const pass = document.getElementById('input-pass').value;
+
+      if (user === APP_USER && pass === APP_PASS) {
+        loginError.classList.remove('visible');
+        screenLogin.style.display     = 'none';
+        screenDashboard.style.display = 'block';
+        screenGrades.style.display    = 'none';
+      } else {
+        /* Credenciales incorrectas: mostrar alerta */
+        loginError.classList.add('visible');
+        document.getElementById('input-pass').value = '';
+      }
+    }
+
+    /* ---------- Función: ir a la vista de calificaciones ---------- */
+    function showGrades() {
+      screenDashboard.style.display = 'none';
+      screenGrades.style.display    = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Función: volver al dashboard desde calificaciones ---------- */
+    function showDashboard() {
+      screenGrades.style.display    = 'none';
+      screenDashboard.style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Función: cerrar sesión (vuelve al login) ---------- */
+    function handleLogout() {
+      /* Limpiar campos del formulario */
+      document.getElementById('input-user').value = '';
+      document.getElementById('input-pass').value = '';
+      loginError.classList.remove('visible');
+
+      /* Ocultar todas las pantallas internas y mostrar login */
+      screenDashboard.style.display = 'none';
+      screenGrades.style.display    = 'none';
+      screenLogin.style.display     = 'flex';
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Permitir login con tecla Enter ---------- */
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && screenLogin.style.display !== 'none') {
+        handleLogin();
+      }
+    });
+  </script>
+
+</body>
+</html>

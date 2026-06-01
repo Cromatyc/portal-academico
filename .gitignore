@@ -1,0 +1,12 @@
+# Deploys empaquetados de Netlify (no son código fuente)
+deploy-*.zip
+
+# Configuración local de Claude Code
+.claude/
+
+# Sistema operativo / editores
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
