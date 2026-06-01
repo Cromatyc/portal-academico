@@ -528,6 +528,183 @@
     }
 
     /* ================================================
+       PANTALLA SEMÁFORO PLAN DE ESTUDIOS
+       ================================================ */
+    #screen-semaforo { display: none; }
+
+    .sem-topbar {
+      background: linear-gradient(90deg, #0f2d5e 0%, #1a4a8a 60%, #1e5aa8 100%);
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+
+    .sem-content {
+      padding: 24px 28px;
+      background: var(--white);
+      min-height: calc(100vh - 52px);
+    }
+
+    .sem-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gray-border);
+    }
+
+    /* Panel de datos del estudiante + stats */
+    .sem-statspanel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 6px 28px;
+      font-size: .82rem;
+      background: #f7f9fc;
+      border: 1px solid var(--gray-border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .sem-statspanel .info-label { font-weight: 700; color: var(--text-dark); }
+    .sem-statspanel .info-value { color: var(--text-mid); }
+    .sem-stat-row { display: flex; gap: 8px; }
+
+    /* Leyenda de estados */
+    .sem-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      font-size: .76rem;
+      color: var(--text-mid);
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      border: 1px solid #999;
+      flex-shrink: 0;
+    }
+
+    /* Contenedor de la malla (scroll horizontal) */
+    .malla {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      overflow-x: auto;
+      padding-bottom: 14px;
+    }
+
+    .malla-group {
+      border: 1px solid var(--gray-border);
+      border-radius: 6px;
+      background: #fcfdff;
+      flex-shrink: 0;
+    }
+
+    .malla-group-header {
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue-light));
+      color: var(--white);
+      font-size: .72rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 10px;
+      border-radius: 6px 6px 0 0;
+      letter-spacing: .3px;
+    }
+
+    .malla-group-stats {
+      font-size: .62rem;
+      color: var(--text-light);
+      text-align: center;
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--gray-border);
+      background: #eef2f8;
+    }
+
+    .malla-cols {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .malla-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 150px;
+      flex-shrink: 0;
+    }
+
+    /* Tarjeta de materia */
+    .malla-card {
+      border: 1px solid var(--gray-border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+
+    .malla-card-body {
+      padding: 7px 6px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: .68rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-dark);
+    }
+
+    .malla-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      border-top: 1px solid var(--gray-border);
+      padding: 3px 5px;
+      font-size: .6rem;
+      background: rgba(255,255,255,.6);
+    }
+
+    .malla-nivel {
+      display: inline-block;
+      min-width: 15px;
+      text-align: center;
+      border: 1px solid #b8c0cc;
+      border-radius: 2px;
+      padding: 0 3px;
+      font-weight: 700;
+      color: var(--text-mid);
+      background: var(--white);
+    }
+    .malla-cr { color: var(--text-mid); white-space: nowrap; }
+    .malla-info { color: var(--blue-light); font-weight: 700; cursor: default; }
+
+    /* --- Estados de las materias --- */
+    .estado-aprobado            { border-color: #7cc47c; }
+    .estado-aprobado .malla-card-body   { background: #dff3df; color: #1f5c1f; }
+    .estado-aprobado .malla-card-footer { background: #eef9ee; border-color: #bfe3bf; }
+
+    .estado-reprobado           { border-color: #e07a7a; }
+    .estado-reprobado .malla-card-body   { background: #fbdcdc; color: #8a1f1f; }
+    .estado-reprobado .malla-card-footer { background: #fdeaea; border-color: #f0c0c0; }
+
+    .estado-pendiente           { border-color: var(--gray-border); }
+    .estado-pendiente .malla-card-body   { background: var(--white); }
+
+    .estado-matriculado         { border-color: #6f9ad6; }
+    .estado-matriculado .malla-card-body { background: #dde8f7; color: #1a3a6b; }
+    .estado-matriculado .malla-card-footer { background: #eaf1fb; border-color: #c3d5ee; }
+
+    /* ================================================
        UTILIDADES
        ================================================ */
     .hidden { display: none !important; }
@@ -704,8 +881,8 @@
           <div class="card-badge"></div>
         </div>
 
-        <!-- Tarjeta 8: Semáforo Plan de Estudios -->
-        <div class="card">
+        <!-- Tarjeta 8: Semáforo Plan de Estudios (CLICKEABLE) -->
+        <div class="card clickable" onclick="showSemaforo()" title="Ver Semáforo Plan de Estudios">
           <div class="card-title">Semáforo Plan de Estudios</div>
           <div class="card-icon">🚦</div>
           <div class="card-badge"></div>
@@ -721,7 +898,7 @@
         <!-- Tarjeta 10: Financiación Directa -->
         <div class="card">
           <div class="card-title">Financiación Directa</div>
-          <div class="card-icon">💵</div>
+          <div class="card-icon">💳</div>
           <div class="card-badge"></div>
         </div>
 
@@ -927,6 +1104,53 @@
 
 
   <!-- ================================================
+       PANTALLA 4: SEMÁFORO PLAN DE ESTUDIOS
+       ================================================ -->
+  <div id="screen-semaforo">
+
+    <!-- Barra superior -->
+    <div class="sem-topbar">
+      <span class="grades-topbar-title">🚦 Semáforo Plan de Estudios</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="sem-content">
+
+      <h2 class="sem-title">Semáforo Plan de Estudios</h2>
+
+      <!-- Panel de datos del estudiante + stats (todo aprobado) -->
+      <div class="sem-statspanel">
+        <div class="sem-stat-row"><span class="info-label">ID Estudiante:</span><span class="info-value">1000102331 — LAURA DANIELA SANCHEZ ESCOBAR</span></div>
+        <div class="sem-stat-row"><span class="info-label">Doc Identidad:</span><span class="info-value">CC 1058352701</span></div>
+        <div class="sem-stat-row"><span class="info-label">Plan Académico:</span><span class="info-value">IBIO_314 — IBIO - Plan de Estudios 1</span></div>
+        <div class="sem-stat-row"><span class="info-label">Programa Académico:</span><span class="info-value">IBIO — Ingeniería Biomédica</span></div>
+        <div class="sem-stat-row"><span class="info-label">Créditos Plan de Estudios:</span><span class="info-value"><span id="st-cr-total">—</span> &nbsp;·&nbsp; Aprobados: <span id="st-cr-ap">—</span> &nbsp;·&nbsp; Pendientes: <span id="st-cr-pe">—</span></span></div>
+        <div class="sem-stat-row"><span class="info-label">Cursos Plan de Estudios:</span><span class="info-value"><span id="st-cu-total">—</span> &nbsp;·&nbsp; Aprobados: <span id="st-cu-ap">—</span> &nbsp;·&nbsp; Pendientes: <span id="st-cu-pe">—</span></span></div>
+        <div class="sem-stat-row"><span class="info-label">Cursos Reprobados:</span><span class="info-value" id="st-cu-re">—</span></div>
+        <div class="sem-stat-row"><span class="info-label">Situación Académica:</span><span class="info-value">REGU — Regular</span></div>
+      </div>
+
+      <!-- Leyenda de estados -->
+      <div class="sem-legend">
+        <div class="legend-item"><span class="legend-swatch" style="background:#dff3df;border-color:#7cc47c;"></span> Cursos Aprobados</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#ffffff;"></span> Cursos Pendientes Cursar</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#fbdcdc;border-color:#e07a7a;"></span> Cursos Reprobados</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#dde8f7;border-color:#6f9ad6;"></span> Cursos Matriculados</div>
+      </div>
+
+      <!-- La malla se inyecta por JavaScript -->
+      <div class="malla" id="malla-container"></div>
+
+    </div><!-- /sem-content -->
+
+  </div><!-- /screen-semaforo -->
+
+
+  <!-- ================================================
        LÓGICA DE NAVEGACIÓN (JavaScript)
        ================================================ -->
   <script>
@@ -937,6 +1161,7 @@
     const screenLogin     = document.getElementById('screen-login');
     const screenDashboard = document.getElementById('screen-dashboard');
     const screenGrades    = document.getElementById('screen-grades');
+    const screenSemaforo  = document.getElementById('screen-semaforo');
     const loginError      = document.getElementById('login-error');
 
     /* ---------- Función: intentar login ---------- */
@@ -949,6 +1174,7 @@
         screenLogin.style.display     = 'none';
         screenDashboard.style.display = 'block';
         screenGrades.style.display    = 'none';
+        screenSemaforo.style.display  = 'none';
       } else {
         /* Credenciales incorrectas: mostrar alerta */
         loginError.classList.add('visible');
@@ -963,10 +1189,20 @@
       window.scrollTo(0, 0);
     }
 
-    /* ---------- Función: volver al dashboard desde calificaciones ---------- */
+    /* ---------- Función: volver al dashboard ---------- */
     function showDashboard() {
       screenGrades.style.display    = 'none';
+      screenSemaforo.style.display  = 'none';
       screenDashboard.style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Función: ir a la vista de semáforo ---------- */
+    function showSemaforo() {
+      screenDashboard.style.display = 'none';
+      screenGrades.style.display    = 'none';
+      screenSemaforo.style.display  = 'block';
+      renderMalla();
       window.scrollTo(0, 0);
     }
 
@@ -980,8 +1216,205 @@
       /* Ocultar todas las pantallas internas y mostrar login */
       screenDashboard.style.display = 'none';
       screenGrades.style.display    = 'none';
+      screenSemaforo.style.display  = 'none';
       screenLogin.style.display     = 'flex';
       window.scrollTo(0, 0);
+    }
+
+    /* ================================================
+       DATOS DE LA MALLA (SEMÁFORO)
+       ------------------------------------------------
+       Cada materia: { n: nombre, nivel: 'N'|'E'|'H'|'', cr: créditos, estado }
+       estado por defecto = 'aprobado' (verde). Estados válidos:
+       'aprobado' | 'reprobado' | 'pendiente' | 'matriculado'
+       Para el usuario de prueba TODAS van aprobadas (1ª vez).
+       ================================================ */
+    const MALLA = [
+      {
+        titulo: 'CURSOS DE FUNDAMENTACIÓN',
+        cols: [
+          [
+            { n: 'Precálculo', nivel: 'E', cr: 4 },
+            { n: 'Comodín Precálculo', nivel: '', cr: 4, estado: 'pendiente', comodin: true },
+            { n: 'Análisis Geométrico', nivel: 'E', cr: 4 },
+            { n: 'Comodín Análisis Geométrico', nivel: '', cr: 0, estado: 'pendiente', comodin: true },
+            { n: 'Fundamentos de Física', nivel: '', cr: 4 },
+            { n: 'Comodín Fundamentos de Física', nivel: 'H', cr: 3, estado: 'pendiente', comodin: true },
+            { n: 'Fundamentos de Biología-r', nivel: 'E', cr: 4 },
+            { n: 'Comodín Fundamentos de Biología-r', nivel: '', cr: 4, estado: 'pendiente', comodin: true },
+            { n: 'Fundamentos de química - r', nivel: 'E', cr: 3 },
+            { n: 'Comodín Fundamentos de química - r', nivel: '', cr: 3, estado: 'pendiente', comodin: true },
+            { n: 'Competencia Comunicativa Básica-r', nivel: 'E', cr: 3 },
+            { n: 'Comodín Competencia Comunicativa Básica', nivel: '', cr: 3, estado: 'pendiente', comodin: true },
+            { n: 'Fundamentos de Matemáticas', nivel: 'E', cr: 4 },
+            { n: 'Comodín Fundamentos de Matemáticas', nivel: '', cr: 4, estado: 'pendiente', comodin: true }
+          ]
+        ]
+      },
+      {
+        titulo: 'IBIO - Plan 1',
+        cols: [
+          [
+            { n: 'Álgebra lineal', nivel: 'N', cr: 3 },
+            { n: 'Cálculo Diferencial_10', nivel: 'N', cr: 3 },
+            { n: 'Constitución Política e Instru Civica-r', nivel: 'N', cr: 2 },
+            { n: 'Deporte dirigido', nivel: '', cr: 0, estado: 'pendiente' },
+            { n: 'Expresión Gráfica 1', nivel: 'N', cr: 4 },
+            { n: 'Ingeniería Biomédica-r', nivel: 'H', cr: 2 },
+            { n: 'Química General y Orgánica-r', nivel: 'N', cr: 4 }
+          ],
+          [
+            { n: 'Biología Celular y Molecular-r', nivel: 'N', cr: 4 },
+            { n: 'Bioquímica-r', nivel: 'N', cr: 4 },
+            { n: 'Cálculo Integral_10', nivel: 'N', cr: 4 },
+            { n: 'Competencia Comunicativa-r', nivel: 'N', cr: 2 },
+            { n: 'Física Mecánica y de Fluidos', nivel: 'N', cr: 4 }
+          ],
+          [
+            { n: 'Algoritmos y programación computadores', nivel: 'N', cr: 3 },
+            { n: 'Bioestadística', nivel: 'N', cr: 3 },
+            { n: 'Bioética y Legislación-r', nivel: 'N', cr: 1 },
+            { n: 'Cálculo Vectorial_10', nivel: 'N', cr: 4 },
+            { n: 'Física del Electromagnetismo', nivel: 'N', cr: 4 },
+            { n: 'Morfofisiología-r', nivel: 'N', cr: 3 }
+          ],
+          [
+            { n: 'Biofísica 1-r', nivel: 'N', cr: 3 },
+            { n: 'Bioinformática-r', nivel: 'N', cr: 2 },
+            { n: 'Circuitos Eléctricos 1', nivel: 'N', cr: 3, estado: 'pendiente' },
+            { n: 'Ecuaciones Diferenciales', nivel: 'N', cr: 3 },
+            { n: 'Física de Calor, Ondas y Estr. Atómica', nivel: '', cr: 4, estado: 'pendiente' }
+          ],
+          [
+            { n: 'Biofísica 2-r', nivel: 'N', cr: 2, estado: 'pendiente' },
+            { n: 'Circuitos Eléctricos 2', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Electrónica Análoga 1', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Gestión y Admon de Empresas-r', nivel: '', cr: 2, estado: 'pendiente' },
+            { n: 'Laboratorio Circuitos Eléctricos', nivel: '', cr: 1, estado: 'pendiente' },
+            { n: 'Laboratorio Electrónica Análoga 1', nivel: '', cr: 1, estado: 'pendiente' },
+            { n: 'Sistemas electrónicos digitales 1', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Sistemas y Señales Biomédicos', nivel: '', cr: 3, estado: 'pendiente' }
+          ],
+          [
+            { n: 'Biomateriales', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Bioinstrumentación', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Electrónica Análoga 2', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Gestión de Mantenimiento Clínico Hospitalario -r', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Informática Médica-r', nivel: '', cr: 2, estado: 'pendiente' },
+            { n: 'Laboratorio Electrónica Análoga 2', nivel: '', cr: 1, estado: 'pendiente' },
+            { n: 'Sistemas electrónicos digitales 2', nivel: '', cr: 2, estado: 'pendiente' }
+          ],
+          [
+            { n: 'Biomecánica', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Electrónica de Potencia - Electrónica_10', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Ing. Clínica y Hospitalaria-r', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Microprocesadores e Interfaces_10', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Procesado de Señales e Imagenes Medicas', nivel: '', cr: 3, estado: 'pendiente' }
+          ],
+          [
+            { n: 'Diseño Biomédico', nivel: '', cr: 4, estado: 'pendiente' },
+            { n: 'Metodología de la Investigación-r', nivel: '', cr: 2, estado: 'pendiente' },
+            { n: 'Sistemas de Control Digital Biomédico', nivel: '', cr: 3, estado: 'pendiente' }
+          ]
+        ]
+      },
+      {
+        titulo: 'ELECTIVAS HUMANÍSTICAS',
+        cols: [
+          [
+            { n: 'Eléctiva Humanística 1', nivel: 'H', cr: 3 }
+          ]
+        ]
+      },
+      {
+        titulo: 'ELECTIVAS TÉCNICAS',
+        cols: [
+          [
+            { n: 'Electiva Programa 1-r', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Electiva Programa 2-r', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Electiva Programa 3-r', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Electiva Programa 4-r', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Electiva Programa 5-r', nivel: '', cr: 3, estado: 'pendiente' },
+            { n: 'Electiva Programa 6-r', nivel: '', cr: 3, estado: 'pendiente' }
+          ]
+        ]
+      },
+      {
+        titulo: 'TRABAJO DIRIGIDO O PASANTÍA',
+        cols: [
+          [
+            { n: 'Trabajo Dirigido o Pasantía-r', nivel: '', cr: 4, estado: 'pendiente' }
+          ]
+        ]
+      }
+    ];
+
+    /* ---------- Función: renderizar la malla del semáforo ---------- */
+    function renderMalla() {
+      const cont = document.getElementById('malla-container');
+      if (!cont) return;
+
+      /* Acumuladores globales (los "Comodín" NO se cuentan, igual que en el portal real) */
+      let gAp = 0, gPe = 0, gRe = 0, gCrAp = 0, gCrPe = 0, gCrRe = 0, gTot = 0, gCrTot = 0;
+
+      const calcStats = (cols) => {
+        let ap = 0, pe = 0, re = 0, crAp = 0, crPe = 0, crRe = 0, tot = 0, crTot = 0;
+        cols.forEach(col => col.forEach(c => {
+          if (c.comodin) return;                 // los comodines no se cuentan
+          const e = c.estado || 'aprobado';
+          tot++; crTot += c.cr;
+          if (e === 'aprobado')       { ap++; crAp += c.cr; }
+          else if (e === 'reprobado') { re++; crRe += c.cr; }
+          else                        { pe++; crPe += c.cr; }   // pendiente / matriculado
+        }));
+        gAp += ap; gPe += pe; gRe += re;
+        gCrAp += crAp; gCrPe += crPe; gCrRe += crRe;
+        gTot += tot; gCrTot += crTot;
+        return { ap, pe, re, crAp, crPe, crRe, tot, crTot };
+      };
+
+      const cardHTML = (c) => {
+        const estado = c.estado || 'aprobado';
+        const nivel  = c.nivel ? c.nivel : '&nbsp;';
+        return `
+          <div class="malla-card estado-${estado}" title="${c.n}">
+            <div class="malla-card-body">${c.n}</div>
+            <div class="malla-card-footer">
+              <span class="malla-nivel">${nivel}</span>
+              <span class="malla-cr">Créditos: ${c.cr}</span>
+              <span class="malla-info" title="Información">ⓘ</span>
+            </div>
+          </div>`;
+      };
+
+      cont.innerHTML = MALLA.map(grupo => {
+        const s = calcStats(grupo.cols);
+        const stats = `Créditos: ${s.crTot} · Aprobados: ${s.crAp} · Pendientes: ${s.crPe}`
+                    + (s.re ? ` · Reprobados: ${s.crRe}` : '')
+                    + `  —  Cursos: ${s.tot} · Aprobados: ${s.ap} · Pendientes: ${s.pe}`
+                    + (s.re ? ` · Reprobados: ${s.re}` : '');
+        return `
+          <div class="malla-group">
+            <div class="malla-group-header">${grupo.titulo}</div>
+            <div class="malla-group-stats">${stats}</div>
+            <div class="malla-cols">
+              ${grupo.cols.map(col => `
+                <div class="malla-col">
+                  ${col.map(cardHTML).join('')}
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+
+      /* Volcar totales al panel superior */
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set('st-cr-total', gCrTot.toFixed(2));
+      set('st-cr-ap',    gCrAp.toFixed(2));
+      set('st-cr-pe',    gCrPe.toFixed(2));
+      set('st-cu-total', gTot);
+      set('st-cu-ap',    gAp);
+      set('st-cu-pe',    gPe);
+      set('st-cu-re',    gRe);
     }
 
     /* ---------- Permitir login con tecla Enter ---------- */
