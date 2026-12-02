@@ -557,117 +557,107 @@
       border-bottom: 2px solid var(--gray-border);
     }
 
-    /* Malla alargada: un bloque por nivel, uno al lado del otro (scroll horizontal) */
+    /* Contenedor de la malla (scroll horizontal) */
     .malla {
       display: flex;
+      gap: 18px;
       align-items: flex-start;
       overflow-x: auto;
       padding-bottom: 14px;
-      border-top: 1px solid #d4d8de;
-      font-family: Arial, sans-serif;
     }
 
-    /* Cada nivel ocupa 3 columnas: título + 2 recuadros de totales */
-    .nivel { flex-shrink: 0; border-right: 1px solid #e3e5e8; }
-
-    .nivel-head {
-      display: grid;
-      grid-template-columns: repeat(3, 157px);
-      height: 86px;
-      padding: 6px 0;
-      background: #fff;
+    .malla-group {
+      border: 1px solid var(--gray-border);
+      border-radius: 6px;
+      background: #fcfdff;
+      flex-shrink: 0;
     }
 
-    .nivel-title {
-      margin: 0 7px;
-      border: 2px solid #8ea6c8;
-      box-shadow: 2px 2px 3px rgba(0,0,0,.18);
+    .malla-group-header {
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue-light));
+      color: var(--white);
+      font-size: .72rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 10px;
+      border-radius: 6px 6px 0 0;
+      letter-spacing: .3px;
+    }
+
+    .malla-group-stats {
+      font-size: .62rem;
+      color: var(--text-light);
+      text-align: center;
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--gray-border);
+      background: #eef2f8;
+    }
+
+    .malla-cols {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .malla-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 150px;
+      flex-shrink: 0;
+    }
+
+    /* Tarjeta de materia */
+    .malla-card {
+      border: 1px solid var(--gray-border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+
+    .malla-card-body {
+      padding: 7px 6px;
+      min-height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       font-size: .68rem;
-      letter-spacing: .6px;
-      color: #1a3a6b;
-      padding: 4px;
-      line-height: 1.3;
-    }
-
-    .nivel-stat {
-      margin: 0 7px;
-      border-top: 2px solid #8ea6c8;
-      border-bottom: 2px solid #8ea6c8;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      padding: 2px 4px;
-      font-size: .58rem;
-      color: #555;
-    }
-
-    /* Tarjetas en columnas, de arriba hacia abajo, con franjas alternas */
-    .nivel-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 157px);
-      grid-auto-flow: column;
-      grid-auto-rows: 98px;
-      background: repeating-linear-gradient(#f3f4f6 0 98px, #fbfbfc 98px 196px);
-    }
-
-    .malla-slot { display: flex; align-items: center; gap: 4px; padding: 0 3px 0 7px; }
-
-    /* Tarjeta de materia */
-    .malla-card {
-      width: 132px;
-      border: 1px solid #9aa0a6;
-      background: var(--white);
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-    }
-
-    .malla-card-body {
-      min-height: 58px;
-      padding: 4px 5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: .78rem;
-      line-height: 1.15;
-      letter-spacing: .2px;
+      font-weight: 600;
+      line-height: 1.2;
       color: var(--text-dark);
-      background: var(--white);
     }
 
     .malla-card-footer {
-      display: grid;
-      grid-template-columns: 38px 1fr;
-      border-top: 1px solid #9aa0a6;
-      font-size: .62rem;
-      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      border-top: 1px solid var(--gray-border);
+      padding: 3px 5px;
+      font-size: .6rem;
+      background: rgba(255,255,255,.6);
     }
 
     .malla-nivel {
+      display: inline-block;
+      min-width: 15px;
       text-align: center;
-      border-right: 1px solid #9aa0a6;
-      padding: 2px 0;
-      color: var(--text-dark);
+      border: 1px solid #b8c0cc;
+      border-radius: 2px;
+      padding: 0 3px;
+      font-weight: 700;
+      color: var(--text-mid);
+      background: var(--white);
     }
-    .malla-cr { text-align: right; padding: 2px 5px; white-space: nowrap; color: var(--text-dark); }
-
-    .malla-info {
-      width: 14px; height: 14px; border-radius: 50%;
-      background: #6a6fc4; color: #fff;
-      font-size: .58rem; font-weight: 700; font-style: italic; font-family: Georgia, serif;
-      display: inline-flex; align-items: center; justify-content: center;
-      flex-shrink: 0; cursor: default;
-    }
+    .malla-cr { color: var(--text-mid); white-space: nowrap; }
+    .malla-info { color: var(--blue-light); font-weight: 700; cursor: default; }
 
     /* --- Estados de las materias --- */
-    .estado-aprobado            { border-color: #5fae5f; }
-    .estado-aprobado .malla-card-body   { background: #cdefc6; color: #173f17; }
-    .estado-aprobado .malla-card-footer { background: #e3f7df; border-color: #8fca8f; }
+    .estado-aprobado            { border-color: #7cc47c; }
+    .estado-aprobado .malla-card-body   { background: #dff3df; color: #1f5c1f; }
+    .estado-aprobado .malla-card-footer { background: #eef9ee; border-color: #bfe3bf; }
 
     .estado-reprobado           { border-color: #e07a7a; }
     .estado-reprobado .malla-card-body   { background: #fbdcdc; color: #8a1f1f; }
@@ -686,9 +676,9 @@
     .estado-aprobado2 .malla-card-footer { background: #f8ebfa; border-color: #e2bde9; }
 
     /* Homologado (transferido) */
-    .estado-homologado          { border-color: #2f9e78; }
-    .estado-homologado .malla-card-body   { background: #6fd0a8; color: #0f3b2d; }
-    .estado-homologado .malla-card-footer { background: #8fdbbb; border-color: #4cb68f; }
+    .estado-homologado          { border-color: #3fa48a; }
+    .estado-homologado .malla-card-body   { background: #c9ece2; color: #135c4a; }
+    .estado-homologado .malla-card-footer { background: #e1f5ef; border-color: #a6dccd; }
 
     /* --- Panel "Datos del Estudiante - Plan Académico" --- */
     .sem-datos { border: 1px solid #8ea6c8; margin-bottom: 16px; font-family: Arial, sans-serif; }
@@ -1034,6 +1024,99 @@
     }
 
     /* ================================================
+       SALDO DE CUENTA (Cuenta Financiera)
+       ================================================ */
+    .saldo-titulo { color: #9a5b1e; font-size: .9rem; margin-bottom: 8px; }
+    .saldo-table { width: 100%; min-width: 420px; border-collapse: collapse; font-size: .76rem; }
+    .saldo-table th {
+      text-align: left; font-weight: 700; padding: 8px 6px;
+      background: #f7f7f7; border: 1px solid #cfcfcf; border-width: 1px 0;
+    }
+    .saldo-table th:first-child, .saldo-table tbody td:first-child { border-left: 1px solid #cfcfcf; }
+    .saldo-table th:last-child,  .saldo-table tbody td:last-child  { border-right: 1px solid #cfcfcf; }
+    .saldo-table tbody td { padding: 12px 6px; border-bottom: 1px solid #cfcfcf; }
+    .saldo-table tfoot td { padding: 14px 6px; font-weight: 700; }
+    .saldo-table .num { text-align: right; }
+    .saldo-nota { font-size: .66rem; margin-top: 18px; }
+
+    /* ================================================
+       MI CALENDARIO DE EXÁMENES
+       ================================================ */
+    .perfil-tab.inert { cursor: default; pointer-events: none; }
+    .exam-sublinks { font-size: .72rem; color: #555; margin: 6px 0 2px; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+    .exam-aviso { display: flex; align-items: center; gap: 10px; padding: 14px 10px 18px; font-size: .74rem; color: #333; }
+    .exam-info {
+      width: 18px; height: 18px; border-radius: 50%; border: 2px solid #4a5ca8; color: #4a5ca8;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: .7rem; flex-shrink: 0;
+    }
+
+    /* ================================================
+       TAREAS
+       ================================================ */
+    button.clases-item { cursor: pointer; }
+    button.clases-item:hover { background: #eef3f0; }
+    button.clases-item.active:hover { background: #c9ead6; }
+    .tarea-badge {
+      margin-left: auto; min-width: 20px; height: 20px; border-radius: 50%;
+      border: 1px solid #5e9f6e; background: #e6f4e6; color: #222;
+      font-size: .62rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .tarea-titulo { font-size: .95rem; margin-bottom: 12px; color: #111; }
+    .tarea-filas { text-align: right; font-size: .66rem; font-weight: 700; margin-bottom: 3px; }
+    .tarea-table { width: 100%; min-width: 420px; border-collapse: collapse; border: 1px solid #cfcfcf; font-size: .76rem; }
+    .tarea-table th { text-align: left; background: #f7f6f4; padding: 8px 6px; border-bottom: 1px solid #cfcfcf; font-weight: 700; white-space: nowrap; }
+    .tarea-table td { padding: 12px 6px; border-bottom: 1px solid #dcdcdc; }
+    .tarea-table .sort { color: #888; font-weight: 400; font-size: .7rem; }
+    .tarea-table .chev { text-align: right; color: #777; width: 24px; }
+    .tarea-filtro { padding: 4px !important; border-bottom: 1px solid #cfcfcf; }
+    .filtro-btn {
+      display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center;
+      border: 1px solid #bbb; border-radius: 3px; color: #777; font-size: .7rem;
+    }
+    .tarea-vacio { font-size: .78rem; color: #555; }
+
+    /* ================================================
+       CELULAR
+       ================================================ */
+    /* La barra azul con "Volver" y "Cerrar sesión" queda fija arriba al hacer scroll */
+    .grades-topbar, .sem-topbar { position: sticky; top: 0; z-index: 100; }
+
+    /* Etiqueta de nivel de cada columna del semáforo (solo se ve en celular) */
+    .malla-col-label { display: none; }
+
+    @media (max-width: 600px) {
+      .grades-topbar, .sem-topbar { height: auto; min-height: 52px; padding: 8px 10px; gap: 8px; }
+      .grades-topbar-title {
+        flex: 1; min-width: 0; font-size: .88rem;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .grades-topbar-actions { gap: 6px; flex-shrink: 0; }
+      .btn-action { padding: 8px 11px; font-size: .74rem; white-space: nowrap; }
+      .btn-back .btn-txt { display: none; }      /* en celular el botón de volver es solo "←" */
+
+      /* Semáforo: grupos uno debajo del otro y niveles en 2 columnas, sin scroll lateral */
+      .sem-content { padding: 16px 12px; }
+      .malla { flex-direction: column; align-items: stretch; gap: 14px; overflow-x: visible; }
+      .malla-group { width: 100%; }
+      .malla-group-stats { font-size: .6rem; }
+      .malla-cols { flex-wrap: wrap; gap: 10px 8px; padding: 8px; }
+      .malla-col { width: calc(50% - 4px); }
+      .malla-col-label {
+        display: block; font-size: .62rem; font-weight: 700; color: var(--blue-dark);
+        text-transform: uppercase; letter-spacing: .4px; padding: 2px 0;
+        border-bottom: 1px solid var(--gray-border);
+      }
+      /* Grupos de una sola columna: tarjetas en cuadrícula de 2 */
+      .malla-group.single .malla-col { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .malla-card-body { font-size: .66rem; min-height: 44px; }
+
+      /* Menús laterales (Historial, Saldo, Gestión de Clases): fila que se desliza de lado */
+      .clases-menu { display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .clases-item { width: auto; flex-shrink: 0; white-space: nowrap; border-bottom: none; border-right: 1px solid #d6d6d6; }
+    }
+
+    /* ================================================
        UTILIDADES
        ================================================ */
     .hidden { display: none !important; }
@@ -1164,7 +1247,7 @@
         </div>
 
         <!-- Tarjeta 2: Cuenta Financiera -->
-        <div class="card">
+        <div class="card clickable" onclick="showSaldo()" title="Ver Saldo de Cuenta">
           <div class="card-title">Cuenta Financiera</div>
           <div class="card-icon">🏦</div>
           <div class="card-badge"></div>
@@ -1194,7 +1277,7 @@
         </div>
 
         <!-- Tarjeta 6: Tareas -->
-        <div class="card">
+        <div class="card clickable" onclick="showTareas()" title="Ver Tareas">
           <div class="card-title">Tareas</div>
           <div class="card-icon">⚠️</div>
           <div class="card-badge">
@@ -1232,7 +1315,7 @@
         </div>
 
         <!-- Tarjeta 11: Mi Horario de Exámenes -->
-        <div class="card">
+        <div class="card clickable" onclick="showExamenes()" title="Ver Mi Calendario de Exámenes">
           <div class="card-title">Mi Horario de Exámenes</div>
           <div class="card-icon">📆</div>
           <div class="card-badge"></div>
@@ -1253,7 +1336,7 @@
     <div class="grades-topbar">
       <span class="grades-topbar-title">📋 Calificaciones Parciales</span>
       <div class="grades-topbar-actions">
-        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-back"   onclick="showDashboard()" aria-label="Volver al inicio" title="Volver al inicio">←<span class="btn-txt"> Volver al inicio</span></button>
         <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
       </div>
     </div>
@@ -1274,7 +1357,7 @@
 
       <!-- Sección del periodo académico -->
       <div class="period-section">
-        <div class="period-title">2610 - 2026-Primer Periodo</div>
+        <div class="period-title" id="grades-periodo"></div>
 
         <!-- Meta-información del programa -->
         <div class="period-meta">
@@ -1312,110 +1395,7 @@
                 <th>Estado</th>
               </tr>
             </thead>
-            <tbody>
-              <!-- Fila 1: Biofísica -->
-              <tr>
-                <td>1</td>
-                <td>BIF1R</td>
-                <td>Biofísica 1-r</td>
-                <td>80</td>
-                <td>Clase</td>
-                <td>4303</td>
-                <td>3.00</td>
-                <td>3,5</td>
-                <td>3,7</td>
-                <td>4,1</td><td>3,8</td><td></td><td></td>
-                <td>0</td>
-                <td>1</td>
-                <td>0</td>
-                <td><span class="estado-inscrito">Inscrito</span></td>
-              </tr>
-              <!-- Fila 2: Circuitos Eléctricos 1 -->
-              <tr>
-                <td>2</td>
-                <td>CIE1</td>
-                <td>Circuitos Eléctricos 1</td>
-                <td>80</td>
-                <td>Clase</td>
-                <td>5308</td>
-                <td>3.00</td>
-                <td>3,0</td>
-                <td>3,8</td>
-                <td>3,9</td><td>3,6</td><td></td><td></td>
-                <td>1</td>
-                <td>3</td>
-                <td>0</td>
-                <td><span class="estado-inscrito">Inscrito</span></td>
-              </tr>
-              <!-- Fila 3: Cuerpo y movimiento -->
-              <tr>
-                <td>3</td>
-                <td>CYMOR</td>
-                <td>Cuerpo y movimiento-r</td>
-                <td>80</td>
-                <td>Clase</td>
-                <td>4905</td>
-                <td>2.00</td>
-                <td>3,9</td>
-                <td>5,0</td>
-                <td>4,0</td><td>4,3</td><td></td><td></td>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-                <td><span class="estado-inscrito">Inscrito</span></td>
-              </tr>
-              <!-- Fila 4: Informática Médica -->
-              <tr>
-                <td>4</td>
-                <td>INME</td>
-                <td>Informática Médica</td>
-                <td>81</td>
-                <td>Clase</td>
-                <td>5025</td>
-                <td>3.00</td>
-                <td>4,2</td>
-                <td>3,9</td>
-                <td>4,3</td><td>4,2</td><td></td><td></td>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-                <td><span class="estado-inscrito">Inscrito</span></td>
-              </tr>
-              <!-- Fila 5: Expresión Gráfica -->
-              <tr>
-                <td>5</td>
-                <td>EGR1</td>
-                <td>Expresión Gráfica 1</td>
-                <td>81</td>
-                <td>Clase</td>
-                <td>5031</td>
-                <td>3.00</td>
-                <td>4,3</td>
-                <td>4,0</td>
-                <td>3,9</td><td>4,1</td><td></td><td></td>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-                <td><span class="estado-inscrito">Inscrito</span></td>
-              </tr>
-              <!-- Fila 6: Introducción a la Programación -->
-              <tr>
-                <td>6</td>
-                <td>IPRO</td>
-                <td>Introducción a la Programación</td>
-                <td>28</td>
-                <td>Clase</td>
-                <td>5725</td>
-                <td>3.00</td>
-                <td>3,9</td>
-                <td>4,3</td>
-                <td>4,2</td><td>4,1</td><td></td><td></td>
-                <td>1</td>
-                <td>1</td>
-                <td>0</td>
-                <td><span class="estado-inscrito">Inscrito</span></td>
-              </tr>
-            </tbody>
+            <tbody id="grades-tbody"></tbody>
           </table>
         </div><!-- /grades-table-wrapper -->
 
@@ -1434,7 +1414,7 @@
     <div class="sem-topbar">
       <span class="grades-topbar-title">🚦 Semáforo Plan de Estudios</span>
       <div class="grades-topbar-actions">
-        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-back"   onclick="showDashboard()" aria-label="Volver al inicio" title="Volver al inicio">←<span class="btn-txt"> Volver al inicio</span></button>
         <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
       </div>
     </div>
@@ -1483,12 +1463,12 @@
 
           <div>
             <div class="sem-legend2">
-              <span style="background:#cdefc6;">Cursos Aprobados</span>
+              <span style="background:#dff3df;">Cursos Aprobados</span>
               <span style="background:#fff;">Cursos Pendientes Cursar</span>
               <span style="background:#fbdcdc;">Cursos Reprobados</span>
               <span style="background:#dde8f7;">Cursos Matriculados</span>
               <span style="background:#f3dcf7;">Aprobados cursando 2vez</span>
-              <span style="background:#6fd0a8;">Cursos Homologados</span>
+              <span style="background:#c9ece2;">Cursos Homologados</span>
             </div>
             <div class="sem-links">
               <button class="ps-link" onclick="verPromedioSemestre()">Ver promedio por semestre</button>
@@ -1540,7 +1520,7 @@
     <div class="grades-topbar">
       <span class="grades-topbar-title">🧑‍🎓 Centro de Alumnado</span>
       <div class="grades-topbar-actions">
-        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-back"   onclick="showDashboard()" aria-label="Volver al inicio" title="Volver al inicio">←<span class="btn-txt"> Volver al inicio</span></button>
         <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
       </div>
     </div>
@@ -1613,7 +1593,7 @@
               <div class="ps-box">
                 <div class="ps-box-h">Mi Cuenta</div>
                 <div class="ps-box-b">
-                  <span class="ps-link inert">Consulta Cuenta</span><br>
+                  <button class="ps-link" onclick="showSaldo()">Consulta Cuenta</button><br>
                   <span class="ps-link inert">Perfil Pago</span><br>
                   <span class="ps-link inert">Financiación</span>
                 </div>
@@ -1622,10 +1602,10 @@
             <div class="ps-box">
               <div class="ps-box-h">Resumen de Cuenta</div>
               <div class="ps-box-b">
-                <strong style="margin-left:20px;">Debe 14,250,000.00.</strong>
+                <strong style="margin-left:20px;">Debe <span id="centro-debe"></span>.</strong>
                 <div class="amount">
-                  <span>• Vto Actual</span><span class="num" style="text-align:right;">0,00</span>
-                  <span>• Vto Futuro</span><span style="text-align:right;">14.250.000,00</span>
+                  <span>• Vto Actual</span><span style="text-align:right;">0,00</span>
+                  <span>• Vto Futuro</span><span style="text-align:right;" id="centro-vto-futuro"></span>
                 </div>
                 <div style="margin:16px 0 0 20px;">La moneda usada es Peso Colombiano.</div>
               </div>
@@ -1639,7 +1619,7 @@
 
           <div class="ps-box">
             <div class="ps-box-h">▾ Rtn</div>
-            <div class="ps-box-b">Pendiente pago de matrícula<span class="ps-link inert ps-more">Detalles ▸</span></div>
+            <div class="ps-box-b">Pendiente pago de matrícula<button class="ps-link ps-more" onclick="showTareas('retenciones')">Detalles ▸</button></div>
           </div>
 
           <div class="ps-box">
@@ -1650,7 +1630,7 @@
               <span class="ps-link inert">Diploma de Grado Bachiller</span><br>
               <span class="ps-link inert">Doc. de Identidad Estudiante</span><br>
               <span class="ps-link inert">Documento Acudiente</span>
-              <span class="ps-link inert ps-more">Más ▸</span>
+              <button class="ps-link ps-more" onclick="showTareas('pendientes')">Más ▸</button>
             </div>
           </div>
 
@@ -1706,7 +1686,7 @@
     <div class="grades-topbar">
       <span class="grades-topbar-title">🧾 Solicitud de Servicios</span>
       <div class="grades-topbar-actions">
-        <button class="btn-action btn-back"   onclick="showCentro()">← Centro de Alumnado</button>
+        <button class="btn-action btn-back"   onclick="showCentro()" aria-label="Centro de Alumnado" title="Centro de Alumnado">←<span class="btn-txt"> Centro de Alumnado</span></button>
         <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
       </div>
     </div>
@@ -1802,7 +1782,7 @@
     <div class="grades-topbar">
       <span class="grades-topbar-title">📄 Petición de Certificados</span>
       <div class="grades-topbar-actions">
-        <button class="btn-action btn-back"   onclick="showCentro()">← Centro de Alumnado</button>
+        <button class="btn-action btn-back"   onclick="showCentro()" aria-label="Centro de Alumnado" title="Centro de Alumnado">←<span class="btn-txt"> Centro de Alumnado</span></button>
         <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
       </div>
     </div>
@@ -1961,7 +1941,7 @@
     <div class="grades-topbar">
       <span class="grades-topbar-title">💳 Financiación Directa</span>
       <div class="grades-topbar-actions">
-        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-back"   onclick="showDashboard()" aria-label="Volver al inicio" title="Volver al inicio">←<span class="btn-txt"> Volver al inicio</span></button>
         <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
       </div>
     </div>
@@ -2002,7 +1982,7 @@
     <div class="grades-topbar">
       <span class="grades-topbar-title">🗓️ Mi Horario</span>
       <div class="grades-topbar-actions">
-        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-back"   onclick="showDashboard()" aria-label="Volver al inicio" title="Volver al inicio">←<span class="btn-txt"> Volver al inicio</span></button>
         <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
       </div>
     </div>
@@ -2083,7 +2063,7 @@
     <div class="grades-topbar">
       <span class="grades-topbar-title">✏️ Mi Perfil</span>
       <div class="grades-topbar-actions">
-        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-back"   onclick="showDashboard()" aria-label="Volver al inicio" title="Volver al inicio">←<span class="btn-txt"> Volver al inicio</span></button>
         <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
       </div>
     </div>
@@ -2217,7 +2197,7 @@
     <div class="grades-topbar">
       <span class="grades-topbar-title">📅 Gestión de Clases</span>
       <div class="grades-topbar-actions">
-        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-back"   onclick="showDashboard()" aria-label="Volver al inicio" title="Volver al inicio">←<span class="btn-txt"> Volver al inicio</span></button>
         <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
       </div>
     </div>
@@ -2251,7 +2231,7 @@
     <div class="grades-topbar">
       <span class="grades-topbar-title">🎓 Registros Académicos</span>
       <div class="grades-topbar-actions">
-        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-back"   onclick="showDashboard()" aria-label="Volver al inicio" title="Volver al inicio">←<span class="btn-txt"> Volver al inicio</span></button>
         <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
       </div>
     </div>
@@ -2283,6 +2263,181 @@
   </div><!-- /screen-historial -->
 
 
+  <!-- ================================================
+       PANTALLA 13: SALDO DE CUENTA (Cuenta Financiera)
+       Se llena desde DEUDA.
+       ================================================ -->
+  <div id="screen-saldo" class="ps-screen">
+
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">🏦 Cuenta Financiera</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showDashboard()" aria-label="Volver al inicio" title="Volver al inicio">←<span class="btn-txt"> Volver al inicio</span></button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="ps-pagehead">Saldo de Cuenta</div>
+
+    <div class="clases-layout">
+      <nav class="clases-menu" aria-label="Cuenta financiera">
+        <div class="clases-item active"><span class="ico">🧾</span>Saldos de Cuentas</div>
+        <div class="clases-item"><span class="ico">📑</span>Cargos Vencidos</div>
+        <div class="clases-item"><span class="ico">💰</span>Historial de Pagos</div>
+        <div class="clases-item" style="justify-content:space-between;">
+          <span style="display:flex; align-items:center; gap:8px;"><span class="ico">📒</span>Servicios de Cuenta</span>
+          <span style="color:#777;">⌄</span>
+        </div>
+      </nav>
+
+      <main class="clases-main" style="padding-top:30px;">
+        <div class="saldo-titulo">Mi Deuda</div>
+        <div style="overflow-x:auto;">
+          <table class="saldo-table">
+            <thead>
+              <tr><th>Ciclo</th><th class="num">Cargos y Depósitos</th><th class="num">Total a Pagar</th></tr>
+            </thead>
+            <tbody id="saldo-tbody"></tbody>
+            <tfoot>
+              <tr><td>Total</td><td class="num" id="saldo-total-cargos"></td><td class="num" id="saldo-total-pagar"></td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="saldo-nota">La moneda usada es Peso Colombiano.</p>
+      </main>
+    </div>
+  </div><!-- /screen-saldo -->
+
+
+  <!-- ================================================
+       PANTALLA 14: MI CALENDARIO DE EXÁMENES
+       (sin acceso por ahora; solo "Mi Horario de Clases" navega)
+       ================================================ -->
+  <div id="screen-examenes" class="ps-screen">
+
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">📆 Mi Horario de Exámenes</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showDashboard()" aria-label="Volver al inicio" title="Volver al inicio">←<span class="btn-txt"> Volver al inicio</span></button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="ps-pagehead">Mi Calendario de Exámenes</div>
+
+    <div class="ps-body">
+      <div class="perfil-head">
+        <span class="ps-name" data-est="nombre" style="margin:0;"></span>
+        <span style="display:flex; align-items:center; gap:6px;">
+          <strong>Ir A</strong>
+          <select id="examenes-goto" aria-label="Ir a" style="min-width:170px; font-size:.75rem;">
+            <option value=""></option>
+            <option value="centro">Centro de Alumnado</option>
+            <option value="horario">Mi Horario de Clases</option>
+          </select>
+          <button class="ps-go" onclick="examenesGoto()" title="Ir">»</button>
+        </span>
+      </div>
+
+      <div class="perfil-tabs" style="max-width:480px;">
+        <span class="perfil-tab inert">Buscar</span>
+        <span class="perfil-tab inert">Plan</span>
+        <span class="perfil-tab active">Inscribir</span>
+        <span class="perfil-tab inert">Académicos</span>
+        <span class="perfil-tab inert">Políticas de Admisión</span>
+      </div>
+
+      <div class="exam-sublinks">
+        <button class="ps-link" onclick="showMiHorario()">Mi Horario de Clases</button> |
+        <span class="ps-link inert">Añadir</span> |
+        <span class="ps-link inert">Baja</span> |
+        <span class="ps-link inert">Cambiar</span> |
+        <span class="ps-link inert">Editar</span> |
+        <strong>Información Ciclo</strong>
+      </div>
+
+      <div class="ps-subtitle" style="max-width:505px; margin-top:4px;">Mi Calendario Exámenes</div>
+
+      <div class="exam-aviso">
+        <span class="exam-info">i</span>
+        No tiene acceso al calendario de exámenes en este momento.
+      </div>
+
+      <div style="border-top:1px solid #aaa; max-width:495px; margin-top:6px; padding-top:18px;">
+        <button class="ps-link" onclick="window.scrollTo(0,0)">⏶ Ir a Inicio</button>
+      </div>
+    </div>
+  </div><!-- /screen-examenes -->
+
+
+  <!-- ================================================
+       PANTALLA 15: TAREAS
+       (Lista de Tareas Pendientes · Retenciones · Acuerdos Finalizados)
+       Se llena desde TAREAS_PENDIENTES y RETENCIONES.
+       ================================================ -->
+  <div id="screen-tareas" class="ps-screen">
+
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">⚠️ Tareas</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back" onclick="showDashboard()" aria-label="Volver al inicio" title="Volver al inicio">←<span class="btn-txt"> Volver al inicio</span></button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="ps-pagehead">Tareas</div>
+
+    <div class="clases-layout">
+      <nav class="clases-menu" aria-label="Tareas">
+        <button class="clases-item tarea-tab" data-vista="pendientes" onclick="tareasVista('pendientes')">
+          <span class="ico">📋</span>Lista de Tareas Pendientes <span class="tarea-badge" id="badge-pendientes"></span>
+        </button>
+        <button class="clases-item tarea-tab" data-vista="retenciones" onclick="tareasVista('retenciones')">
+          <span class="ico">🚫</span>Retenciones <span class="tarea-badge" id="badge-retenciones"></span>
+        </button>
+        <button class="clases-item tarea-tab" data-vista="acuerdos" onclick="tareasVista('acuerdos')">
+          <span class="ico">✅</span>Acuerdos Finalizados
+        </button>
+      </nav>
+
+      <main class="clases-main" style="padding-top:24px;">
+        <!-- Tareas pendientes -->
+        <section class="tarea-vista" id="tareas-pendientes">
+          <h3 class="tarea-titulo">Tar Pendientes</h3>
+          <div class="tarea-filas" id="filas-pendientes"></div>
+          <div style="overflow-x:auto;">
+            <table class="tarea-table">
+              <thead><tr><th>Tarea <span class="sort">⇅</span></th><th>F Vto <span class="sort">⇅</span></th><th>Estado <span class="sort">⇅</span></th><th></th></tr></thead>
+              <tbody id="tbody-pendientes"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Retenciones -->
+        <section class="tarea-vista hidden" id="tareas-retenciones">
+          <h3 class="tarea-titulo">Retención</h3>
+          <div class="tarea-filas" id="filas-retenciones"></div>
+          <div style="overflow-x:auto;">
+            <table class="tarea-table">
+              <thead>
+                <tr><td colspan="3" class="tarea-filtro"><span class="filtro-btn" title="Filtrar">☰</span></td></tr>
+                <tr><th>Rtn <span class="sort">⇅</span></th><th>Departamento <span class="sort">⇅</span></th><th></th></tr>
+              </thead>
+              <tbody id="tbody-retenciones"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Acuerdos finalizados -->
+        <section class="tarea-vista hidden" id="tareas-acuerdos">
+          <h3 class="tarea-titulo">Acuerdos Finalizados</h3>
+          <p class="tarea-vacio">No tiene acuerdos finalizados.</p>
+        </section>
+      </main>
+    </div>
+  </div><!-- /screen-tareas -->
+
+
   <!-- Ventana de detalle (certificados / servicios) -->
   <div class="ps-modal" id="ps-modal" onclick="if (event.target === this) cerrarModal()">
     <div class="ps-modal-card" role="dialog" aria-modal="true" aria-labelledby="ps-modal-title">
@@ -2310,7 +2465,8 @@
     const SCREENS = [
       'screen-login', 'screen-dashboard', 'screen-grades', 'screen-semaforo',
       'screen-centro', 'screen-servicios', 'screen-certificados', 'screen-financiacion',
-      'screen-horario', 'screen-perfil', 'screen-clases', 'screen-historial'
+      'screen-horario', 'screen-perfil', 'screen-clases', 'screen-historial',
+      'screen-saldo', 'screen-examenes', 'screen-tareas'
     ];
 
     function showScreen(id) {
@@ -2335,15 +2491,84 @@
     }
 
     /* ---------- Navegación entre pantallas ---------- */
-    function showGrades()    { showScreen('screen-grades'); }
+    function showGrades()    { renderParciales(); showScreen('screen-grades'); }
     function showDashboard() { showScreen('screen-dashboard'); }
     function showSemaforo()  { renderMalla(); showScreen('screen-semaforo'); }
-    function showCentro()    { renderHorario(); showScreen('screen-centro'); }
+    function showCentro()    { renderHorario(); renderResumenCuenta(); showScreen('screen-centro'); }
     function showFinanciacion() { showScreen('screen-financiacion'); }
     function showMiHorario() { renderMiHorario(); showScreen('screen-horario'); }
     function showPerfil()    { perfilTab('demografica'); showScreen('screen-perfil'); }
     function showClases()    { renderMisClases(); showScreen('screen-clases'); }
     function showHistorial() { renderHistorial(); showScreen('screen-historial'); }
+    function showSaldo()     { renderSaldo(); showScreen('screen-saldo'); }
+    function showExamenes()  { showScreen('screen-examenes'); }
+    function showTareas(vista) { renderTareas(); tareasVista(vista || 'pendientes'); showScreen('screen-tareas'); }
+
+    /* ---------- Tareas ---------- */
+    const TAREAS_PENDIENTES = [
+      { tarea: 'Acta de Grado Bachiller',      vence: '', estado: 'Iniciado' },
+      { tarea: 'Carta Acudiente',              vence: '', estado: 'Iniciado' },
+      { tarea: 'Diploma de Grado Bachiller',   vence: '', estado: 'Iniciado' },
+      { tarea: 'Doc. de Identidad Estudiante', vence: '', estado: 'Iniciado' },
+      { tarea: 'Documento Acudiente',          vence: '', estado: 'Iniciado' }
+    ];
+    const RETENCIONES = [
+      { rtn: 'Pendiente pago de matricula', depto: 'Vicerrectoría Administrativa' }
+    ];
+    const filasTexto = (n) => `${n} ${n === 1 ? 'fila' : 'filas'}`;
+
+    function renderTareas() {
+      document.getElementById('badge-pendientes').textContent  = TAREAS_PENDIENTES.length;
+      document.getElementById('badge-retenciones').textContent = RETENCIONES.length;
+      document.getElementById('filas-pendientes').textContent  = filasTexto(TAREAS_PENDIENTES.length);
+      document.getElementById('filas-retenciones').textContent = filasTexto(RETENCIONES.length);
+      document.getElementById('tbody-pendientes').innerHTML = TAREAS_PENDIENTES.map(t => `
+        <tr><td>${esc(t.tarea)}</td><td>${esc(t.vence)}</td><td>${esc(t.estado)}</td><td class="chev">›</td></tr>`).join('');
+      document.getElementById('tbody-retenciones').innerHTML = RETENCIONES.map(r => `
+        <tr><td>${esc(r.rtn)}</td><td>${esc(r.depto)}</td><td class="chev">›</td></tr>`).join('');
+    }
+
+    function tareasVista(vista) {
+      document.querySelectorAll('.tarea-tab').forEach(b => b.classList.toggle('active', b.dataset.vista === vista));
+      document.querySelectorAll('.tarea-vista').forEach(s => s.classList.toggle('hidden', s.id !== 'tareas-' + vista));
+    }
+    function examenesGoto() {
+      const v = document.getElementById('examenes-goto').value;
+      if (v === 'centro') showCentro();
+      else if (v === 'horario') showMiHorario();
+    }
+
+    /* ---------- Cuenta financiera ----------
+       Una fila por ciclo con deuda (valores en pesos colombianos).
+       Lo usan "Saldo de Cuenta" y el Resumen de Cuenta del Centro de Alumnado. */
+    const DEUDA = [
+      /* Matrícula 2027 Ingeniería Biomédica: Resolución de Rectoría N.° 015 de 2026 */
+      { ciclo: '2027-1', cargos: 16782500 }
+    ];
+
+    /* 14250000 → '14.250.000,00' */
+    const pesos = (n) => n.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      .replace(/\s/g, '.');
+    /* 14250000 → '14,250,000.00' (formato del Resumen de Cuenta) */
+    const pesosUS = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function renderSaldo() {
+      const total = DEUDA.reduce((s, d) => s + d.cargos, 0);
+      document.getElementById('saldo-tbody').innerHTML = DEUDA.map(d => `
+        <tr>
+          <td>${periodoLabel(d.ciclo)}</td>
+          <td class="num">${pesos(d.cargos)}</td>
+          <td class="num">${pesos(d.cargos)}</td>
+        </tr>`).join('');
+      document.getElementById('saldo-total-cargos').textContent = pesos(total);
+      document.getElementById('saldo-total-pagar').textContent  = pesos(total);
+    }
+
+    function renderResumenCuenta() {
+      const total = DEUDA.reduce((s, d) => s + d.cargos, 0);
+      document.getElementById('centro-debe').textContent = pesosUS(total);
+      document.getElementById('centro-vto-futuro').textContent = pesos(total);
+    }
 
     /* ---------- Gestión de Clases: "Mis Clases" usa HORARIO_INSCRITO ---------- */
     function renderMisClases() {
@@ -2425,33 +2650,31 @@
       { p: '2024-1', cod: 'FUND FMAT', n: 'Fundamentos de Matemáticas',         cr: 4, nota: 4.4, malla: 'Fundamentos de Matemáticas', tr: true },
 
       /* --- 2024-1 --- */
-      { p: '2024-1', cod: 'MATE ALLI',  n: 'Álgebra Lineal',                     cr: 3, nota: 4.6, malla: 'Álgebra lineal' },
-      { p: '2024-1', cod: 'MATE CDIF',  n: 'Cálculo Diferencial',                cr: 3, nota: 4.5, malla: 'Cálculo Diferencial_10' },
-      { p: '2024-1', cod: 'HUMANID CPIC', n: 'Constitución Política e Instr Cívica', cr: 2, nota: 4.9, malla: 'Constitución Política e Instru Civica-r' },
-      { p: '2024-1', cod: 'QUIM QGOR',  n: 'Química General y Orgánica',         cr: 4, nota: 4.4, malla: 'Química General y Orgánica-r' },
-      { p: '2024-1', cod: 'IBIO INBI',  n: 'Ingeniería Biomédica',               cr: 2, nota: 4.9, malla: 'Ingeniería Biomédica-r' },
-      { p: '2024-1', cod: 'IBIO EGR1',  n: 'Expresión Gráfica 1',                cr: 3, nota: 2.8, malla: 'Expresión Gráfica 1' },
+      { p: '2024-1', cod: 'MATE ALLI',  n: 'Álgebra Lineal',                     cr: 3, nota: 4.2, malla: 'Álgebra lineal' },
+      { p: '2024-1', cod: 'MATE CDIF',  n: 'Cálculo Diferencial',                cr: 3, nota: 3.6, malla: 'Cálculo Diferencial_10' },
+      { p: '2024-1', cod: 'HUMANID CPIC', n: 'Constitución Política e Instr Cívica', cr: 2, nota: 4.8, malla: 'Constitución Política e Instru Civica-r' },
+      { p: '2024-1', cod: 'QUIM QGOR',  n: 'Química General y Orgánica',         cr: 4, nota: 3.5, malla: 'Química General y Orgánica-r' },
+      { p: '2024-1', cod: 'IBIO INBI',  n: 'Ingeniería Biomédica',               cr: 2, nota: 4.5, malla: 'Ingeniería Biomédica-r' },
 
       /* --- 2024-2 --- */
-      { p: '2024-2', cod: 'BIOL BCMO',  n: 'Biología Celular y Molecular',       cr: 4, nota: 4.7, malla: 'Biología Celular y Molecular-r' },
-      { p: '2024-2', cod: 'QUIM BIOQ',  n: 'Bioquímica',                         cr: 4, nota: 4.5, malla: 'Bioquímica-r' },
-      { p: '2024-2', cod: 'MATE CINT',  n: 'Cálculo Integral',                   cr: 4, nota: 4.4, malla: 'Cálculo Integral_10' },
-      { p: '2024-2', cod: 'FISI FIMF',  n: 'Física Mecánica y de Fluidos',       cr: 4, nota: 4.6, malla: 'Física Mecánica y de Fluidos' },
+      { p: '2024-2', cod: 'BIOL BCMO',  n: 'Biología Celular y Molecular',       cr: 4, nota: 4.1, malla: 'Biología Celular y Molecular-r' },
+      { p: '2024-2', cod: 'QUIM BIOQ',  n: 'Bioquímica',                         cr: 4, nota: 3.9, malla: 'Bioquímica-r' },
+      { p: '2024-2', cod: 'MATE CINT',  n: 'Cálculo Integral',                   cr: 4, nota: 3.6, malla: 'Cálculo Integral_10' },
+      { p: '2024-2', cod: 'FISI FIMF',  n: 'Física Mecánica y de Fluidos',       cr: 4, nota: 3.7, malla: 'Física Mecánica y de Fluidos' },
 
       /* --- 2025-1 --- */
-      { p: '2025-1', cod: 'HUMANID COMC', n: 'Competencia Comunicativa',         cr: 2, nota: 4.9, malla: 'Competencia Comunicativa-r' },
-      { p: '2025-1', cod: 'SIST ALPR',  n: 'Algoritmos y Programación de Computadores', cr: 3, nota: 4.7, malla: 'Algoritmos y programación computadores' },
-      { p: '2025-1', cod: 'MATE BIES',  n: 'Bioestadística',                     cr: 3, nota: 4.6, malla: 'Bioestadística' },
-      { p: '2025-1', cod: 'MATE CVEC',  n: 'Cálculo Vectorial',                  cr: 4, nota: 4.5, malla: 'Cálculo Vectorial_10' },
-      { p: '2025-1', cod: 'FISI FIEM',  n: 'Física del Electromagnetismo',       cr: 4, nota: 4.4, malla: 'Física del Electromagnetismo' },
+      { p: '2025-1', cod: 'HUMANID COMC', n: 'Competencia Comunicativa',         cr: 2, nota: 4.5, malla: 'Competencia Comunicativa-r' },
+      { p: '2025-1', cod: 'SIST ALPR',  n: 'Algoritmos y Programación de Computadores', cr: 3, nota: 4.1, malla: 'Algoritmos y programación computadores' },
+      { p: '2025-1', cod: 'MATE BIES',  n: 'Bioestadística',                     cr: 3, nota: 3.8, malla: 'Bioestadística' },
+      { p: '2025-1', cod: 'MATE CVEC',  n: 'Cálculo Vectorial',                  cr: 4, nota: 3.7, malla: 'Cálculo Vectorial_10' },
+      { p: '2025-1', cod: 'FISI FIEM',  n: 'Física del Electromagnetismo',       cr: 4, nota: 3.9, malla: 'Física del Electromagnetismo' },
 
       /* --- 2025-2 --- */
-      { p: '2025-2', cod: 'IBIO MORF',  n: 'Morfofisiología',                    cr: 3, nota: 4.8, malla: 'Morfofisiología-r' },
-      { p: '2025-2', cod: 'IBIO BIEL',  n: 'Bioética y Legislación',             cr: 1, nota: 5.0, malla: 'Bioética y Legislación-r' },
-      { p: '2025-2', cod: 'IBIO BIF1R', n: 'Biofísica 1',                        cr: 3, nota: 2.7, malla: 'Biofísica 1-r' },
-      { p: '2025-2', cod: 'IBIO BINF',  n: 'Bioinformática',                     cr: 2, nota: 4.7, malla: 'Bioinformática-r' },
-      { p: '2025-2', cod: 'MATE EDIF',  n: 'Ecuaciones Diferenciales',           cr: 3, nota: 4.6, malla: 'Ecuaciones Diferenciales' },
-      { p: '2025-2', cod: 'HUMANID EHU1', n: 'Electiva Humanística 1',           cr: 3, nota: 4.9, malla: 'Eléctiva Humanística 1' },
+      { p: '2025-2', cod: 'IBIO MORF',  n: 'Morfofisiología',                    cr: 3, nota: 4.2, malla: 'Morfofisiología-r' },
+      { p: '2025-2', cod: 'IBIO BINF',  n: 'Bioinformática',                     cr: 2, nota: 4.4, malla: 'Bioinformática-r' },
+      { p: '2025-2', cod: 'MATE EDIF',  n: 'Ecuaciones Diferenciales',           cr: 3, nota: 3.6, malla: 'Ecuaciones Diferenciales' },
+      { p: '2025-2', cod: 'HUMANID EHU1', n: 'Electiva Humanística 1',           cr: 3, nota: 4.5, malla: 'Eléctiva Humanística 1' },
+      { p: '2025-2', cod: 'FISI FCOE',  n: 'Física de Calor, Ondas y Estr. Atómica', cr: 4, nota: 3.9, malla: 'Física de Calor, Ondas y Estr. Atómica' },
 
       /* --- 2026-1 (definitivas de Calificaciones Parciales; no modificar) --- */
       { p: '2026-1', cod: 'IBIO BIF1R', n: 'Biofísica 1',                        cr: 3, nota: 3.8, malla: 'Biofísica 1-r' },
@@ -2461,15 +2684,63 @@
       { p: '2026-1', cod: 'IBIO EGR1',  n: 'Expresión Gráfica 1',                cr: 3, nota: 4.1, malla: 'Expresión Gráfica 1' },
       { p: '2026-1', cod: 'IBIO IPRO',  n: 'Introducción a la Programación',     cr: 3, nota: 4.1, malla: null },
 
-      /* --- 2026-2 --- */
-      { p: '2026-2', cod: 'FISI FCOE',  n: 'Física de Calor, Ondas y Estr. Atómica', cr: 4, nota: 4.5, malla: 'Física de Calor, Ondas y Estr. Atómica' },
-      { p: '2026-2', cod: 'IBIO BIF2R', n: 'Biofísica 2',                        cr: 2, nota: 4.7, malla: 'Biofísica 2-r' },
-      { p: '2026-2', cod: 'ELEC EAN1',  n: 'Electrónica Análoga 1',              cr: 3, nota: 4.6, malla: 'Electrónica Análoga 1' },
-      { p: '2026-2', cod: 'ELEC LCIE',  n: 'Laboratorio Circuitos Eléctricos',   cr: 1, nota: 4.9, malla: 'Laboratorio Circuitos Eléctricos' },
-      { p: '2026-2', cod: 'ELEC LEA1',  n: 'Laboratorio Electrónica Análoga 1',  cr: 1, nota: 4.8, malla: 'Laboratorio Electrónica Análoga 1' },
-      { p: '2026-2', cod: 'IBIO SSBI',  n: 'Sistemas y Señales Biomédicos',      cr: 3, nota: 4.7, malla: 'Sistemas y Señales Biomédicos' },
-      { p: '2026-2', cod: 'ELEC SED1',  n: 'Sistemas Electrónicos Digitales 1',  cr: 3, nota: 4.6, malla: 'Sistemas electrónicos digitales 1' }
+      /* --- 2026-2 (semestre terminado; también se muestra en Calificaciones Parciales)
+             sec: sección · nro: N° de clase · comp: componente · parciales: notas de los 3 cortes
+             La nota definitiva = 30 % corte 1 + 30 % corte 2 + 40 % corte 3, redondeada a un decimal. --- */
+      { p: '2026-2', cod: 'IBIO BIEL',  n: 'Bioética y Legislación',             cr: 1, nota: 4.2, malla: 'Bioética y Legislación-r',
+        sec: '80', nro: '6112', comp: 'Clase',       parciales: [4.2, 4.0, 4.4] },
+      { p: '2026-2', cod: 'IBIO BIF2R', n: 'Biofísica 2',                        cr: 2, nota: 3.9, malla: 'Biofísica 2-r',
+        sec: '80', nro: '6104', comp: 'Clase',       parciales: [3.8, 4.1, 3.9] },
+      { p: '2026-2', cod: 'ELEC CIE2',  n: 'Circuitos Eléctricos 2',             cr: 3, nota: 3.7, malla: 'Circuitos Eléctricos 2',
+        sec: '81', nro: '6309', comp: 'Clase',       parciales: [3.4, 3.7, 3.9] },
+      { p: '2026-2', cod: 'ELEC EAN1',  n: 'Electrónica Análoga 1',              cr: 3, nota: 3.7, malla: 'Electrónica Análoga 1',
+        sec: '80', nro: '6321', comp: 'Clase',       parciales: [3.6, 3.5, 3.8] },
+      { p: '2026-2', cod: 'ADMI GAEM',  n: 'Gestión y Admon de Empresas',        cr: 2, nota: 4.3, malla: 'Gestión y Admon de Empresas-r',
+        sec: '82', nro: '6418', comp: 'Clase',       parciales: [4.3, 4.5, 4.2] },
+      { p: '2026-2', cod: 'ELEC LCIE',  n: 'Laboratorio Circuitos Eléctricos',   cr: 1, nota: 4.4, malla: 'Laboratorio Circuitos Eléctricos',
+        sec: '81', nro: '6310', comp: 'Laboratorio', parciales: [4.4, 4.2, 4.6] },
+      { p: '2026-2', cod: 'ELEC LEA1',  n: 'Laboratorio Electrónica Análoga 1',  cr: 1, nota: 4.1, malla: 'Laboratorio Electrónica Análoga 1',
+        sec: '80', nro: '6322', comp: 'Laboratorio', parciales: [4.0, 4.3, 4.1] },
+      { p: '2026-2', cod: 'ELEC SED1',  n: 'Sistemas Electrónicos Digitales 1',  cr: 3, nota: 3.9, malla: 'Sistemas electrónicos digitales 1',
+        sec: '80', nro: '6335', comp: 'Clase',       parciales: [3.7, 3.9, 4.0] },
+      { p: '2026-2', cod: 'IBIO SSBI',  n: 'Sistemas y Señales Biomédicos',      cr: 3, nota: 3.9, malla: 'Sistemas y Señales Biomédicos',
+        sec: '81', nro: '6127', comp: 'Clase',       parciales: [3.9, 3.6, 4.1] }
     ];
+
+    /* Materias que está cursando ahora (sin nota final todavía).
+       En el semáforo salen como "Cursos Matriculados" y en el Historial como "Inscrito";
+       no cuentan en los promedios. Formato: { cod, n, cr, malla }.
+       Vacío por ahora: falta definir qué materias cursa en el siguiente periodo. */
+    const PERIODO_ACTUAL = '2027-1';
+    const MATRICULADAS = [];
+
+    /* Calificaciones Parciales: último periodo con notas por cortes (en HISTORIAL) */
+    function renderParciales() {
+      const conCortes = HISTORIAL.filter(h => h.parciales);
+      const periodo = conCortes.map(h => h.p).sort((a, b) => ordenPeriodo(b) - ordenPeriodo(a))[0];
+      const filas = conCortes.filter(h => h.p === periodo);
+      document.getElementById('grades-periodo').textContent =
+        periodo ? `${cicloCodigo(periodo)} - ${periodoLabel(periodo)}` : '';
+      const nota = (v) => (v == null ? '' : `<span class="${v < 3 ? 'nota-low' : ''}">${coma(v, 1)}</span>`);
+      document.getElementById('grades-tbody').innerHTML = filas.map((m, i) => {
+        const notas = [0, 1, 2, 3, 4].map(k => `<td>${nota(m.parciales[k])}</td>`).join('');
+        const [catalogo] = m.cod.split(' ').slice(-1);
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${esc(catalogo)}</td>
+            <td>${esc(m.n)}</td>
+            <td>${esc(m.sec)}</td>
+            <td>${esc(m.comp)}</td>
+            <td>${esc(m.nro)}</td>
+            <td>${m.cr.toFixed(2)}</td>
+            ${notas}
+            <td><strong>${nota(m.nota)}</strong></td>
+            <td>0</td><td>0</td><td>0</td>
+            <td><span class="estado-inscrito">Inscrito</span></td>
+          </tr>`;
+      }).join('');
+    }
 
     /* Código de ciclo estilo campus: '2026-1' → '2610' */
     const cicloCodigo = (p) => { const [y, s] = p.split('-'); return `${y.slice(2)}${s}0`; };
@@ -2480,10 +2751,11 @@
     function estadoMalla(c) {
       if (c.comodin) return 'pendiente';
       const intentos = HISTORIAL.filter(h => h.malla === c.n);
-      if (!intentos.length) return 'pendiente';
+      const cursando = MATRICULADAS.some(m => m.malla === c.n);
+      if (!intentos.length) return cursando ? 'matriculado' : 'pendiente';
       if (intentos.some(h => h.tr)) return 'homologado';
       const aprobado = intentos.some(h => h.nota >= 3);
-      if (!aprobado) return 'reprobado';
+      if (!aprobado) return cursando ? 'matriculado' : 'reprobado';
       return intentos.length > 1 ? 'aprobado2' : 'aprobado';
     }
     const cuentaComoAprobado = (e) => e === 'aprobado' || e === 'aprobado2' || e === 'homologado';
@@ -2554,7 +2826,19 @@
 
       const filas = [...HISTORIAL].sort((a, b) =>
         ordenPeriodo(b.p) - ordenPeriodo(a.p) || (a.tr === b.tr ? a.cod.localeCompare(b.cod) : (a.tr ? 1 : -1)));
-      document.getElementById('hist-tbody').innerHTML = filas.map(h => `
+      /* Materias en curso (periodo actual): arriba, sin nota */
+      const inscritas = [...MATRICULADAS].sort((a, b) => a.cod.localeCompare(b.cod)).map(m => `
+        <tr>
+          <td class="cod">${esc(m.cod)}</td>
+          <td>${esc(m.n)}</td>
+          <td>${periodoLabel(PERIODO_ACTUAL)}</td>
+          <td class="num"></td>
+          <td class="num">${coma(m.cr, 2)}</td>
+          <td><span class="hist-estado"><span class="dot" style="background:#2563c7;">●</span>Inscrito</span></td>
+          <td class="hist-chev">›</td>
+        </tr>`).join('');
+
+      document.getElementById('hist-tbody').innerHTML = inscritas + filas.map(h => `
         <tr>
           <td class="cod">${esc(h.cod)}</td>
           <td>${esc(h.n)}</td>
@@ -2724,44 +3008,33 @@
         const estado = estadoMalla(c);
         const nivel  = c.nivel ? c.nivel : '&nbsp;';
         return `
-          <div class="malla-slot">
-            <div class="malla-card estado-${estado}" title="${esc(c.n)}">
-              <div class="malla-card-body">${esc(c.n)}</div>
-              <div class="malla-card-footer">
-                <span class="malla-nivel">${nivel}</span>
-                <span class="malla-cr">Créditos: ${c.cr}</span>
-              </div>
+          <div class="malla-card estado-${estado}" title="${c.n}">
+            <div class="malla-card-body">${c.n}</div>
+            <div class="malla-card-footer">
+              <span class="malla-nivel">${nivel}</span>
+              <span class="malla-cr">Créditos: ${c.cr}</span>
+              <span class="malla-info" title="Información">ⓘ</span>
             </div>
-            <span class="malla-info" title="Información">i</span>
           </div>`;
       };
 
-      /* Un bloque por nivel: cada columna del plan es un nivel (Niv1, Niv2…);
-         los demás grupos (fundamentación, electivas…) son un bloque cada uno. */
-      const niveles = MALLA.flatMap(g => g.cols.length > 1
-        ? g.cols.map((col, i) => ({ titulo: `IBIO-Plan 1- Niv${i + 1}`, cursos: col }))
-        : [{ titulo: `IBIO-Plan 1- ${g.titulo}`, cursos: g.cols[0] }]);
-
-      cont.innerHTML = niveles.map(nv => {
-        const s = calcStats([nv.cursos]);
-        const filas = Math.max(1, Math.ceil(nv.cursos.length / 3));
+      cont.innerHTML = MALLA.map(grupo => {
+        const s = calcStats(grupo.cols);
+        const stats = `Créditos: ${s.crTot} · Aprobados: ${s.crAp} · Pendientes: ${s.crPe}`
+                    + (s.re ? ` · Reprobados: ${s.crRe}` : '')
+                    + `  —  Cursos: ${s.tot} · Aprobados: ${s.ap} · Pendientes: ${s.pe}`
+                    + (s.re ? ` · Reprobados: ${s.re}` : '');
+        const varias = grupo.cols.length > 1;
         return `
-          <div class="nivel">
-            <div class="nivel-head">
-              <div class="nivel-title">${esc(nv.titulo)}</div>
-              <div class="nivel-stat">
-                <span>Créditos Requeridos:${s.crTot}</span>
-                <span>Créditos Aprobados:${s.crAp}</span>
-                <span>Créditos Pendientes:${s.crPe + s.crRe}</span>
-              </div>
-              <div class="nivel-stat">
-                <span>Cursos Nivel:${s.tot}</span>
-                <span>Cursos Aprobados:${s.ap}</span>
-                <span>Cursos Pendientes:${s.pe + s.re}</span>
-              </div>
-            </div>
-            <div class="nivel-cards" style="grid-template-rows: repeat(${filas}, 98px);">
-              ${nv.cursos.map(cardHTML).join('')}
+          <div class="malla-group ${varias ? '' : 'single'}">
+            <div class="malla-group-header">${grupo.titulo}</div>
+            <div class="malla-group-stats">${stats}</div>
+            <div class="malla-cols">
+              ${grupo.cols.map((col, i) => `
+                <div class="malla-col">
+                  ${varias ? `<div class="malla-col-label">Nivel ${i + 1}</div>` : ''}
+                  ${col.map(cardHTML).join('')}
+                </div>`).join('')}
             </div>
           </div>`;
       }).join('');
@@ -2813,12 +3086,15 @@
 
     /* Horario de la semana (clases del periodo actual) */
     const HORARIO = [
-      { clase: 'IBIO BIF1R', comp: 'LEC', nro: '4303', horario: ['Lun 7:00AM - 9:00AM', 'E-301', 'Miérc 7:00AM - 8:30AM', 'E-301'] },
-      { clase: 'IBIO CIE1',  comp: 'LEC', nro: '5308', horario: ['Mart 10:00AM - 11:30AM', 'G-203', 'Jue 10:00AM - 11:30AM', 'G-203'] },
-      { clase: 'IBIO CYMOR', comp: 'LEC', nro: '4905', horario: ['V 2:30PM - 4:00PM', 'Coliseo'] },
-      { clase: 'IBIO INME',  comp: 'LEC', nro: '5025', horario: ['Miérc 1:00PM - 2:30PM', 'I2-103'] },
-      { clase: 'IBIO EGR1',  comp: 'LEC', nro: '5031', horario: ['Mart 4:00PM - 7:00PM', 'D-106'] },
-      { clase: 'IBIO IPRO',  comp: 'LEC', nro: '5725', horario: ['Lun 10:00AM - 11:30AM', 'C4-103', 'Jue 1:00PM - 2:30PM', 'B-201'] }
+      { clase: 'IBIO BIEL',  comp: 'LEC', nro: '6112', horario: ['Miérc 7:00AM - 8:30AM', 'E-205'] },
+      { clase: 'IBIO BIF2R', comp: 'LEC', nro: '6104', horario: ['Lun 7:00AM - 8:30AM', 'E-301'] },
+      { clase: 'ELEC CIE2',  comp: 'LEC', nro: '6309', horario: ['Mart 10:00AM - 11:30AM', 'G-203', 'Jue 10:00AM - 11:30AM', 'G-203'] },
+      { clase: 'ELEC EAN1',  comp: 'LEC', nro: '6321', horario: ['Lun 10:00AM - 11:30AM', 'C4-103', 'Miérc 10:00AM - 11:30AM', 'C4-103'] },
+      { clase: 'ADMI GAEM',  comp: 'LEC', nro: '6418', horario: ['V 2:30PM - 4:00PM', 'A-201'] },
+      { clase: 'ELEC LCIE',  comp: 'LAB', nro: '6310', horario: ['Miérc 1:00PM - 3:00PM', 'D-209'] },
+      { clase: 'ELEC LEA1',  comp: 'LAB', nro: '6322', horario: ['Jue 1:00PM - 3:00PM', 'D-209'] },
+      { clase: 'ELEC SED1',  comp: 'LEC', nro: '6335', horario: ['Mart 1:00PM - 2:30PM', 'I2-103', 'V 10:00AM - 11:30AM', 'I2-103'] },
+      { clase: 'IBIO SSBI',  comp: 'LEC', nro: '6127', horario: ['Mart 4:00PM - 7:00PM', 'D-106'] }
     ];
 
     /* Catálogo de servicios (Crear Solicitud) */
