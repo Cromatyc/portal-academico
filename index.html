@@ -557,141 +557,117 @@
       border-bottom: 2px solid var(--gray-border);
     }
 
-    /* Panel de datos del estudiante + stats */
-    .sem-statspanel {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 6px 28px;
-      font-size: .82rem;
-      background: #f7f9fc;
-      border: 1px solid var(--gray-border);
-      border-radius: 6px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-    }
-    .sem-statspanel .info-label { font-weight: 700; color: var(--text-dark); }
-    .sem-statspanel .info-value { color: var(--text-mid); }
-    .sem-stat-row { display: flex; gap: 8px; }
-
-    /* Leyenda de estados */
-    .sem-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 20px;
-      font-size: .76rem;
-      color: var(--text-mid);
-    }
-    .legend-item { display: flex; align-items: center; gap: 6px; }
-    .legend-swatch {
-      width: 16px;
-      height: 16px;
-      border-radius: 3px;
-      border: 1px solid #999;
-      flex-shrink: 0;
-    }
-
-    /* Contenedor de la malla (scroll horizontal) */
+    /* Malla alargada: un bloque por nivel, uno al lado del otro (scroll horizontal) */
     .malla {
       display: flex;
-      gap: 18px;
       align-items: flex-start;
       overflow-x: auto;
       padding-bottom: 14px;
+      border-top: 1px solid #d4d8de;
+      font-family: Arial, sans-serif;
     }
 
-    .malla-group {
-      border: 1px solid var(--gray-border);
-      border-radius: 6px;
-      background: #fcfdff;
-      flex-shrink: 0;
+    /* Cada nivel ocupa 3 columnas: título + 2 recuadros de totales */
+    .nivel { flex-shrink: 0; border-right: 1px solid #e3e5e8; }
+
+    .nivel-head {
+      display: grid;
+      grid-template-columns: repeat(3, 157px);
+      height: 86px;
+      padding: 6px 0;
+      background: #fff;
     }
 
-    .malla-group-header {
-      background: linear-gradient(90deg, var(--blue-dark), var(--blue-light));
-      color: var(--white);
-      font-size: .72rem;
-      font-weight: 700;
-      text-align: center;
-      padding: 7px 10px;
-      border-radius: 6px 6px 0 0;
-      letter-spacing: .3px;
-    }
-
-    .malla-group-stats {
-      font-size: .62rem;
-      color: var(--text-light);
-      text-align: center;
-      padding: 5px 8px;
-      border-bottom: 1px solid var(--gray-border);
-      background: #eef2f8;
-    }
-
-    .malla-cols {
-      display: flex;
-      gap: 8px;
-      padding: 10px;
-    }
-
-    .malla-col {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: 150px;
-      flex-shrink: 0;
-    }
-
-    /* Tarjeta de materia */
-    .malla-card {
-      border: 1px solid var(--gray-border);
-      border-radius: 4px;
-      overflow: hidden;
-      background: var(--white);
-      box-shadow: 0 1px 2px rgba(0,0,0,.06);
-    }
-
-    .malla-card-body {
-      padding: 7px 6px;
-      min-height: 40px;
+    .nivel-title {
+      margin: 0 7px;
+      border: 2px solid #8ea6c8;
+      box-shadow: 2px 2px 3px rgba(0,0,0,.18);
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       font-size: .68rem;
-      font-weight: 600;
-      line-height: 1.2;
+      letter-spacing: .6px;
+      color: #1a3a6b;
+      padding: 4px;
+      line-height: 1.3;
+    }
+
+    .nivel-stat {
+      margin: 0 7px;
+      border-top: 2px solid #8ea6c8;
+      border-bottom: 2px solid #8ea6c8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      padding: 2px 4px;
+      font-size: .58rem;
+      color: #555;
+    }
+
+    /* Tarjetas en columnas, de arriba hacia abajo, con franjas alternas */
+    .nivel-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 157px);
+      grid-auto-flow: column;
+      grid-auto-rows: 98px;
+      background: repeating-linear-gradient(#f3f4f6 0 98px, #fbfbfc 98px 196px);
+    }
+
+    .malla-slot { display: flex; align-items: center; gap: 4px; padding: 0 3px 0 7px; }
+
+    /* Tarjeta de materia */
+    .malla-card {
+      width: 132px;
+      border: 1px solid #9aa0a6;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .malla-card-body {
+      min-height: 58px;
+      padding: 4px 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: .78rem;
+      line-height: 1.15;
+      letter-spacing: .2px;
       color: var(--text-dark);
+      background: var(--white);
     }
 
     .malla-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      border-top: 1px solid var(--gray-border);
-      padding: 3px 5px;
-      font-size: .6rem;
-      background: rgba(255,255,255,.6);
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      border-top: 1px solid #9aa0a6;
+      font-size: .62rem;
+      background: var(--white);
     }
 
     .malla-nivel {
-      display: inline-block;
-      min-width: 15px;
       text-align: center;
-      border: 1px solid #b8c0cc;
-      border-radius: 2px;
-      padding: 0 3px;
-      font-weight: 700;
-      color: var(--text-mid);
-      background: var(--white);
+      border-right: 1px solid #9aa0a6;
+      padding: 2px 0;
+      color: var(--text-dark);
     }
-    .malla-cr { color: var(--text-mid); white-space: nowrap; }
-    .malla-info { color: var(--blue-light); font-weight: 700; cursor: default; }
+    .malla-cr { text-align: right; padding: 2px 5px; white-space: nowrap; color: var(--text-dark); }
+
+    .malla-info {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #6a6fc4; color: #fff;
+      font-size: .58rem; font-weight: 700; font-style: italic; font-family: Georgia, serif;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; cursor: default;
+    }
 
     /* --- Estados de las materias --- */
-    .estado-aprobado            { border-color: #7cc47c; }
-    .estado-aprobado .malla-card-body   { background: #dff3df; color: #1f5c1f; }
-    .estado-aprobado .malla-card-footer { background: #eef9ee; border-color: #bfe3bf; }
+    .estado-aprobado            { border-color: #5fae5f; }
+    .estado-aprobado .malla-card-body   { background: #cdefc6; color: #173f17; }
+    .estado-aprobado .malla-card-footer { background: #e3f7df; border-color: #8fca8f; }
 
     .estado-reprobado           { border-color: #e07a7a; }
     .estado-reprobado .malla-card-body   { background: #fbdcdc; color: #8a1f1f; }
@@ -703,6 +679,359 @@
     .estado-matriculado         { border-color: #6f9ad6; }
     .estado-matriculado .malla-card-body { background: #dde8f7; color: #1a3a6b; }
     .estado-matriculado .malla-card-footer { background: #eaf1fb; border-color: #c3d5ee; }
+
+    /* Aprobado cursando por 2ª vez */
+    .estado-aprobado2           { border-color: #c07bd0; }
+    .estado-aprobado2 .malla-card-body   { background: #f3dcf7; color: #5b1f6b; }
+    .estado-aprobado2 .malla-card-footer { background: #f8ebfa; border-color: #e2bde9; }
+
+    /* Homologado (transferido) */
+    .estado-homologado          { border-color: #2f9e78; }
+    .estado-homologado .malla-card-body   { background: #6fd0a8; color: #0f3b2d; }
+    .estado-homologado .malla-card-footer { background: #8fdbbb; border-color: #4cb68f; }
+
+    /* --- Panel "Datos del Estudiante - Plan Académico" --- */
+    .sem-datos { border: 1px solid #8ea6c8; margin-bottom: 16px; font-family: Arial, sans-serif; }
+    .sem-datos-h {
+      background: linear-gradient(90deg, #4466a0, #6d8bbd); color: #fff;
+      font-size: .74rem; font-weight: 700; padding: 3px 6px;
+    }
+    .sem-datos-b {
+      display: grid; grid-template-columns: 140px minmax(240px, 1fr) max-content minmax(210px, .8fr) minmax(200px, .7fr);
+      gap: 14px; padding: 10px; font-size: .68rem; align-items: start;
+    }
+    .sem-logo { text-align: center; color: #1a3a6b; font-weight: 700; line-height: 1.25; font-size: .8rem; padding-top: 6px; }
+    .sem-logo .small { display: block; border-top: 1px solid #1a3a6b; margin-top: 8px; padding-top: 8px; letter-spacing: .5px; }
+    .sem-kv { display: grid; grid-template-columns: auto 1fr; gap: 7px 8px; align-items: baseline; }
+    .sem-kv .k { font-weight: 700; text-align: right; white-space: nowrap; }
+    .sem-kv .v { color: #222; }
+    .sem-kv.stats .v { white-space: nowrap; }
+    .sem-legend2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 8px; }
+    .sem-legend2 span { border: 1px solid #888; padding: 1px 3px; font-size: .62rem; font-weight: 700; }
+    .sem-links { display: flex; flex-direction: column; gap: 7px; text-align: center; }
+    .sem-links .ps-link { text-decoration: underline; font-size: .66rem; text-align: center; }
+    .sem-niveles { border: 1px solid #8ea6c8; margin-bottom: 14px; }
+    .sem-niveles .sem-datos-h { font-size: .66rem; letter-spacing: .4px; }
+    .sem-niveles-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; padding: 8px 10px 10px; font-weight: 700; font-size: .64rem; }
+    .sem-print { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; flex-wrap: wrap; }
+    .sem-print .ps-btn { background: #ffffa8; border-color: #b9b960; }
+
+    /* Tabla "promedio por semestre" en la ventana de detalle */
+    .ps-modal-card.wide { max-width: 620px; }
+    .ps-modal-table { padding: 12px 14px; overflow-x: auto; }
+
+    @media (max-width: 1250px) {
+      .sem-datos-b { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sem-logo { grid-column: 1 / -1; }
+    }
+    @media (max-width: 700px) {
+      .sem-datos-b { grid-template-columns: 1fr; }
+      .sem-kv.stats .v { white-space: normal; }
+    }
+
+    /* ================================================
+       HISTORIAL DE CURSOS (Registros Académicos)
+       ================================================ */
+    .hist-resumen { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-bottom: 12px; font-size: .78rem; }
+    .hist-resumen strong { color: #1a3a6b; }
+    .hist-table { width: 100%; border-collapse: collapse; font-size: .76rem; min-width: 640px; }
+    .hist-table th { text-align: left; padding: 8px 6px; border-bottom: 2px solid #c9c9c9; font-weight: 700; white-space: nowrap; }
+    .hist-table td { padding: 11px 6px; border-bottom: 1px solid #ddd; }
+    .hist-table td.cod { font-weight: 700; white-space: nowrap; }
+    .hist-table td.num { text-align: right; }
+    .hist-table .nota-low { color: #c0392b; font-weight: 700; }
+    .hist-estado { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .hist-estado .dot {
+      width: 14px; height: 14px; border-radius: 50%; background: #2e9b47; color: #fff;
+      font-size: .6rem; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .hist-estado .arrow { color: #2e9b47; font-weight: 700; }
+    .hist-chev { color: #777; text-align: right; }
+
+    /* ================================================
+       PANTALLAS ESTILO CAMPUS
+       (Centro de Alumnado, Solicitudes de Servicio,
+        Gestión de certificados, Financiación Directa)
+       ================================================ */
+    .ps-screen { display: none; background: var(--white); min-height: 100vh; }
+
+    .ps-pagehead {
+      background: #efefef;
+      border-bottom: 1px solid #b5b5b5;
+      padding: 12px 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #000;
+      font-family: Arial, sans-serif;
+    }
+
+    .ps-body {
+      padding: 16px 18px 40px;
+      font-family: Arial, sans-serif;
+      font-size: .78rem;
+      color: #333;
+    }
+
+    .ps-name { font-size: .85rem; color: #222; margin: 6px 0 10px; }
+
+    .ps-subtitle {
+      color: #1f4e8c;
+      font-size: .85rem;
+      border-bottom: 1px solid #a8a8a8;
+      padding-bottom: 4px;
+      margin: 8px 0 14px;
+    }
+
+    /* Encabezado de sección plegable ("▾ Info Académica") */
+    .ps-section-h {
+      background: #f1f1f1;
+      border: 1px solid #cfcfcf;
+      color: #b35c00;
+      font-weight: 700;
+      font-size: .8rem;
+      padding: 4px 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Caja con título naranja */
+    .ps-box { border: 1px solid #c9c9c9; background: var(--white); margin-bottom: 12px; }
+    .ps-box-h {
+      background: #f3f3f3;
+      border-bottom: 1px solid #c9c9c9;
+      color: #b35c00;
+      font-weight: 700;
+      font-size: .8rem;
+      padding: 4px 8px;
+    }
+    .ps-box-b { padding: 8px 10px; line-height: 1.7; }
+
+    /* Enlaces */
+    .ps-link {
+      color: #1f4e8c;
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font: inherit;
+      padding: 0;
+      text-align: left;
+    }
+    .ps-link:hover { text-decoration: underline; }
+    /* Enlaces solo visuales (no hacen nada) */
+    .ps-link.inert { cursor: default; pointer-events: none; }
+    .ps-more { display: block; text-align: right; margin-top: 4px; }
+
+    /* Botón beige estilo campus */
+    .ps-btn {
+      background: linear-gradient(#fff6e6, #fcd9a0);
+      border: 1px solid #c8a060;
+      border-radius: 3px;
+      padding: 4px 18px;
+      font-size: .75rem;
+      color: #000;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+    }
+    .ps-btn:hover { background: linear-gradient(#fff, #f9c97a); }
+    .ps-btn.inert { cursor: default; pointer-events: none; }
+    .ps-btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .ps-btn-row.right { justify-content: flex-end; }
+
+    /* Botón redondo "»" y selector "Ir A" */
+    .ps-goto { display: flex; align-items: center; gap: 4px; margin-top: 16px; }
+    .ps-goto select { min-width: 180px; font-size: .75rem; padding: 2px; }
+    .ps-go {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 1px solid #1f4e8c; background: #e9f0fa; color: #1f4e8c;
+      font-size: .65rem; line-height: 1; cursor: pointer; padding: 0;
+    }
+
+    /* Tablas */
+    .ps-wrap { overflow-x: auto; border: 1px solid #c9c9c9; margin-bottom: 8px; }
+    .ps-wrap > .ps-box-h { border-bottom: 1px solid #c9c9c9; }
+    .ps-gridbar {
+      display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 14px;
+      background: #f4f6f8; border-bottom: 1px solid #d8d8d8;
+      padding: 3px 8px; font-size: .7rem; color: #333;
+    }
+    .ps-gridbar.split { justify-content: space-between; }
+    .ps-gridbar .ps-gridtitle { color: #b35c00; font-weight: 700; font-size: .8rem; }
+    .ps-table { width: 100%; border-collapse: collapse; font-size: .72rem; }
+    .ps-table th {
+      background: #f1f1f1; text-align: left; font-weight: 700; color: #333;
+      padding: 4px 6px; border-bottom: 1px solid #c9c9c9; white-space: nowrap;
+    }
+    .ps-table td { padding: 4px 6px; border-bottom: 1px solid #e4e4e4; vertical-align: top; }
+    .ps-table tbody tr:nth-child(even) { background: #fafafa; }
+    .ps-table .num { text-align: right; }
+    .ps-table .c { text-align: center; }
+    .ps-table tr.selectable { cursor: pointer; }
+    .ps-table tr.selectable:hover { background: #eef3fb; }
+
+    /* Recuadro de datos del alumno */
+    .ps-panel { border: 1px solid #e4c9a0; padding: 14px 18px; max-width: 460px; margin: 10px 0 14px; }
+    .ps-kv { display: grid; grid-template-columns: 130px 1fr; gap: 8px 10px; align-items: baseline; }
+    .ps-kv .k { font-weight: 700; text-align: right; color: #333; }
+    .ps-kv .v { color: #222; }
+
+    /* Mensajes */
+    .ps-msg {
+      display: none; border-radius: 3px; padding: 7px 10px; margin: 8px 0 12px;
+      font-size: .78rem; max-width: 720px;
+    }
+    .ps-msg.ok    { display: block; background: #eaf6ea; border: 1px solid #9fd09f; color: #1f5c1f; }
+    .ps-msg.error { display: block; background: #fef2f2; border: 1px solid #fecaca; color: var(--red-err); }
+
+    /* Formularios campus */
+    .ps-form { display: grid; grid-template-columns: 170px minmax(0, 320px); gap: 10px 12px; align-items: center; }
+    .ps-form label { font-weight: 700; text-align: right; }
+    .ps-form select, .ps-form input {
+      font-size: .78rem; padding: 3px 5px; border: 1px solid #a9a9a9; border-radius: 2px; width: 100%;
+    }
+    .ps-field-code {
+      display: inline-block; border: 1px solid #a9a9a9; padding: 1px 6px; min-width: 60px;
+      background: #fff; margin-right: 4px;
+    }
+
+    /* --- Centro de Alumnado --- */
+    .centro-grid { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 18px; align-items: start; }
+    .centro-info { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+    .centro-links { display: flex; flex-direction: column; gap: 1px; padding-top: 10px; }
+    .centro-legend {
+      display: flex; flex-wrap: wrap; gap: 6px 22px; border: 1px solid #c9c9c9;
+      padding: 6px 8px; margin-bottom: 10px; font-size: .72rem;
+    }
+    .centro-sched { max-width: 360px; margin: 0 auto; }
+    .centro-sched .ps-table td { font-size: .7rem; }
+    .centro-sched .clase { color: #1f4e8c; }
+    .centro-sched-links { text-align: right; margin-top: 4px; line-height: 1.8; }
+    .centro-fin { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 14px; }
+    .centro-fin .amount { display: grid; grid-template-columns: 1fr 1fr; max-width: 230px; margin-left: 20px; }
+    .centro-side .ps-btn { width: 100%; margin-bottom: 12px; }
+    .centro-side .ps-box-h { color: #444; }
+
+    /* --- Financiación Directa (solo visual) --- */
+    .fin-tab {
+      display: inline-block; border: 1px solid #9fb6d6; border-bottom: none;
+      background: #e5edf8; color: #1f4e8c; font-weight: 700; padding: 3px 10px;
+      font-size: .72rem; border-radius: 3px 3px 0 0;
+    }
+    .fin-tabline { border-top: 2px solid #9fb6d6; max-width: 590px; margin-bottom: 34px; }
+    .fin-data { display: grid; grid-template-columns: auto auto auto auto auto auto; gap: 18px 10px; max-width: 560px; margin-left: 40px; align-items: baseline; }
+    .fin-data .k { font-weight: 700; }
+    .fin-text { margin: 40px 0 60px; line-height: 1.5; max-width: 680px; }
+    .fin-links { margin-left: 70px; display: flex; flex-direction: column; gap: 18px; }
+
+    /* Ventana de detalle */
+    .ps-modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 500;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .ps-modal.open { display: flex; }
+    .ps-modal-card { background: #fff; border: 1px solid #999; width: 100%; max-width: 440px; font-family: Arial, sans-serif; }
+    .ps-modal-card .ps-kv { grid-template-columns: 150px 1fr; font-size: .78rem; padding: 14px; }
+
+    @media (max-width: 760px) {
+      .centro-grid, .centro-info, .centro-fin { grid-template-columns: 1fr; }
+      .centro-sched { max-width: none; }
+      .ps-form { grid-template-columns: 1fr; }
+      .ps-form label { text-align: left; }
+      .ps-kv { grid-template-columns: 110px 1fr; }
+      .fin-data { grid-template-columns: auto 1fr; margin-left: 0; }
+      .fin-links { margin-left: 10px; }
+    }
+
+    /* ================================================
+       MI HORARIO DE CLASES
+       ================================================ */
+    .hor-viewopt { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; margin: 18px 0 28px 80px; font-weight: 700; }
+    .hor-viewopt label { font-weight: 700; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+    .hor-weeknav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; max-width: 620px; }
+    .hor-weeklabel {
+      flex: 1; min-width: 200px; text-align: center; background: #eef0f2; border: 1px solid #c9c9c9;
+      color: #b35c00; font-weight: 700; padding: 3px 8px;
+    }
+    .hor-filters { display: flex; flex-wrap: wrap; gap: 8px 30px; align-items: center; border: 1px solid #c9c9c9; padding: 6px 10px; margin-bottom: 6px; max-width: 620px; }
+    .hor-filters label { font-weight: 700; margin-right: 4px; }
+    .hor-filters input, .hor-filters select { font-size: .75rem; padding: 1px 3px; border: 1px solid #a9a9a9; }
+    .hor-wrap { max-width: 620px; }
+
+    .hor-grid { display: grid; min-width: 520px; font-size: .7rem; }
+    .hor-head {
+      text-align: center; color: #333; padding: 4px 2px; border-left: 1px solid #ddd;
+      border-bottom: 1px solid #c9c9c9; line-height: 1.3;
+    }
+    .hor-head.today { background: #fff4e0; }
+    .hor-hours { position: relative; }
+    .hor-hour-label { position: absolute; left: 2px; transform: translateY(-1px); font-size: .68rem; color: #333; }
+    .hor-day {
+      position: relative; border-left: 1px solid #ddd;
+      background-image: linear-gradient(#e3e3e3 1px, transparent 1px);
+    }
+    .hor-block {
+      position: absolute; left: 2px; right: 2px; overflow: hidden;
+      background: #dde8f7; border: 1px solid #6f9ad6; border-radius: 2px;
+      color: #1a3a6b; padding: 2px 3px; font-size: .62rem; line-height: 1.25;
+    }
+    .hor-empty { color: #777; font-style: italic; padding: 6px 8px; }
+
+    .hor-options { max-width: 620px; border: 1px solid #c9c9c9; margin-top: 10px; }
+    .hor-options-body {
+      display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 6px 26px;
+      padding: 8px 10px; align-items: center;
+    }
+    .hor-options-body label { display: flex; align-items: center; gap: 5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    @media (max-width: 760px) {
+      .hor-viewopt { margin-left: 0; }
+      .hor-options-body { grid-template-columns: repeat(2, auto); }
+    }
+
+    /* ================================================
+       MI PERFIL – INFORMACIÓN DEMOGRÁFICA
+       ================================================ */
+    .perfil-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 80px; margin: 6px 0 14px; }
+    .perfil-tabs { display: flex; flex-wrap: wrap; gap: 3px; border-bottom: 1px solid #9fb6d6; max-width: 480px; }
+    .perfil-tab {
+      border: 1px solid #b9c6d8; border-bottom: none; background: #fff; color: #1f4e8c;
+      padding: 4px 9px; font-size: .72rem; cursor: pointer; border-radius: 3px 3px 0 0;
+      font-family: Arial, sans-serif;
+    }
+    .perfil-tab:hover { text-decoration: underline; }
+    .perfil-tab.active { background: #e5edf8; font-weight: 700; color: #1a3a6b; text-decoration: none; }
+    .perfil-top { max-width: 520px; margin-bottom: 18px; }
+    .perfil-top .ps-kv { grid-template-columns: 125px 1fr; gap: 6px 8px; }
+    .perfil-top .ps-kv .v { min-height: 1em; }
+    .perfil-sec { max-width: 690px; margin-top: 10px; }
+    .perfil-sec .ps-section-h { margin-bottom: 4px; background: #f0f3f6; }
+    .perfil-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 10px; padding: 0 6px 10px; font-size: .74rem; }
+    .perfil-cols .h { font-weight: 700; }
+    .perfil-cols .v { min-height: 1.4em; }
+    .perfil-nota { margin-top: 22px; font-size: .72rem; border-bottom: 1px solid #aaa; padding-bottom: 12px; max-width: 500px; }
+
+    @media (max-width: 760px) {
+      .perfil-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* ================================================
+       GESTIÓN DE CLASES (View My Classes)
+       ================================================ */
+    .clases-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: calc(100vh - 52px - 45px); font-family: Arial, sans-serif; }
+    .clases-menu { background: #f7f6f4; border-right: 1px solid #c9c9c9; }
+    .clases-item {
+      display: flex; align-items: center; gap: 8px; width: 100%;
+      padding: 11px 8px; border: none; border-bottom: 1px solid #d6d6d6; background: transparent;
+      font-size: .74rem; color: #222; text-align: left; font-family: inherit; cursor: default;
+    }
+    .clases-item .ico { width: 18px; text-align: center; font-size: .95rem; flex-shrink: 0; }
+    .clases-item.active { background: #c9ead6; font-weight: 700; }
+    .clases-main { padding: 20px 16px; font-size: .8rem; }
+    .clases-empty { text-align: center; font-weight: 700; color: #222; }
+
+    @media (max-width: 760px) {
+      .clases-layout { grid-template-columns: 1fr; min-height: 0; }
+      .clases-menu { border-right: none; border-bottom: 1px solid #c9c9c9; }
+    }
 
     /* ================================================
        UTILIDADES
@@ -828,7 +1157,7 @@
       <div class="cards-grid">
 
         <!-- Tarjeta 1: Registros Académicos -->
-        <div class="card">
+        <div class="card clickable" onclick="showHistorial()" title="Ver Historial de Cursos">
           <div class="card-title">Registros Académicos</div>
           <div class="card-icon">🎓</div>
           <div class="card-badge"></div>
@@ -842,7 +1171,7 @@
         </div>
 
         <!-- Tarjeta 3: Gestión de Clases -->
-        <div class="card">
+        <div class="card clickable" onclick="showClases()" title="Ver Gestión de Clases">
           <div class="card-title">Gestión de Clases</div>
           <div class="card-icon">📅</div>
           <div class="card-badge">
@@ -851,14 +1180,14 @@
         </div>
 
         <!-- Tarjeta 4: Mi Perfil -->
-        <div class="card">
+        <div class="card clickable" onclick="showPerfil()" title="Ver Mi Perfil">
           <div class="card-title">Mi Perfil</div>
           <div class="card-icon">✏️</div>
           <div class="card-badge"></div>
         </div>
 
         <!-- Tarjeta 5: Centro de Alumnado -->
-        <div class="card">
+        <div class="card clickable" onclick="showCentro()" title="Ir al Centro de Alumnado">
           <div class="card-title">Centro de Alumnado</div>
           <div class="card-icon">🧑‍🎓</div>
           <div class="card-badge"></div>
@@ -889,14 +1218,14 @@
         </div>
 
         <!-- Tarjeta 9: Mi Horario -->
-        <div class="card">
+        <div class="card clickable" onclick="showMiHorario()" title="Ver Mi Horario de Clases">
           <div class="card-title">Mi Horario</div>
           <div class="card-icon">🗓️</div>
           <div class="card-badge"></div>
         </div>
 
         <!-- Tarjeta 10: Financiación Directa -->
-        <div class="card">
+        <div class="card clickable" onclick="showFinanciacion()" title="Ver Financiación Directa">
           <div class="card-title">Financiación Directa</div>
           <div class="card-icon">💳</div>
           <div class="card-badge"></div>
@@ -906,13 +1235,6 @@
         <div class="card">
           <div class="card-title">Mi Horario de Exámenes</div>
           <div class="card-icon">📆</div>
-          <div class="card-badge"></div>
-        </div>
-
-        <!-- Tarjeta 12: Simular Plan de Estudios -->
-        <div class="card">
-          <div class="card-title">Simular Plan de Estudios</div>
-          <div class="card-icon">👤</div>
           <div class="card-badge"></div>
         </div>
 
@@ -1122,24 +1444,84 @@
 
       <h2 class="sem-title">Semáforo Plan de Estudios</h2>
 
-      <!-- Panel de datos del estudiante + stats (todo aprobado) -->
-      <div class="sem-statspanel">
-        <div class="sem-stat-row"><span class="info-label">ID Estudiante:</span><span class="info-value">1000102331 — LAURA DANIELA SANCHEZ ESCOBAR</span></div>
-        <div class="sem-stat-row"><span class="info-label">Doc Identidad:</span><span class="info-value">CC 1058352701</span></div>
-        <div class="sem-stat-row"><span class="info-label">Plan Académico:</span><span class="info-value">IBIO_314 — IBIO - Plan de Estudios 1</span></div>
-        <div class="sem-stat-row"><span class="info-label">Programa Académico:</span><span class="info-value">IBIO — Ingeniería Biomédica</span></div>
-        <div class="sem-stat-row"><span class="info-label">Créditos Plan de Estudios:</span><span class="info-value"><span id="st-cr-total">—</span> &nbsp;·&nbsp; Aprobados: <span id="st-cr-ap">—</span> &nbsp;·&nbsp; Pendientes: <span id="st-cr-pe">—</span></span></div>
-        <div class="sem-stat-row"><span class="info-label">Cursos Plan de Estudios:</span><span class="info-value"><span id="st-cu-total">—</span> &nbsp;·&nbsp; Aprobados: <span id="st-cu-ap">—</span> &nbsp;·&nbsp; Pendientes: <span id="st-cu-pe">—</span></span></div>
-        <div class="sem-stat-row"><span class="info-label">Cursos Reprobados:</span><span class="info-value" id="st-cu-re">—</span></div>
-        <div class="sem-stat-row"><span class="info-label">Situación Académica:</span><span class="info-value">REGU — Regular</span></div>
-      </div>
+      <!-- Panel "Datos del Estudiante - Plan Académico"
+           (los totales y promedios se calculan desde HISTORIAL) -->
+      <div class="sem-datos">
+        <div class="sem-datos-h">Datos del Estudiante - Plan Académico</div>
+        <div class="sem-datos-b">
 
-      <!-- Leyenda de estados -->
-      <div class="sem-legend">
-        <div class="legend-item"><span class="legend-swatch" style="background:#dff3df;border-color:#7cc47c;"></span> Cursos Aprobados</div>
-        <div class="legend-item"><span class="legend-swatch" style="background:#ffffff;"></span> Cursos Pendientes Cursar</div>
-        <div class="legend-item"><span class="legend-swatch" style="background:#fbdcdc;border-color:#e07a7a;"></span> Cursos Reprobados</div>
-        <div class="legend-item"><span class="legend-swatch" style="background:#dde8f7;border-color:#6f9ad6;"></span> Cursos Matriculados</div>
+          <div class="sem-logo">
+            ESCUELA<br>COLOMBIANA<br>DE INGENIERÍA<br>JULIO GARAVITO
+            <span class="small">UNIVERSIDAD</span>
+          </div>
+
+          <div class="sem-kv">
+            <span class="k">ID Estudiante</span><span class="v"><span data-est="id"></span> &nbsp; <span data-est="nombre"></span></span>
+            <span class="k">Doc Identidad</span><span class="v">CC &nbsp;&nbsp; <span data-est="doc"></span></span>
+            <span class="k">Grado Académico</span><span class="v">Pregrado</span>
+            <span class="k">Plan Académico</span><span class="v">IBIO_314 &nbsp; IBIO - Plan de Estudios 1</span>
+            <span class="k">Programa Académico</span><span class="v">IBIO &nbsp; Ingeniería Biomédica</span>
+            <span class="k">Estado Programa</span><span class="v">AC &nbsp; Activo en Programa</span>
+            <span class="k">Motivo Acción</span><span class="v"></span>
+            <span class="k">Correo-Campus</span><span class="v" data-est="correo"></span>
+          </div>
+
+          <div class="sem-kv stats">
+            <span class="k">Créditos Plan de Estudios</span>
+            <span class="v"><span id="st-cr-total">—</span> &nbsp; <b>Aprobados</b> <span id="st-cr-ap">—</span> &nbsp; <b>Pendientes</b> <span id="st-cr-pe">—</span></span>
+            <span class="k">Cursos Plan de Estudios</span>
+            <span class="v"><span id="st-cu-total">—</span> &nbsp; <b>Aprobados</b> <span id="st-cu-ap">—</span> &nbsp; <b>Pendientes</b> <span id="st-cu-pe">—</span></span>
+            <span class="k">Promedio Acumulado</span>
+            <span class="v"><span id="st-prom-acum">—</span> &nbsp;&nbsp; <b>Semestre a Cursar</b> <span id="st-sem-cursar">—</span></span>
+            <span class="k">Promedio de Grado</span>
+            <span class="v"><span id="st-prom-grado">—</span> &nbsp;&nbsp; <b>Último Semestre Cursado</b> <span id="st-sem-ultimo">—</span></span>
+            <span class="k">Situación Académica</span><span class="v">REGU &nbsp; Regular</span>
+            <span class="k">Ciclo Situación Académica</span><span class="v" id="st-ciclo-sit">—</span>
+            <span class="k">Ciclo Admisión</span><span class="v" id="st-ciclo-adm">—</span>
+            <span class="k">Cursos Reprobados</span><span class="v" id="st-cu-re">—</span>
+          </div>
+
+          <div>
+            <div class="sem-legend2">
+              <span style="background:#cdefc6;">Cursos Aprobados</span>
+              <span style="background:#fff;">Cursos Pendientes Cursar</span>
+              <span style="background:#fbdcdc;">Cursos Reprobados</span>
+              <span style="background:#dde8f7;">Cursos Matriculados</span>
+              <span style="background:#f3dcf7;">Aprobados cursando 2vez</span>
+              <span style="background:#6fd0a8;">Cursos Homologados</span>
+            </div>
+            <div class="sem-links">
+              <button class="ps-link" onclick="verPromedioSemestre()">Ver promedio por semestre</button>
+              <span class="ps-link inert">Ver todas mis asignaturas canceladas</span>
+              <span class="ps-link inert">Anotaciones, Becas y Distinciones</span>
+              <span class="ps-link inert">Ver Asesores</span>
+              <button class="ps-link" onclick="showGrades()">Ver Calificaciones Parciales</button>
+              <button class="ps-link" onclick="showHistorial()">Ver Historial de Cursos</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="sem-niveles">
+              <div class="sem-datos-h">NIVELES DE CLASIFICACIÓN</div>
+              <div class="sem-niveles-b">
+                <span>Física</span><span>Lenguaje</span>
+                <span>Matemáticas</span><span>Inglés</span>
+                <span>Nivel Política</span>
+              </div>
+            </div>
+            <div class="sem-niveles">
+              <div class="sem-niveles-b" style="grid-template-columns:auto 1fr;">
+                <span>Modalidad</span><span style="font-weight:400;">IBIO - Plan de Estudios 1</span>
+                <span>Énfasis</span><span></span>
+              </div>
+            </div>
+            <div class="sem-print">
+              <span class="ps-btn inert">Imprimir</span>
+              <span><b>Fecha</b> &nbsp; <span id="st-fecha"></span></span>
+            </div>
+          </div>
+
+        </div>
       </div>
 
       <!-- La malla se inyecta por JavaScript -->
@@ -1151,6 +1533,769 @@
 
 
   <!-- ================================================
+       PANTALLA 5: CENTRO DE ALUMNADO
+       ================================================ -->
+  <div id="screen-centro" class="ps-screen">
+
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">🧑‍🎓 Centro de Alumnado</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="ps-pagehead">Centro de Alumnado</div>
+
+    <div class="ps-body">
+      <div class="ps-subtitle" style="max-width:560px;">Centro de Alumnado de <span data-est="primerNombre"></span></div>
+
+      <div class="centro-grid">
+
+        <!-- Columna principal -->
+        <div>
+          <div class="ps-section-h">▾ Info Académica</div>
+
+          <div class="centro-info">
+            <!-- Enlaces de la izquierda -->
+            <div>
+              <div class="centro-links">
+                <span class="ps-link inert">Buscar</span>
+                <span class="ps-link inert">Plan</span>
+                <span class="ps-link inert">Inscribir</span>
+                <span class="ps-link inert">Académicos</span>
+                <span class="ps-link inert">Políticas de Admisión</span>
+                <button class="ps-link" onclick="showServicios()">Solicitud de Servicios</button>
+                <span class="ps-link inert">Monitorías</span>
+                <button class="ps-link" onclick="showCertificados()">Petición de Certificados</button>
+                <span class="ps-link inert">Preinscripción</span>
+                <span class="ps-link inert">Simulador de Clases</span>
+              </div>
+              <div class="ps-goto">
+                <select id="centro-goto" aria-label="Ir a">
+                  <option value=""></option>
+                  <option value="servicios">Solicitud de Servicios</option>
+                  <option value="certificados">Petición de Certificados</option>
+                </select>
+                <button class="ps-go" onclick="centroGoto()" title="Ir">»</button>
+              </div>
+            </div>
+
+            <!-- Horario de la semana -->
+            <div>
+              <div class="centro-legend">
+                <span>📅 Fecha Límite</span>
+                <span>🔗 URL</span>
+                <span>📝 Cuaderno Eval/Actividades Clase</span>
+                <span>✅ Descripción</span>
+              </div>
+              <div class="centro-sched">
+                <div class="ps-wrap">
+                  <div class="ps-box-h">Horario Esta Semana</div>
+                  <table class="ps-table">
+                    <thead>
+                      <tr><th></th><th></th><th>Problemas Financieros</th><th>Clase</th><th>Horario</th></tr>
+                    </thead>
+                    <tbody id="centro-horario"></tbody>
+                  </table>
+                </div>
+                <div class="centro-sched-links">
+                  <span class="ps-link inert">Horario Semanal ▸</span><br>
+                  <span class="ps-link inert">Carrito Compras Inscripción ▸</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ps-section-h">▾ Finanzas</div>
+          <div class="centro-fin">
+            <div>
+              <div class="ps-box">
+                <div class="ps-box-h">Mi Cuenta</div>
+                <div class="ps-box-b">
+                  <span class="ps-link inert">Consulta Cuenta</span><br>
+                  <span class="ps-link inert">Perfil Pago</span><br>
+                  <span class="ps-link inert">Financiación</span>
+                </div>
+              </div>
+            </div>
+            <div class="ps-box">
+              <div class="ps-box-h">Resumen de Cuenta</div>
+              <div class="ps-box-b">
+                <strong style="margin-left:20px;">Debe 14,250,000.00.</strong>
+                <div class="amount">
+                  <span>• Vto Actual</span><span class="num" style="text-align:right;">0,00</span>
+                  <span>• Vto Futuro</span><span style="text-align:right;">14.250.000,00</span>
+                </div>
+                <div style="margin:16px 0 0 20px;">La moneda usada es Peso Colombiano.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha -->
+        <aside class="centro-side">
+          <button class="ps-btn inert" tabindex="-1">Búsqueda de Clases</button>
+
+          <div class="ps-box">
+            <div class="ps-box-h">▾ Rtn</div>
+            <div class="ps-box-b">Pendiente pago de matrícula<span class="ps-link inert ps-more">Detalles ▸</span></div>
+          </div>
+
+          <div class="ps-box">
+            <div class="ps-box-h">▾ Lista Tar Pend</div>
+            <div class="ps-box-b">
+              <span class="ps-link inert">Acta de Grado Bachiller</span><br>
+              <span class="ps-link inert">Carta Acudiente</span><br>
+              <span class="ps-link inert">Diploma de Grado Bachiller</span><br>
+              <span class="ps-link inert">Doc. de Identidad Estudiante</span><br>
+              <span class="ps-link inert">Documento Acudiente</span>
+              <span class="ps-link inert ps-more">Más ▸</span>
+            </div>
+          </div>
+
+          <div class="ps-box">
+            <div class="ps-box-h">▾ Mis Objvo</div>
+            <div class="ps-box-b">Sin objetivos</div>
+          </div>
+
+          <div class="ps-box">
+            <div class="ps-box-h">▾ Fechas Inscripción</div>
+            <div class="ps-box-b">Fechas Inscripción Abierta</div>
+          </div>
+
+          <div class="ps-box">
+            <div class="ps-box-h">▾ Asesor</div>
+            <div class="ps-box-b">
+              <strong>Asesor Programa</strong><br>
+              Dirección Programa Ingeniería Biomédica
+              <span class="ps-link inert ps-more">Detalles ▸</span>
+            </div>
+          </div>
+
+          <div class="ps-box">
+            <div class="ps-box-h">▾ Enlaces de interés</div>
+            <div class="ps-box-b">
+              <span class="ps-link inert">Encuesta académica</span><br>
+              <span class="ps-link inert">Guías y videos de Enlace -Acad</span><br>
+              <span class="ps-link inert">Escuela Colombiana de Ing</span>
+            </div>
+          </div>
+
+          <div class="ps-box">
+            <div class="ps-box-h">▾ Formatos Solicitud Financiera</div>
+            <div class="ps-box-b">
+              <span class="ps-link inert">Formato Solicitud Financiera</span><br>
+              <span class="ps-link inert">Formato Devolución Financiera</span><br>
+              <span class="ps-link inert">Formato Devolución Reglament</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div><!-- /screen-centro -->
+
+
+  <!-- ================================================
+       PANTALLA 6: SOLICITUDES DE SERVICIO
+       (3 vistas: lista → ciclo → selección de servicio)
+       ================================================ -->
+  <div id="screen-servicios" class="ps-screen">
+
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">🧾 Solicitud de Servicios</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showCentro()">← Centro de Alumnado</button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <!-- Vista 1: Mis Peticiones de Servicio -->
+    <div id="svc-lista">
+      <div class="ps-pagehead">Solicitudes de Servicio</div>
+      <div class="ps-body">
+        <div class="ps-name" data-est="nombre"></div>
+        <div class="ps-subtitle">Mis Peticiones de Servicio</div>
+        <div class="ps-msg" id="svc-msg"></div>
+
+        <div class="ps-wrap">
+          <div class="ps-gridbar">
+            <span>Personalizar | Buscar | Ver Todo</span>
+            <span>Primero ◂ <strong id="svc-count">1 de 1</strong> ▸ Último</span>
+          </div>
+          <table class="ps-table">
+            <thead>
+              <tr>
+                <th></th><th>Grado</th><th>Programa</th><th>No. Solicitud</th><th>Solicitud</th>
+                <th>Fecha Petición</th><th>Estado</th><th>Fecha Estado</th><th>Tipo Renovación</th>
+                <th>Fecha Cita</th><th>Hora Inicio</th><th>Ubicación</th><th class="c">No encontré cita</th>
+              </tr>
+            </thead>
+            <tbody id="svc-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="ps-btn-row" style="margin-top:60px;">
+          <button class="ps-btn" onclick="svcIrCiclo()">Crear Petición Nueva</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista 2: Seleccionar Ciclo -->
+    <div id="svc-ciclo" class="hidden">
+      <div class="ps-pagehead">Solicitudes de Servicio</div>
+      <div class="ps-body" style="max-width:620px;">
+        <div class="ps-name" data-est="nombre"></div>
+        <div class="ps-subtitle">Seleccionar Ciclo</div>
+        <div class="ps-msg" id="svc-ciclo-msg"></div>
+
+        <div class="ps-wrap">
+          <div class="ps-box-h">Seleccione un ciclo y pulse Continuar</div>
+          <table class="ps-table">
+            <thead><tr><th></th><th>Ciclo</th><th>Grado</th><th>Institución</th></tr></thead>
+            <tbody id="svc-ciclo-tbody"></tbody>
+          </table>
+        </div>
+        <div class="ps-btn-row right">
+          <button class="ps-btn" onclick="svcIrLista()">Cancelar</button>
+          <button class="ps-btn" onclick="svcIrServicios()">Continuar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista 3: Crear Solicitud - Selección de Servicios -->
+    <div id="svc-crear" class="hidden">
+      <div class="ps-pagehead">Crear Solicitud</div>
+      <div class="ps-body" style="max-width:740px;">
+        <div style="display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+          <div class="ps-name" data-est="nombre"></div>
+          <div class="ps-name" style="max-width:340px;">Ingeniería Biomédica - Pregrado - ESC. COLOMBIANA DE INGENIERIA</div>
+        </div>
+        <div class="ps-subtitle">Selección de Servicios <span id="svc-ciclo-elegido" style="color:#555;"></span></div>
+        <div class="ps-msg" id="svc-crear-msg"></div>
+
+        <div class="ps-wrap">
+          <div class="ps-box-h">Seleccione un servicio y pulse Continuar</div>
+          <table class="ps-table">
+            <thead><tr><th></th><th>Categoría</th><th>Servicio</th><th class="num">Valor</th><th>Moneda</th></tr></thead>
+            <tbody id="svc-servicios-tbody"></tbody>
+          </table>
+        </div>
+        <div class="ps-btn-row right">
+          <button class="ps-btn" onclick="svcIrLista()">Cancelar</button>
+          <button class="ps-btn" onclick="svcIrCiclo()">Volver</button>
+          <button class="ps-btn" onclick="svcCrear()">Continuar</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /screen-servicios -->
+
+
+  <!-- ================================================
+       PANTALLA 7: GESTIÓN DE CERTIFICADOS
+       (3 vistas: gestión → selección del certificado → periodo)
+       ================================================ -->
+  <div id="screen-certificados" class="ps-screen">
+
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">📄 Petición de Certificados</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showCentro()">← Centro de Alumnado</button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <!-- Vista 1: Gestión de certificados -->
+    <div id="cert-gestion">
+      <div class="ps-pagehead">Gestión de certificados</div>
+      <div class="ps-body" style="max-width:760px;">
+        <div style="display:flex; justify-content:center; align-items:center; gap:6px; margin-bottom:8px;">
+          <strong>Ir A</strong>
+          <select id="cert-goto" aria-label="Ir a" style="min-width:170px; font-size:.75rem;">
+            <option value=""></option>
+            <option value="centro">Centro de Alumnado</option>
+            <option value="servicios">Solicitud de Servicios</option>
+          </select>
+          <button class="ps-go" onclick="certGoto()" title="Ir">»</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:flex-start;">
+          <div>Utilice "Nueva solicitud" para crear una nueva solicitud<br>
+               En "Solicitudes realizadas" puede ver todas sus solicitudes previas.</div>
+          <button class="ps-btn" onclick="certIrNueva()" style="margin-right:120px;">Nueva solicitud</button>
+        </div>
+
+        <div class="ps-panel" style="min-height:90px;">
+          <div class="ps-kv">
+            <span class="k">ID Alumno</span><span class="v" data-est="id"></span>
+            <span class="k">Nombre</span><span class="v" data-est="nombreCert"></span>
+          </div>
+        </div>
+
+        <div class="ps-kv" style="max-width:520px; margin-bottom:14px;">
+          <span class="k">Documento principal</span><span class="v">COL &nbsp;&nbsp; CC &nbsp;&nbsp;&nbsp;&nbsp; <span data-est="doc"></span></span>
+          <span class="k">Correo preferido</span><span class="v">Campus &nbsp;&nbsp;&nbsp;&nbsp; <span data-est="correo"></span></span>
+        </div>
+
+        <div class="ps-msg" id="cert-msg"></div>
+
+        <div class="ps-wrap">
+          <div class="ps-gridbar split">
+            <span class="ps-gridtitle">Solicitudes realizadas</span>
+            <span>Buscar | Ver Todo &nbsp;&nbsp; Primero ◂ <strong id="cert-count"></strong> ▸ Último</span>
+          </div>
+          <table class="ps-table">
+            <thead>
+              <tr><th></th><th>ID Petición certificado</th><th>Categoría</th><th>Certificado</th>
+                  <th>Estado de la petición</th><th>Fecha y hora</th><th>Detalle</th></tr>
+            </thead>
+            <tbody id="cert-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="ps-btn-row">
+          <button class="ps-btn" onclick="certGuardar()">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista 2: Nueva solicitud - Selección del certificado -->
+    <div id="cert-nueva" class="hidden">
+      <div class="ps-pagehead">Nueva solicitud - Selección del certificado</div>
+      <div class="ps-body" style="max-width:720px;">
+        <div style="margin:10px 0;">Ingrese su programa académico y seleccione el certificado deseado...</div>
+
+        <div class="ps-panel">
+          <div class="ps-kv">
+            <span class="k">ID Alumno</span><span class="v" data-est="id"></span>
+            <span class="k">Nombre</span><span class="v" data-est="nombreCert"></span>
+            <span class="k">Documento principal</span><span class="v">COL &nbsp;&nbsp; CC &nbsp;&nbsp;&nbsp;&nbsp; <span data-est="doc"></span></span>
+            <span class="k">Correo preferido</span><span class="v">Campus &nbsp;&nbsp; <span data-est="correo"></span></span>
+          </div>
+        </div>
+
+        <div class="ps-box" style="max-width:500px;">
+          <div class="ps-box-h">Seleccione su programa académico</div>
+          <div class="ps-box-b">
+            <div class="ps-kv" style="grid-template-columns:140px 1fr;">
+              <span class="k">*Institución Académica</span>
+              <span class="v"><span class="ps-field-code">ECIJG</span>🔍 ESC. COLOMBIANA DE INGENIERIA</span>
+              <span class="k">*Programa Académico</span>
+              <span class="v"><span class="ps-field-code">IBIO</span>🔍 Pregrado &nbsp; 0 &nbsp; Ingeniería Biomédica</span>
+            </div>
+            <button class="ps-btn" style="margin-top:6px;" onclick="certConsultar()">Consultar certificados disponibles</button>
+          </div>
+        </div>
+
+        <div class="ps-msg" id="cert-nueva-msg"></div>
+
+        <div class="ps-wrap" id="cert-catalogo-wrap" style="max-width:500px;">
+          <div class="ps-gridbar split">
+            <span class="ps-gridtitle">Seleccione el certificado de su interés</span>
+            <span>Ver Todo &nbsp; Primero ◂ <strong>1-6 de 6</strong> ▸ Último</span>
+          </div>
+          <table class="ps-table">
+            <thead><tr><th></th><th>Categoría de certificado</th><th></th><th>ID Certificado</th><th></th><th>Detalle</th></tr></thead>
+            <tbody id="cert-catalogo-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="ps-btn-row">
+          <button class="ps-btn" onclick="certIrPeriodo()">Solicitar certificado</button>
+          <button class="ps-btn" onclick="certIrGestion()" style="padding:4px 40px;">Volver</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista 3: Nueva solicitud - Periodo académico -->
+    <div id="cert-periodo" class="hidden">
+      <div class="ps-pagehead">Nueva solicitud - Periodo académico</div>
+      <div class="ps-body" style="max-width:720px;">
+        <div style="margin:10px 0;">Seleccione el periodo académico que debe incluir el certificado. Solo aparecen los periodos cursados desde su ingreso (<span id="cert-inicio-label"></span>).</div>
+
+        <div class="ps-panel">
+          <div class="ps-kv">
+            <span class="k">ID Alumno</span><span class="v" data-est="id"></span>
+            <span class="k">Nombre</span><span class="v" data-est="nombreCert"></span>
+            <span class="k">Certificado</span><span class="v" id="cert-elegido"></span>
+          </div>
+        </div>
+
+        <div class="ps-msg" id="cert-periodo-msg"></div>
+
+        <div class="ps-box" style="max-width:560px;">
+          <div class="ps-box-h">Datos del certificado</div>
+          <div class="ps-box-b">
+            <div class="ps-form">
+              <label for="cert-sel-periodo">*Periodo académico</label>
+              <select id="cert-sel-periodo"></select>
+
+              <label for="cert-copias">*Número de copias</label>
+              <select id="cert-copias">
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              </select>
+
+              <label for="cert-dirigido">Dirigido a</label>
+              <input id="cert-dirigido" type="text" maxlength="80" placeholder="A quien interese" />
+            </div>
+          </div>
+        </div>
+
+        <div class="ps-btn-row">
+          <button class="ps-btn" onclick="certConfirmar()">Confirmar solicitud</button>
+          <button class="ps-btn" onclick="certIrNueva(true)" style="padding:4px 40px;">Volver</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /screen-certificados -->
+
+
+  <!-- ================================================
+       PANTALLA 8: FINANCIACIÓN DIRECTA (solo visual)
+       ================================================ -->
+  <div id="screen-financiacion" class="ps-screen">
+
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">💳 Financiación Directa</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="ps-pagehead">Formulario de Solicitud de Crédito</div>
+    <div class="ps-body">
+      <span class="fin-tab">Inicio</span>
+      <div class="fin-tabline"></div>
+
+      <div class="fin-data">
+        <span class="k">ID</span><span style="grid-column: span 5;"><span data-est="id"></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span data-est="nombre"></span></span>
+        <span class="k">Correo Escuela</span><span style="grid-column: span 5;" data-est="correo"></span>
+        <span class="k">Nro Solicitud</span><span>NEW</span>
+        <span class="k">Estado</span><span>En Curso</span>
+        <span class="k">Fecha Envío</span><span></span>
+      </div>
+
+      <div class="fin-text">
+        A continuación tiene dos opciones<br>
+        - Iniciar formulario de solicitud de crédito: Con el cual pueden ingresar los datos solicitados para el estudio de su crédito<br>
+        - Simulador: Con el cual puede descargar un EXCEL donde puede realizar diferentes validaciones de los datos de su crédito y determinar si desea continuar
+      </div>
+
+      <div class="fin-links">
+        <span class="ps-link inert">Iniciar Formulario de solicitud de Crédito</span>
+        <span class="ps-link inert">Simulador</span>
+      </div>
+    </div>
+  </div><!-- /screen-financiacion -->
+
+
+  <!-- ================================================
+       PANTALLA 9: MI HORARIO DE CLASES
+       (vacío hasta que haya materias inscritas: ver HORARIO_INSCRITO)
+       ================================================ -->
+  <div id="screen-horario" class="ps-screen">
+
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">🗓️ Mi Horario</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="ps-body" id="hor-top">
+      <div class="ps-subtitle" style="max-width:510px; font-size:.95rem;">Mi Horario de Clases</div>
+
+      <div class="hor-viewopt">
+        <span>Opción Visualización</span>
+        <label><input type="radio" name="hor-vista" value="listado" onchange="renderMiHorario()"> Vista Listado</label>
+        <label><input type="radio" name="hor-vista" value="semanal" onchange="renderMiHorario()" checked> Vista Horario Semanal</label>
+      </div>
+
+      <!-- Vista semanal -->
+      <div id="hor-semanal">
+        <div class="hor-weeknav">
+          <button class="ps-btn" onclick="horCambiarSemana(-1)">&lt;&lt; Semana Anterior</button>
+          <span class="hor-weeklabel" id="hor-weeklabel"></span>
+          <button class="ps-btn" onclick="horCambiarSemana(1)">Semana Sig&gt;&gt;</button>
+        </div>
+
+        <div class="hor-filters">
+          <span><label for="hor-fecha">Mostrar Semana</label><input type="date" id="hor-fecha"></span>
+          <span><label for="hor-ini">Hora Inicio</label><select id="hor-ini"></select></span>
+          <span><label for="hor-fin">Hora Fin</label><select id="hor-fin"></select></span>
+          <button class="ps-btn" onclick="horActualizar()">Actualizar Calendario</button>
+        </div>
+        <div class="ps-msg" id="hor-msg"></div>
+
+        <div class="ps-wrap hor-wrap">
+          <div class="ps-box-h">Horario</div>
+          <div id="hor-grid-host"></div>
+        </div>
+
+        <div class="hor-options">
+          <div class="ps-box-h">▾ Opciones Visualización</div>
+          <div class="hor-options-body">
+            <label><input type="checkbox" id="hor-ampm" checked> Mostrar AM/PM</label>
+            <label><input type="checkbox" class="hor-dia" value="1" checked> Lunes</label>
+            <label><input type="checkbox" class="hor-dia" value="4" checked> Jueves</label>
+            <span></span>
+            <label><input type="checkbox" id="hor-titulo"> Mostrar Título Clase</label>
+            <label><input type="checkbox" class="hor-dia" value="2" checked> Martes</label>
+            <label><input type="checkbox" class="hor-dia" value="5" checked> Viernes</label>
+            <label style="justify-self:start;"><input type="checkbox" class="hor-dia" value="7" checked> Domingo</label>
+            <label><input type="checkbox" id="hor-prof"> Mostrar Profesores</label>
+            <label><input type="checkbox" class="hor-dia" value="3" checked> Miércoles</label>
+            <label><input type="checkbox" class="hor-dia" value="6" checked> Sábado</label>
+            <button class="ps-btn" onclick="horActualizar()" style="justify-self:start;">Actualizar Calendario</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista listado -->
+      <div id="hor-listado" class="hidden">
+        <div class="ps-wrap" style="max-width:760px;">
+          <div class="ps-box-h">Clases Inscritas</div>
+          <table class="ps-table">
+            <thead><tr><th>Clase</th><th>Componente</th><th>N° Clase</th><th>Días y Horas</th><th>Salón</th><th>Profesor</th><th>Fechas Inicio/Fin</th></tr></thead>
+            <tbody id="hor-listado-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid #aaa; max-width:500px; margin-top:30px; padding-top:12px;">
+        <button class="ps-link" onclick="window.scrollTo(0,0)">⏶ Ir a Inicio</button>
+      </div>
+    </div>
+  </div><!-- /screen-horario -->
+
+
+  <!-- ================================================
+       PANTALLA 10: MI PERFIL – INFORMACIÓN DEMOGRÁFICA
+       (datos vacíos y foto incógnito)
+       ================================================ -->
+  <div id="screen-perfil" class="ps-screen">
+
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">✏️ Mi Perfil</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="ps-pagehead" id="perfil-titulo">Información Demográfica</div>
+
+    <div class="ps-body">
+      <div class="perfil-head">
+        <span class="ps-name" data-est="nombre" style="margin:0;"></span>
+        <span style="display:flex; align-items:center; gap:6px;">
+          <strong>Ir A</strong>
+          <select id="perfil-goto" aria-label="Ir a" style="min-width:170px; font-size:.75rem;">
+            <option value=""></option>
+            <option value="centro">Centro de Alumnado</option>
+            <option value="horario">Mi Horario</option>
+            <option value="certificados">Petición de Certificados</option>
+          </select>
+          <button class="ps-go" onclick="perfilGoto()" title="Ir">»</button>
+        </span>
+      </div>
+
+      <div class="perfil-tabs" role="tablist">
+        <button class="perfil-tab" data-tab="direcciones" onclick="perfilTab('direcciones')">Direcciones</button>
+        <button class="perfil-tab" data-tab="telefonos"   onclick="perfilTab('telefonos')">Teléfonos</button>
+        <button class="perfil-tab" data-tab="correos"     onclick="perfilTab('correos')">Direcciones de correo-E</button>
+        <button class="perfil-tab active" data-tab="demografica" onclick="perfilTab('demografica')">Información Demográfica</button>
+      </div>
+
+      <!-- Pestaña: Información Demográfica -->
+      <div class="perfil-panel" id="perfil-demografica">
+        <div class="ps-subtitle" style="max-width:518px;">Información Demográfica</div>
+
+        <div class="perfil-top">
+          <div class="ps-kv">
+            <span class="k">ID</span><span class="v"></span>
+            <span class="k">Género</span><span class="v"></span>
+            <span class="k">Fecha Nacimiento</span><span class="v"></span>
+            <span class="k">País Nacimiento</span><span class="v"></span>
+            <span class="k">Estado Nacim</span><span class="v"></span>
+            <span class="k">Estado Civil</span><span class="v"></span>
+            <span class="k">Servicio Militar</span><span class="v"></span>
+          </div>
+
+        </div>
+
+        <div class="perfil-sec">
+          <div class="ps-section-h">Número Documento Identidad</div>
+          <div class="perfil-cols">
+            <span class="h">País</span><span class="h">Tipo Doc Identidad</span><span class="h">Doc Identidad</span>
+            <span class="v"></span><span class="v"></span><span class="v"></span>
+          </div>
+        </div>
+
+        <div class="perfil-sec">
+          <div class="ps-section-h">Origen Étnico</div>
+          <div class="perfil-cols">
+            <span class="h">Grupo Étnico</span><span class="h">Descripción</span><span class="h">Principal</span>
+            <span class="v"></span><span class="v"></span><span class="v"></span>
+          </div>
+        </div>
+
+        <div class="perfil-sec">
+          <div class="ps-section-h">Información Nacionalidad</div>
+          <div class="perfil-cols">
+            <span class="h">Estado Nacionalidad</span><span class="h">País</span><span></span>
+            <span class="v"></span><span class="v"></span><span></span>
+          </div>
+        </div>
+
+        <div class="perfil-sec">
+          <div class="ps-section-h">Permiso Conducir</div>
+          <div class="perfil-cols">
+            <span class="h">Nº Permiso</span><span class="h">País</span><span class="h">Estado</span>
+            <span class="v"></span><span class="v"></span><span class="v"></span>
+          </div>
+        </div>
+
+        <div class="perfil-sec">
+          <div class="ps-section-h">Datos Visado o Permiso</div>
+          <div class="perfil-cols">
+            <span class="h">Tipo</span><span class="h">Visa/Permit</span><span class="h">País</span>
+            <span class="v"></span><span class="v"></span><span class="v"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pestaña: Direcciones -->
+      <div class="perfil-panel hidden" id="perfil-direcciones">
+        <div class="ps-subtitle" style="max-width:518px;">Direcciones</div>
+        <div class="perfil-sec">
+          <div class="perfil-cols" style="padding-top:6px;">
+            <span class="h">Tipo Dirección</span><span class="h">Dirección</span><span class="h">Fecha Efectiva</span>
+            <span class="v"></span><span class="v"></span><span class="v"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pestaña: Teléfonos -->
+      <div class="perfil-panel hidden" id="perfil-telefonos">
+        <div class="ps-subtitle" style="max-width:518px;">Teléfonos</div>
+        <div class="perfil-sec">
+          <div class="perfil-cols" style="padding-top:6px;">
+            <span class="h">Tipo Teléfono</span><span class="h">Teléfono</span><span class="h">Preferido</span>
+            <span class="v"></span><span class="v"></span><span class="v"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pestaña: Direcciones de correo-E -->
+      <div class="perfil-panel hidden" id="perfil-correos">
+        <div class="ps-subtitle" style="max-width:518px;">Direcciones de correo-E</div>
+        <div class="perfil-sec">
+          <div class="perfil-cols" style="padding-top:6px;">
+            <span class="h">Tipo Correo-E</span><span class="h">Dirección Correo-E</span><span class="h">Preferido</span>
+            <span class="v"></span><span class="v"></span><span class="v"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="perfil-nota">Si alguno de los datos no es correcto, contacte a la Oficina de Registro Académico</div>
+    </div>
+  </div><!-- /screen-perfil -->
+
+
+  <!-- ================================================
+       PANTALLA 11: GESTIÓN DE CLASES (View My Classes)
+       Solo "Mis Clases" está activo; el resto aún no.
+       ================================================ -->
+  <div id="screen-clases" class="ps-screen">
+
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">📅 Gestión de Clases</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="ps-pagehead">View My Classes</div>
+
+    <div class="clases-layout">
+      <nav class="clases-menu" aria-label="Gestión de clases">
+        <div class="clases-item active"><span class="ico">📅</span>Mis Clases</div>
+        <div class="clases-item"><span class="ico">🛒</span>Carrito de Compras</div>
+        <div class="clases-item"><span class="ico">🔍</span>Búsqueda e Inscripción Clases</div>
+        <div class="clases-item"><span class="ico">📕</span>Baja de Clases</div>
+        <div class="clases-item"><span class="ico">📝</span>Actualización de Clases</div>
+        <div class="clases-item"><span class="ico">⇄</span>Cambio de Clases</div>
+        <div class="clases-item"><span class="ico">📚</span>Búsqueda en Catálogo de Cursos</div>
+        <div class="clases-item"><span class="ico">📈</span>Inscribir p/Mis Cond Acad</div>
+        <div class="clases-item"><span class="ico">📋</span>Sol. Modificación Inscripción</div>
+      </nav>
+
+      <main class="clases-main" id="clases-main"></main>
+    </div>
+  </div><!-- /screen-clases -->
+
+
+  <!-- ================================================
+       PANTALLA 12: HISTORIAL DE CURSOS (Registros Académicos)
+       Se llena desde HISTORIAL.
+       ================================================ -->
+  <div id="screen-historial" class="ps-screen">
+
+    <div class="grades-topbar">
+      <span class="grades-topbar-title">🎓 Registros Académicos</span>
+      <div class="grades-topbar-actions">
+        <button class="btn-action btn-back"   onclick="showDashboard()">← Volver al inicio</button>
+        <button class="btn-action btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="ps-pagehead">Historial de Cursos</div>
+
+    <div class="clases-layout">
+      <nav class="clases-menu" aria-label="Registros académicos">
+        <div class="clases-item active"><span class="ico">📄</span>Historial de Cursos</div>
+      </nav>
+
+      <main class="clases-main">
+        <div class="hist-resumen">
+          <span>Promedio Acumulado: <strong id="hist-prom-acum"></strong></span>
+          <span>Créditos Aprobados: <strong id="hist-cr-ap"></strong></span>
+          <span>Créditos Homologados: <strong id="hist-cr-hom"></strong></span>
+          <button class="ps-link" onclick="verPromedioSemestre()" style="text-decoration:underline;">Ver promedio por semestre</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="hist-table">
+            <thead>
+              <tr><th>Curso</th><th>Descripción</th><th>Periodo</th><th class="num">Nota</th><th class="num">Créditos</th><th>Estado</th><th></th></tr>
+            </thead>
+            <tbody id="hist-tbody"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div><!-- /screen-historial -->
+
+
+  <!-- Ventana de detalle (certificados / servicios) -->
+  <div class="ps-modal" id="ps-modal" onclick="if (event.target === this) cerrarModal()">
+    <div class="ps-modal-card" role="dialog" aria-modal="true" aria-labelledby="ps-modal-title">
+      <div class="ps-box-h" id="ps-modal-title">Detalle</div>
+      <div class="ps-kv" id="ps-modal-body"></div>
+      <div class="ps-btn-row right" style="padding:0 14px 14px;">
+        <button class="ps-btn" onclick="cerrarModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================
        LÓGICA DE NAVEGACIÓN (JavaScript)
        ================================================ -->
   <script>
@@ -1158,11 +2303,21 @@
     const APP_PASS = 'Malaja191602$';
 
     /* ---------- Referencias a pantallas ---------- */
-    const screenLogin     = document.getElementById('screen-login');
-    const screenDashboard = document.getElementById('screen-dashboard');
-    const screenGrades    = document.getElementById('screen-grades');
-    const screenSemaforo  = document.getElementById('screen-semaforo');
-    const loginError      = document.getElementById('login-error');
+    const screenLogin = document.getElementById('screen-login');
+    const loginError  = document.getElementById('login-error');
+
+    /* Todas las pantallas de la app: solo una visible a la vez */
+    const SCREENS = [
+      'screen-login', 'screen-dashboard', 'screen-grades', 'screen-semaforo',
+      'screen-centro', 'screen-servicios', 'screen-certificados', 'screen-financiacion',
+      'screen-horario', 'screen-perfil', 'screen-clases', 'screen-historial'
+    ];
+
+    function showScreen(id) {
+      SCREENS.forEach(s => { document.getElementById(s).style.display = 'none'; });
+      document.getElementById(id).style.display = (id === 'screen-login') ? 'flex' : 'block';
+      window.scrollTo(0, 0);
+    }
 
     /* ---------- Función: intentar login ---------- */
     function handleLogin() {
@@ -1171,10 +2326,7 @@
 
       if (user === APP_USER && pass === APP_PASS) {
         loginError.classList.remove('visible');
-        screenLogin.style.display     = 'none';
-        screenDashboard.style.display = 'block';
-        screenGrades.style.display    = 'none';
-        screenSemaforo.style.display  = 'none';
+        showScreen('screen-dashboard');
       } else {
         /* Credenciales incorrectas: mostrar alerta */
         loginError.classList.add('visible');
@@ -1182,29 +2334,61 @@
       }
     }
 
-    /* ---------- Función: ir a la vista de calificaciones ---------- */
-    function showGrades() {
-      screenDashboard.style.display = 'none';
-      screenGrades.style.display    = 'block';
-      window.scrollTo(0, 0);
+    /* ---------- Navegación entre pantallas ---------- */
+    function showGrades()    { showScreen('screen-grades'); }
+    function showDashboard() { showScreen('screen-dashboard'); }
+    function showSemaforo()  { renderMalla(); showScreen('screen-semaforo'); }
+    function showCentro()    { renderHorario(); showScreen('screen-centro'); }
+    function showFinanciacion() { showScreen('screen-financiacion'); }
+    function showMiHorario() { renderMiHorario(); showScreen('screen-horario'); }
+    function showPerfil()    { perfilTab('demografica'); showScreen('screen-perfil'); }
+    function showClases()    { renderMisClases(); showScreen('screen-clases'); }
+    function showHistorial() { renderHistorial(); showScreen('screen-historial'); }
+
+    /* ---------- Gestión de Clases: "Mis Clases" usa HORARIO_INSCRITO ---------- */
+    function renderMisClases() {
+      const main = document.getElementById('clases-main');
+      if (!HORARIO_INSCRITO.length) {
+        main.innerHTML = '<p class="clases-empty">No está registrado en ninguna clase en este momento.</p>';
+        return;
+      }
+      const filas = [...HORARIO_INSCRITO]
+        .sort((a, b) => a.catalogo.localeCompare(b.catalogo) || a.dia - b.dia)
+        .map(c => `
+          <tr>
+            <td>${esc(c.catalogo)}<br><span style="color:#777;">${esc(c.titulo || '')}</span></td>
+            <td>${esc(c.componente)}</td><td>${esc(c.nro)}</td>
+            <td>${DIAS[c.dia - 1]} ${horaTexto(aMinutos(c.inicio), true)} - ${horaTexto(aMinutos(c.fin), true)}</td>
+            <td>${esc(c.salon || '')}</td><td>${esc(c.profesor || '')}</td>
+          </tr>`).join('');
+      main.innerHTML = `
+        <div class="ps-wrap" style="max-width:820px;">
+          <div class="ps-box-h">Mis Clases</div>
+          <table class="ps-table">
+            <thead><tr><th>Clase</th><th>Componente</th><th>N° Clase</th><th>Días y Horas</th><th>Salón</th><th>Profesor</th></tr></thead>
+            <tbody>${filas}</tbody>
+          </table>
+        </div>`;
     }
 
-    /* ---------- Función: volver al dashboard ---------- */
-    function showDashboard() {
-      screenGrades.style.display    = 'none';
-      screenSemaforo.style.display  = 'none';
-      screenDashboard.style.display = 'block';
-      window.scrollTo(0, 0);
+    /* ---------- Mi Perfil: pestañas e "Ir A" ---------- */
+    const PERFIL_TITULOS = {
+      direcciones: 'Direcciones', telefonos: 'Teléfonos',
+      correos: 'Direcciones de correo-E', demografica: 'Información Demográfica'
+    };
+    function perfilTab(tab) {
+      document.querySelectorAll('.perfil-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.perfil-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'perfil-' + tab));
+      document.getElementById('perfil-titulo').textContent = PERFIL_TITULOS[tab];
     }
-
-    /* ---------- Función: ir a la vista de semáforo ---------- */
-    function showSemaforo() {
-      screenDashboard.style.display = 'none';
-      screenGrades.style.display    = 'none';
-      screenSemaforo.style.display  = 'block';
-      renderMalla();
-      window.scrollTo(0, 0);
+    function perfilGoto() {
+      const v = document.getElementById('perfil-goto').value;
+      if (v === 'centro') showCentro();
+      else if (v === 'horario') showMiHorario();
+      else if (v === 'certificados') showCertificados();
     }
+    function showServicios() { svcIrLista(); showScreen('screen-servicios'); }
+    function showCertificados() { certIrGestion(); showScreen('screen-certificados'); }
 
     /* ---------- Función: cerrar sesión (vuelve al login) ---------- */
     function handleLogout() {
@@ -1212,22 +2396,185 @@
       document.getElementById('input-user').value = '';
       document.getElementById('input-pass').value = '';
       loginError.classList.remove('visible');
+      cerrarModal();
+      showScreen('screen-login');
+    }
 
-      /* Ocultar todas las pantallas internas y mostrar login */
-      screenDashboard.style.display = 'none';
-      screenGrades.style.display    = 'none';
-      screenSemaforo.style.display  = 'none';
-      screenLogin.style.display     = 'flex';
-      window.scrollTo(0, 0);
+    /* ================================================
+       BASE DE DATOS DE NOTAS (HISTORIAL)
+       ------------------------------------------------
+       Una fila por cada vez que se cursó (u homologó) una materia.
+         p:     periodo 'AAAA-S'
+         cod:   código del curso
+         n:     descripción
+         cr:    créditos
+         nota:  nota definitiva (0,0 – 5,0); aprueba con 3,0
+         malla: nombre exacto de la materia en MALLA (null si no está en la malla)
+         tr:    true = Transferido / homologado (no cuenta en promedios)
+       Las notas de 2026-1 son las definitivas de Calificaciones Parciales.
+       El semáforo, los promedios y el Historial de Cursos salen de aquí.
+       ================================================ */
+    const HISTORIAL = [
+      /* --- Homologadas al ingreso (Cursos de Fundamentación) --- */
+      { p: '2024-1', cod: 'FUND PREC', n: 'Precálculo',                         cr: 4, nota: 4.3, malla: 'Precálculo', tr: true },
+      { p: '2024-1', cod: 'FUND ANGE', n: 'Análisis Geométrico',                cr: 4, nota: 4.1, malla: 'Análisis Geométrico', tr: true },
+      { p: '2024-1', cod: 'FUND FUFI', n: 'Fundamentos de Física',              cr: 4, nota: 4.0, malla: 'Fundamentos de Física', tr: true },
+      { p: '2024-1', cod: 'FUND FBIO', n: 'Fundamentos de Biología',            cr: 4, nota: 4.5, malla: 'Fundamentos de Biología-r', tr: true },
+      { p: '2024-1', cod: 'FUND FQUI', n: 'Fundamentos de Química',             cr: 3, nota: 4.2, malla: 'Fundamentos de química - r', tr: true },
+      { p: '2024-1', cod: 'FUND CCBA', n: 'Competencia Comunicativa Básica',    cr: 3, nota: 4.6, malla: 'Competencia Comunicativa Básica-r', tr: true },
+      { p: '2024-1', cod: 'FUND FMAT', n: 'Fundamentos de Matemáticas',         cr: 4, nota: 4.4, malla: 'Fundamentos de Matemáticas', tr: true },
+
+      /* --- 2024-1 --- */
+      { p: '2024-1', cod: 'MATE ALLI',  n: 'Álgebra Lineal',                     cr: 3, nota: 4.6, malla: 'Álgebra lineal' },
+      { p: '2024-1', cod: 'MATE CDIF',  n: 'Cálculo Diferencial',                cr: 3, nota: 4.5, malla: 'Cálculo Diferencial_10' },
+      { p: '2024-1', cod: 'HUMANID CPIC', n: 'Constitución Política e Instr Cívica', cr: 2, nota: 4.9, malla: 'Constitución Política e Instru Civica-r' },
+      { p: '2024-1', cod: 'QUIM QGOR',  n: 'Química General y Orgánica',         cr: 4, nota: 4.4, malla: 'Química General y Orgánica-r' },
+      { p: '2024-1', cod: 'IBIO INBI',  n: 'Ingeniería Biomédica',               cr: 2, nota: 4.9, malla: 'Ingeniería Biomédica-r' },
+      { p: '2024-1', cod: 'IBIO EGR1',  n: 'Expresión Gráfica 1',                cr: 3, nota: 2.8, malla: 'Expresión Gráfica 1' },
+
+      /* --- 2024-2 --- */
+      { p: '2024-2', cod: 'BIOL BCMO',  n: 'Biología Celular y Molecular',       cr: 4, nota: 4.7, malla: 'Biología Celular y Molecular-r' },
+      { p: '2024-2', cod: 'QUIM BIOQ',  n: 'Bioquímica',                         cr: 4, nota: 4.5, malla: 'Bioquímica-r' },
+      { p: '2024-2', cod: 'MATE CINT',  n: 'Cálculo Integral',                   cr: 4, nota: 4.4, malla: 'Cálculo Integral_10' },
+      { p: '2024-2', cod: 'FISI FIMF',  n: 'Física Mecánica y de Fluidos',       cr: 4, nota: 4.6, malla: 'Física Mecánica y de Fluidos' },
+
+      /* --- 2025-1 --- */
+      { p: '2025-1', cod: 'HUMANID COMC', n: 'Competencia Comunicativa',         cr: 2, nota: 4.9, malla: 'Competencia Comunicativa-r' },
+      { p: '2025-1', cod: 'SIST ALPR',  n: 'Algoritmos y Programación de Computadores', cr: 3, nota: 4.7, malla: 'Algoritmos y programación computadores' },
+      { p: '2025-1', cod: 'MATE BIES',  n: 'Bioestadística',                     cr: 3, nota: 4.6, malla: 'Bioestadística' },
+      { p: '2025-1', cod: 'MATE CVEC',  n: 'Cálculo Vectorial',                  cr: 4, nota: 4.5, malla: 'Cálculo Vectorial_10' },
+      { p: '2025-1', cod: 'FISI FIEM',  n: 'Física del Electromagnetismo',       cr: 4, nota: 4.4, malla: 'Física del Electromagnetismo' },
+
+      /* --- 2025-2 --- */
+      { p: '2025-2', cod: 'IBIO MORF',  n: 'Morfofisiología',                    cr: 3, nota: 4.8, malla: 'Morfofisiología-r' },
+      { p: '2025-2', cod: 'IBIO BIEL',  n: 'Bioética y Legislación',             cr: 1, nota: 5.0, malla: 'Bioética y Legislación-r' },
+      { p: '2025-2', cod: 'IBIO BIF1R', n: 'Biofísica 1',                        cr: 3, nota: 2.7, malla: 'Biofísica 1-r' },
+      { p: '2025-2', cod: 'IBIO BINF',  n: 'Bioinformática',                     cr: 2, nota: 4.7, malla: 'Bioinformática-r' },
+      { p: '2025-2', cod: 'MATE EDIF',  n: 'Ecuaciones Diferenciales',           cr: 3, nota: 4.6, malla: 'Ecuaciones Diferenciales' },
+      { p: '2025-2', cod: 'HUMANID EHU1', n: 'Electiva Humanística 1',           cr: 3, nota: 4.9, malla: 'Eléctiva Humanística 1' },
+
+      /* --- 2026-1 (definitivas de Calificaciones Parciales; no modificar) --- */
+      { p: '2026-1', cod: 'IBIO BIF1R', n: 'Biofísica 1',                        cr: 3, nota: 3.8, malla: 'Biofísica 1-r' },
+      { p: '2026-1', cod: 'IBIO CIE1',  n: 'Circuitos Eléctricos 1',             cr: 3, nota: 3.6, malla: 'Circuitos Eléctricos 1' },
+      { p: '2026-1', cod: 'IBIO CYMOR', n: 'Cuerpo y Movimiento',                cr: 2, nota: 4.3, malla: null },
+      { p: '2026-1', cod: 'IBIO INME',  n: 'Informática Médica',                 cr: 3, nota: 4.2, malla: 'Informática Médica-r' },
+      { p: '2026-1', cod: 'IBIO EGR1',  n: 'Expresión Gráfica 1',                cr: 3, nota: 4.1, malla: 'Expresión Gráfica 1' },
+      { p: '2026-1', cod: 'IBIO IPRO',  n: 'Introducción a la Programación',     cr: 3, nota: 4.1, malla: null },
+
+      /* --- 2026-2 --- */
+      { p: '2026-2', cod: 'FISI FCOE',  n: 'Física de Calor, Ondas y Estr. Atómica', cr: 4, nota: 4.5, malla: 'Física de Calor, Ondas y Estr. Atómica' },
+      { p: '2026-2', cod: 'IBIO BIF2R', n: 'Biofísica 2',                        cr: 2, nota: 4.7, malla: 'Biofísica 2-r' },
+      { p: '2026-2', cod: 'ELEC EAN1',  n: 'Electrónica Análoga 1',              cr: 3, nota: 4.6, malla: 'Electrónica Análoga 1' },
+      { p: '2026-2', cod: 'ELEC LCIE',  n: 'Laboratorio Circuitos Eléctricos',   cr: 1, nota: 4.9, malla: 'Laboratorio Circuitos Eléctricos' },
+      { p: '2026-2', cod: 'ELEC LEA1',  n: 'Laboratorio Electrónica Análoga 1',  cr: 1, nota: 4.8, malla: 'Laboratorio Electrónica Análoga 1' },
+      { p: '2026-2', cod: 'IBIO SSBI',  n: 'Sistemas y Señales Biomédicos',      cr: 3, nota: 4.7, malla: 'Sistemas y Señales Biomédicos' },
+      { p: '2026-2', cod: 'ELEC SED1',  n: 'Sistemas Electrónicos Digitales 1',  cr: 3, nota: 4.6, malla: 'Sistemas electrónicos digitales 1' }
+    ];
+
+    /* Código de ciclo estilo campus: '2026-1' → '2610' */
+    const cicloCodigo = (p) => { const [y, s] = p.split('-'); return `${y.slice(2)}${s}0`; };
+    const ordenPeriodo = (p) => { const [y, s] = p.split('-').map(Number); return y * 10 + s; };
+    const coma = (n, dec) => n.toFixed(dec).replace('.', ',');
+
+    /* Estado de una materia de la malla según el historial */
+    function estadoMalla(c) {
+      if (c.comodin) return 'pendiente';
+      const intentos = HISTORIAL.filter(h => h.malla === c.n);
+      if (!intentos.length) return 'pendiente';
+      if (intentos.some(h => h.tr)) return 'homologado';
+      const aprobado = intentos.some(h => h.nota >= 3);
+      if (!aprobado) return 'reprobado';
+      return intentos.length > 1 ? 'aprobado2' : 'aprobado';
+    }
+    const cuentaComoAprobado = (e) => e === 'aprobado' || e === 'aprobado2' || e === 'homologado';
+
+    /* Promedios (ponderados por créditos; no incluyen homologadas) */
+    function calcularPromedios() {
+      const cursadas = HISTORIAL.filter(h => !h.tr);
+      const ponderado = (lista) => {
+        const cr = lista.reduce((s, h) => s + h.cr, 0);
+        return { cr, prom: cr ? lista.reduce((s, h) => s + h.nota * h.cr, 0) / cr : 0 };
+      };
+      const periodos = [...new Set(cursadas.map(h => h.p))].sort((a, b) => ordenPeriodo(a) - ordenPeriodo(b));
+
+      /* Por semestre + acumulado hasta ese semestre */
+      const porSemestre = periodos.map(p => {
+        const sem  = ponderado(cursadas.filter(h => h.p === p));
+        const acum = ponderado(cursadas.filter(h => ordenPeriodo(h.p) <= ordenPeriodo(p)));
+        const crAp = cursadas.filter(h => h.p === p && h.nota >= 3).reduce((s, h) => s + h.cr, 0);
+        return { p, cr: sem.cr, crAp, prom: sem.prom, acum: acum.prom };
+      });
+
+      /* Promedio de grado: solo la última vez que se cursó cada materia */
+      const ultimos = new Map();
+      cursadas.forEach(h => {
+        const prev = ultimos.get(h.cod);
+        if (!prev || ordenPeriodo(h.p) > ordenPeriodo(prev.p)) ultimos.set(h.cod, h);
+      });
+
+      return {
+        porSemestre,
+        acumulado: ponderado(cursadas).prom,
+        grado: ponderado([...ultimos.values()]).prom,
+        semestres: periodos.length,
+        ultimoPeriodo: periodos[periodos.length - 1],
+        crAprobados: cursadas.filter(h => h.nota >= 3).reduce((s, h) => s + h.cr, 0),
+        crHomologados: HISTORIAL.filter(h => h.tr).reduce((s, h) => s + h.cr, 0),
+        reprobados: cursadas.filter(h => h.nota < 3).length
+      };
+    }
+
+    /* Ventana "Ver promedio por semestre" */
+    function verPromedioSemestre() {
+      const r = calcularPromedios();
+      const filas = r.porSemestre.map(s => `
+        <tr>
+          <td>${cicloCodigo(s.p)} - ${periodoLabel(s.p)}</td>
+          <td class="num">${coma(s.cr, 2)}</td>
+          <td class="num">${coma(s.crAp, 2)}</td>
+          <td class="num">${coma(s.prom, 3)}</td>
+          <td class="num">${coma(s.acum, 3)}</td>
+        </tr>`).join('');
+      abrirModalHTML('Promedio por semestre', `
+        <table class="ps-table">
+          <thead><tr><th>Periodo</th><th class="num">Créditos Cursados</th><th class="num">Créditos Aprobados</th>
+            <th class="num">Promedio Semestre</th><th class="num">Promedio Acumulado</th></tr></thead>
+          <tbody>${filas}</tbody>
+        </table>
+        <p style="margin-top:10px; font-size:.72rem;">Promedio Acumulado: <b>${coma(r.acumulado, 3)}</b> &nbsp;·&nbsp;
+          Promedio de Grado: <b>${coma(r.grado, 5)}</b></p>`);
+    }
+
+    /* Pantalla "Historial de Cursos" */
+    function renderHistorial() {
+      const r = calcularPromedios();
+      document.getElementById('hist-prom-acum').textContent = coma(r.acumulado, 3);
+      document.getElementById('hist-cr-ap').textContent = coma(r.crAprobados, 2);
+      document.getElementById('hist-cr-hom').textContent = coma(r.crHomologados, 2);
+
+      const filas = [...HISTORIAL].sort((a, b) =>
+        ordenPeriodo(b.p) - ordenPeriodo(a.p) || (a.tr === b.tr ? a.cod.localeCompare(b.cod) : (a.tr ? 1 : -1)));
+      document.getElementById('hist-tbody').innerHTML = filas.map(h => `
+        <tr>
+          <td class="cod">${esc(h.cod)}</td>
+          <td>${esc(h.n)}</td>
+          <td>${periodoLabel(h.p)}</td>
+          <td class="num ${!h.tr && h.nota < 3 ? 'nota-low' : ''}">${coma(h.nota, 1)}</td>
+          <td class="num">${coma(h.cr, 2)}</td>
+          <td>${h.tr
+            ? '<span class="hist-estado"><span class="arrow">⟵</span>Transferido</span>'
+            : '<span class="hist-estado"><span class="dot">✓</span>Realizado</span>'}</td>
+          <td class="hist-chev">›</td>
+        </tr>`).join('');
     }
 
     /* ================================================
        DATOS DE LA MALLA (SEMÁFORO)
        ------------------------------------------------
-       Cada materia: { n: nombre, nivel: 'N'|'E'|'H'|'', cr: créditos, estado }
-       estado por defecto = 'aprobado' (verde). Estados válidos:
-       'aprobado' | 'reprobado' | 'pendiente' | 'matriculado'
-       Para el usuario de prueba TODAS van aprobadas (1ª vez).
+       Cada materia: { n: nombre, nivel: 'N'|'E'|'H'|'', cr: créditos }
+       El color de cada materia se calcula desde HISTORIAL (estadoMalla):
+       'aprobado' | 'aprobado2' (aprobada en 2ª vez) | 'homologado' |
+       'reprobado' | 'pendiente'. Los "Comodín" siempre van en blanco.
        ================================================ */
     const MALLA = [
       {
@@ -1235,19 +2582,19 @@
         cols: [
           [
             { n: 'Precálculo', nivel: 'E', cr: 4 },
-            { n: 'Comodín Precálculo', nivel: '', cr: 4, estado: 'pendiente', comodin: true },
+            { n: 'Comodín Precálculo', nivel: '', cr: 4, comodin: true },
             { n: 'Análisis Geométrico', nivel: 'E', cr: 4 },
-            { n: 'Comodín Análisis Geométrico', nivel: '', cr: 0, estado: 'pendiente', comodin: true },
+            { n: 'Comodín Análisis Geométrico', nivel: '', cr: 0, comodin: true },
             { n: 'Fundamentos de Física', nivel: '', cr: 4 },
-            { n: 'Comodín Fundamentos de Física', nivel: 'H', cr: 3, estado: 'pendiente', comodin: true },
+            { n: 'Comodín Fundamentos de Física', nivel: 'H', cr: 3, comodin: true },
             { n: 'Fundamentos de Biología-r', nivel: 'E', cr: 4 },
-            { n: 'Comodín Fundamentos de Biología-r', nivel: '', cr: 4, estado: 'pendiente', comodin: true },
+            { n: 'Comodín Fundamentos de Biología-r', nivel: '', cr: 4, comodin: true },
             { n: 'Fundamentos de química - r', nivel: 'E', cr: 3 },
-            { n: 'Comodín Fundamentos de química - r', nivel: '', cr: 3, estado: 'pendiente', comodin: true },
+            { n: 'Comodín Fundamentos de química - r', nivel: '', cr: 3, comodin: true },
             { n: 'Competencia Comunicativa Básica-r', nivel: 'E', cr: 3 },
-            { n: 'Comodín Competencia Comunicativa Básica', nivel: '', cr: 3, estado: 'pendiente', comodin: true },
+            { n: 'Comodín Competencia Comunicativa Básica', nivel: '', cr: 3, comodin: true },
             { n: 'Fundamentos de Matemáticas', nivel: 'E', cr: 4 },
-            { n: 'Comodín Fundamentos de Matemáticas', nivel: '', cr: 4, estado: 'pendiente', comodin: true }
+            { n: 'Comodín Fundamentos de Matemáticas', nivel: '', cr: 4, comodin: true }
           ]
         ]
       },
@@ -1258,7 +2605,7 @@
             { n: 'Álgebra lineal', nivel: 'N', cr: 3 },
             { n: 'Cálculo Diferencial_10', nivel: 'N', cr: 3 },
             { n: 'Constitución Política e Instru Civica-r', nivel: 'N', cr: 2 },
-            { n: 'Deporte dirigido', nivel: '', cr: 0, estado: 'pendiente' },
+            { n: 'Deporte dirigido', nivel: '', cr: 0 },
             { n: 'Expresión Gráfica 1', nivel: 'N', cr: 4 },
             { n: 'Ingeniería Biomédica-r', nivel: 'H', cr: 2 },
             { n: 'Química General y Orgánica-r', nivel: 'N', cr: 4 }
@@ -1281,40 +2628,40 @@
           [
             { n: 'Biofísica 1-r', nivel: 'N', cr: 3 },
             { n: 'Bioinformática-r', nivel: 'N', cr: 2 },
-            { n: 'Circuitos Eléctricos 1', nivel: 'N', cr: 3, estado: 'pendiente' },
+            { n: 'Circuitos Eléctricos 1', nivel: 'N', cr: 3 },
             { n: 'Ecuaciones Diferenciales', nivel: 'N', cr: 3 },
-            { n: 'Física de Calor, Ondas y Estr. Atómica', nivel: '', cr: 4, estado: 'pendiente' }
+            { n: 'Física de Calor, Ondas y Estr. Atómica', nivel: '', cr: 4 }
           ],
           [
-            { n: 'Biofísica 2-r', nivel: 'N', cr: 2, estado: 'pendiente' },
-            { n: 'Circuitos Eléctricos 2', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Electrónica Análoga 1', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Gestión y Admon de Empresas-r', nivel: '', cr: 2, estado: 'pendiente' },
-            { n: 'Laboratorio Circuitos Eléctricos', nivel: '', cr: 1, estado: 'pendiente' },
-            { n: 'Laboratorio Electrónica Análoga 1', nivel: '', cr: 1, estado: 'pendiente' },
-            { n: 'Sistemas electrónicos digitales 1', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Sistemas y Señales Biomédicos', nivel: '', cr: 3, estado: 'pendiente' }
+            { n: 'Biofísica 2-r', nivel: 'N', cr: 2 },
+            { n: 'Circuitos Eléctricos 2', nivel: '', cr: 3 },
+            { n: 'Electrónica Análoga 1', nivel: '', cr: 3 },
+            { n: 'Gestión y Admon de Empresas-r', nivel: '', cr: 2 },
+            { n: 'Laboratorio Circuitos Eléctricos', nivel: '', cr: 1 },
+            { n: 'Laboratorio Electrónica Análoga 1', nivel: '', cr: 1 },
+            { n: 'Sistemas electrónicos digitales 1', nivel: '', cr: 3 },
+            { n: 'Sistemas y Señales Biomédicos', nivel: '', cr: 3 }
           ],
           [
-            { n: 'Biomateriales', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Bioinstrumentación', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Electrónica Análoga 2', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Gestión de Mantenimiento Clínico Hospitalario -r', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Informática Médica-r', nivel: '', cr: 2, estado: 'pendiente' },
-            { n: 'Laboratorio Electrónica Análoga 2', nivel: '', cr: 1, estado: 'pendiente' },
-            { n: 'Sistemas electrónicos digitales 2', nivel: '', cr: 2, estado: 'pendiente' }
+            { n: 'Biomateriales', nivel: '', cr: 3 },
+            { n: 'Bioinstrumentación', nivel: '', cr: 3 },
+            { n: 'Electrónica Análoga 2', nivel: '', cr: 3 },
+            { n: 'Gestión de Mantenimiento Clínico Hospitalario -r', nivel: '', cr: 3 },
+            { n: 'Informática Médica-r', nivel: '', cr: 2 },
+            { n: 'Laboratorio Electrónica Análoga 2', nivel: '', cr: 1 },
+            { n: 'Sistemas electrónicos digitales 2', nivel: '', cr: 2 }
           ],
           [
-            { n: 'Biomecánica', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Electrónica de Potencia - Electrónica_10', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Ing. Clínica y Hospitalaria-r', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Microprocesadores e Interfaces_10', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Procesado de Señales e Imagenes Medicas', nivel: '', cr: 3, estado: 'pendiente' }
+            { n: 'Biomecánica', nivel: '', cr: 3 },
+            { n: 'Electrónica de Potencia - Electrónica_10', nivel: '', cr: 3 },
+            { n: 'Ing. Clínica y Hospitalaria-r', nivel: '', cr: 3 },
+            { n: 'Microprocesadores e Interfaces_10', nivel: '', cr: 3 },
+            { n: 'Procesado de Señales e Imagenes Medicas', nivel: '', cr: 3 }
           ],
           [
-            { n: 'Diseño Biomédico', nivel: '', cr: 4, estado: 'pendiente' },
-            { n: 'Metodología de la Investigación-r', nivel: '', cr: 2, estado: 'pendiente' },
-            { n: 'Sistemas de Control Digital Biomédico', nivel: '', cr: 3, estado: 'pendiente' }
+            { n: 'Diseño Biomédico', nivel: '', cr: 4 },
+            { n: 'Metodología de la Investigación-r', nivel: '', cr: 2 },
+            { n: 'Sistemas de Control Digital Biomédico', nivel: '', cr: 3 }
           ]
         ]
       },
@@ -1330,12 +2677,12 @@
         titulo: 'ELECTIVAS TÉCNICAS',
         cols: [
           [
-            { n: 'Electiva Programa 1-r', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Electiva Programa 2-r', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Electiva Programa 3-r', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Electiva Programa 4-r', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Electiva Programa 5-r', nivel: '', cr: 3, estado: 'pendiente' },
-            { n: 'Electiva Programa 6-r', nivel: '', cr: 3, estado: 'pendiente' }
+            { n: 'Electiva Programa 1-r', nivel: '', cr: 3 },
+            { n: 'Electiva Programa 2-r', nivel: '', cr: 3 },
+            { n: 'Electiva Programa 3-r', nivel: '', cr: 3 },
+            { n: 'Electiva Programa 4-r', nivel: '', cr: 3 },
+            { n: 'Electiva Programa 5-r', nivel: '', cr: 3 },
+            { n: 'Electiva Programa 6-r', nivel: '', cr: 3 }
           ]
         ]
       },
@@ -1343,7 +2690,7 @@
         titulo: 'TRABAJO DIRIGIDO O PASANTÍA',
         cols: [
           [
-            { n: 'Trabajo Dirigido o Pasantía-r', nivel: '', cr: 4, estado: 'pendiente' }
+            { n: 'Trabajo Dirigido o Pasantía-r', nivel: '', cr: 4 }
           ]
         ]
       }
@@ -1361,9 +2708,9 @@
         let ap = 0, pe = 0, re = 0, crAp = 0, crPe = 0, crRe = 0, tot = 0, crTot = 0;
         cols.forEach(col => col.forEach(c => {
           if (c.comodin) return;                 // los comodines no se cuentan
-          const e = c.estado || 'aprobado';
+          const e = estadoMalla(c);
           tot++; crTot += c.cr;
-          if (e === 'aprobado')       { ap++; crAp += c.cr; }
+          if (cuentaComoAprobado(e))  { ap++; crAp += c.cr; }
           else if (e === 'reprobado') { re++; crRe += c.cr; }
           else                        { pe++; crPe += c.cr; }   // pendiente / matriculado
         }));
@@ -1374,34 +2721,47 @@
       };
 
       const cardHTML = (c) => {
-        const estado = c.estado || 'aprobado';
+        const estado = estadoMalla(c);
         const nivel  = c.nivel ? c.nivel : '&nbsp;';
         return `
-          <div class="malla-card estado-${estado}" title="${c.n}">
-            <div class="malla-card-body">${c.n}</div>
-            <div class="malla-card-footer">
-              <span class="malla-nivel">${nivel}</span>
-              <span class="malla-cr">Créditos: ${c.cr}</span>
-              <span class="malla-info" title="Información">ⓘ</span>
+          <div class="malla-slot">
+            <div class="malla-card estado-${estado}" title="${esc(c.n)}">
+              <div class="malla-card-body">${esc(c.n)}</div>
+              <div class="malla-card-footer">
+                <span class="malla-nivel">${nivel}</span>
+                <span class="malla-cr">Créditos: ${c.cr}</span>
+              </div>
             </div>
+            <span class="malla-info" title="Información">i</span>
           </div>`;
       };
 
-      cont.innerHTML = MALLA.map(grupo => {
-        const s = calcStats(grupo.cols);
-        const stats = `Créditos: ${s.crTot} · Aprobados: ${s.crAp} · Pendientes: ${s.crPe}`
-                    + (s.re ? ` · Reprobados: ${s.crRe}` : '')
-                    + `  —  Cursos: ${s.tot} · Aprobados: ${s.ap} · Pendientes: ${s.pe}`
-                    + (s.re ? ` · Reprobados: ${s.re}` : '');
+      /* Un bloque por nivel: cada columna del plan es un nivel (Niv1, Niv2…);
+         los demás grupos (fundamentación, electivas…) son un bloque cada uno. */
+      const niveles = MALLA.flatMap(g => g.cols.length > 1
+        ? g.cols.map((col, i) => ({ titulo: `IBIO-Plan 1- Niv${i + 1}`, cursos: col }))
+        : [{ titulo: `IBIO-Plan 1- ${g.titulo}`, cursos: g.cols[0] }]);
+
+      cont.innerHTML = niveles.map(nv => {
+        const s = calcStats([nv.cursos]);
+        const filas = Math.max(1, Math.ceil(nv.cursos.length / 3));
         return `
-          <div class="malla-group">
-            <div class="malla-group-header">${grupo.titulo}</div>
-            <div class="malla-group-stats">${stats}</div>
-            <div class="malla-cols">
-              ${grupo.cols.map(col => `
-                <div class="malla-col">
-                  ${col.map(cardHTML).join('')}
-                </div>`).join('')}
+          <div class="nivel">
+            <div class="nivel-head">
+              <div class="nivel-title">${esc(nv.titulo)}</div>
+              <div class="nivel-stat">
+                <span>Créditos Requeridos:${s.crTot}</span>
+                <span>Créditos Aprobados:${s.crAp}</span>
+                <span>Créditos Pendientes:${s.crPe + s.crRe}</span>
+              </div>
+              <div class="nivel-stat">
+                <span>Cursos Nivel:${s.tot}</span>
+                <span>Cursos Aprobados:${s.ap}</span>
+                <span>Cursos Pendientes:${s.pe + s.re}</span>
+              </div>
+            </div>
+            <div class="nivel-cards" style="grid-template-rows: repeat(${filas}, 98px);">
+              ${nv.cursos.map(cardHTML).join('')}
             </div>
           </div>`;
       }).join('');
@@ -1414,8 +2774,592 @@
       set('st-cu-total', gTot);
       set('st-cu-ap',    gAp);
       set('st-cu-pe',    gPe);
-      set('st-cu-re',    gRe);
+
+      /* Promedios y ciclos desde HISTORIAL */
+      const r = calcularPromedios();
+      set('st-cu-re',      r.reprobados);
+      set('st-prom-acum',  coma(r.acumulado, 3));
+      set('st-prom-grado', coma(r.grado, 5));
+      set('st-sem-ultimo', r.semestres);
+      set('st-sem-cursar', r.semestres + 1);
+      set('st-ciclo-sit',  `${cicloCodigo(r.ultimoPeriodo)}   ${periodoLabel(r.ultimoPeriodo)}`);
+      set('st-ciclo-adm',  `${cicloCodigo(ESTUDIANTE.inicio)}   ${periodoLabel(ESTUDIANTE.inicio)}`);
+      const hoy = new Date();
+      const MESES_LARGOS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+      set('st-fecha', `${pad(hoy.getDate())} de ${MESES_LARGOS[hoy.getMonth()]} de ${hoy.getFullYear()}`);
     }
+
+    /* ================================================
+       DATOS DEL ESTUDIANTE (Escuela Colombiana de Ingeniería)
+       ------------------------------------------------
+       inicio / ultimo: primer y último periodo cursado (AAAA-S).
+       Los certificados solo ofrecen periodos dentro de ese rango.
+       ================================================ */
+    const ESTUDIANTE = {
+      id:           '1000102331',
+      nombre:       'LAURA DANIELA SANCHEZ ESCOBAR',
+      nombreCert:   'SANCHEZ ESCOBAR,LAURA DANIELA',
+      primerNombre: 'LAURA',
+      doc:          '1058352701',
+      correo:       'laura.sanchez-e@mail.escuelaing.edu.co',
+      inicio:       '2024-1',
+      ultimo:       '2026-2'
+    };
+
+    const INSTITUCION = 'ESC. COLOMBIANA DE INGENIERIA';
+
+    /* Ciclos abiertos para Solicitud de Servicios */
+    const CICLOS_SERVICIO = ['2027-1', '2026-2'];
+
+    /* Horario de la semana (clases del periodo actual) */
+    const HORARIO = [
+      { clase: 'IBIO BIF1R', comp: 'LEC', nro: '4303', horario: ['Lun 7:00AM - 9:00AM', 'E-301', 'Miérc 7:00AM - 8:30AM', 'E-301'] },
+      { clase: 'IBIO CIE1',  comp: 'LEC', nro: '5308', horario: ['Mart 10:00AM - 11:30AM', 'G-203', 'Jue 10:00AM - 11:30AM', 'G-203'] },
+      { clase: 'IBIO CYMOR', comp: 'LEC', nro: '4905', horario: ['V 2:30PM - 4:00PM', 'Coliseo'] },
+      { clase: 'IBIO INME',  comp: 'LEC', nro: '5025', horario: ['Miérc 1:00PM - 2:30PM', 'I2-103'] },
+      { clase: 'IBIO EGR1',  comp: 'LEC', nro: '5031', horario: ['Mart 4:00PM - 7:00PM', 'D-106'] },
+      { clase: 'IBIO IPRO',  comp: 'LEC', nro: '5725', horario: ['Lun 10:00AM - 11:30AM', 'C4-103', 'Jue 1:00PM - 2:30PM', 'B-201'] }
+    ];
+
+    /* Catálogo de servicios (Crear Solicitud) */
+    const SERVICIOS = [
+      { cat: 'Académicas', n: 'Acreditación' },
+      { cat: 'Financieras', n: 'Certificado de pago Dec Renta' },
+      { cat: 'Financieras', n: 'Dto Hermanos e Hijo Egresado' },
+      { cat: 'Financieras', n: 'Fondo de Solidaridad' },
+      { cat: 'Financieras', n: 'Formato Renovación Icetex' },
+      { cat: 'Financieras', n: 'Paz y Salvo Cartera Académica' },
+      { cat: 'Financieras', n: 'Reembolso Financiero' },
+      { cat: 'Financieras', n: 'Reembolso Reglamentario' },
+      { cat: 'Financieras', n: 'Registro Mínimo de Asignaturas' },
+      { cat: 'Financieras', n: 'Renovación Benefic ATENEA-FEST' },
+      { cat: 'Financieras', n: 'Renovación Beneficio JOU/JOE' }
+    ];
+
+    /* Catálogo de certificados */
+    const CERTIFICADOS = [
+      { cod: 'CONTPREG',   cat: 'CERT', catN: 'Notas-Contenidos programáticos', n: 'Contenidos Programáticos',
+        desc: 'Contenidos programáticos de las asignaturas cursadas en el periodo seleccionado.' },
+      { cod: 'NOTASPREG',  cat: 'CERT', catN: 'Notas-Contenidos programáticos', n: 'Certificado de notas',
+        desc: 'Calificaciones definitivas de las asignaturas cursadas en el periodo seleccionado.' },
+      { cod: 'CONDUPREG',  cat: 'CONS', catN: 'Constancias', n: 'Certificado de conducta',
+        desc: 'Certifica que el estudiante no registra sanciones disciplinarias.' },
+      { cod: 'CONSPREG',   cat: 'CONS', catN: 'Constancias', n: 'Constancia estudio pregrado',
+        desc: 'Constancia de que el estudiante estuvo matriculado en el periodo seleccionado.' },
+      { cod: 'CRT_GR_ICT', cat: 'CONS', catN: 'Constancias', n: 'Giros Adicionales ICETEX',
+        desc: 'Constancia para el trámite de giros adicionales ante el ICETEX.' },
+      { cod: 'MATRPREG',   cat: 'CONS', catN: 'Constancias', n: 'Valores de matrícula',
+        desc: 'Valores de matrícula liquidados en el periodo seleccionado.' }
+    ];
+    const certPorCodigo = (cod) => CERTIFICADOS.find(c => c.cod === cod);
+
+    /* Solicitudes de ejemplo ya realizadas (todas desde 2024-1) */
+    const CERT_SEMILLA = [
+      { id: '0000088412', cod: 'CONSPREG',  estado: 'Entregado',         fecha: '20/01/26  9:12:45AM', periodo: '2025-2', copias: 1, dirigido: 'A quien interese' },
+      { id: '0000079530', cod: 'NOTASPREG', estado: 'Entregado',         fecha: '14/08/25  3:40:18PM', periodo: '2025-1', copias: 1, dirigido: 'ICETEX' },
+      { id: '0000063377', cod: 'CONSPREG',  estado: 'Pendiente de pago', fecha: '22/07/24 11:05:02AM', periodo: '2024-1', copias: 1, dirigido: 'A quien interese' },
+      { id: '0000057804', cod: 'CONSPREG',  estado: 'Entregado',         fecha: '06/02/24  8:31:27AM', periodo: '2024-1', copias: 2, dirigido: 'EPS' }
+    ];
+
+    /* ---------- Utilidades ---------- */
+    const esc = (s) => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const pad = (n, len = 2) => String(n).padStart(len, '0');
+
+    function fechaCorta(d) {
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${pad(d.getFullYear() % 100)}`;
+    }
+    function fechaHora(d) {
+      let h = d.getHours();
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${fechaCorta(d)} ${pad(h)}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${ampm}`;
+    }
+
+    /* '2024-1' → '2024-Primer Periodo' */
+    function periodoLabel(p) {
+      const [y, s] = p.split('-');
+      return `${y}-${s === '1' ? 'Primer' : 'Segundo'} Periodo`;
+    }
+
+    /* Lista de periodos entre dos periodos (inclusive), p. ej. 2024-1 … 2026-1 */
+    function periodosEntre(desde, hasta) {
+      let [y, s] = desde.split('-').map(Number);
+      const [hy, hs] = hasta.split('-').map(Number);
+      const out = [];
+      while (y < hy || (y === hy && s <= hs)) {
+        out.push(`${y}-${s}`);
+        if (s === 1) { s = 2; } else { s = 1; y++; }
+      }
+      return out;
+    }
+
+    function setMsg(id, tipo, texto) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'ps-msg' + (tipo ? ' ' + tipo : '');
+      el.textContent = texto || '';
+    }
+
+    /* Mostrar solo una vista dentro de una pantalla */
+    function showView(ids, visible) {
+      ids.forEach(id => document.getElementById(id).classList.toggle('hidden', id !== visible));
+      window.scrollTo(0, 0);
+    }
+
+    /* Al hacer clic en una fila, marcar su radio */
+    function filaSeleccionable(tbody) {
+      tbody.querySelectorAll('tr.selectable').forEach(tr => {
+        tr.addEventListener('click', (e) => {
+          const r = tr.querySelector('input[type=radio]');
+          if (r && e.target.tagName !== 'BUTTON') r.checked = true;
+        });
+      });
+    }
+
+    /* ---------- Persistencia (se guarda en este navegador) ---------- */
+    const STORE_KEY = 'portalAcademico.solicitudes.v1';
+
+    function cargarDatos() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (d && Array.isArray(d.servicios) && Array.isArray(d.certificados)) return d;
+        }
+      } catch (e) { /* sin almacenamiento: se usan los datos de ejemplo */ }
+      return { servicios: [], certificados: CERT_SEMILLA.map(c => ({ ...c })) };
+    }
+
+    function guardarDatos() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(DATOS)); return true; }
+      catch (e) { return false; }
+    }
+
+    const DATOS = cargarDatos();
+
+    /* Rellenar los datos del estudiante en todas las pantallas */
+    function rellenarEstudiante() {
+      document.querySelectorAll('[data-est]').forEach(el => {
+        el.textContent = ESTUDIANTE[el.dataset.est] || '';
+      });
+    }
+
+    /* ================================================
+       CENTRO DE ALUMNADO
+       ================================================ */
+    function renderHorario() {
+      document.getElementById('centro-horario').innerHTML = HORARIO.map(h => `
+        <tr>
+          <td>📅</td><td>📝</td><td></td>
+          <td class="clase">${esc(h.clase)}<br>${esc(h.comp)} (${esc(h.nro)})</td>
+          <td>${h.horario.map(esc).join('<br>')}</td>
+        </tr>`).join('');
+    }
+
+    function centroGoto() {
+      const v = document.getElementById('centro-goto').value;
+      if (v === 'servicios') showServicios();
+      else if (v === 'certificados') showCertificados();
+    }
+
+    /* ================================================
+       SOLICITUD DE SERVICIOS
+       ================================================ */
+    const SVC_VIEWS = ['svc-lista', 'svc-ciclo', 'svc-crear'];
+    let svcCiclo = null;
+
+    function svcIrLista(msg) {
+      const tbody = document.getElementById('svc-tbody');
+      const lista = DATOS.servicios;
+      if (!lista.length) {
+        /* Igual que el portal: una fila vacía con No. Solicitud 0 */
+        tbody.innerHTML = `<tr><td>1</td><td></td><td></td><td>0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="c"><input type="checkbox" disabled></td></tr>`;
+        document.getElementById('svc-count').textContent = '1 de 1';
+      } else {
+        tbody.innerHTML = lista.map((s, i) => `
+          <tr>
+            <td>${i + 1}</td><td>${esc(s.grado)}</td><td>${esc(s.programa)}</td><td>${esc(s.no)}</td>
+            <td>${esc(s.servicio)}<br><span style="color:#777;">${esc(periodoLabel(s.ciclo))}</span></td>
+            <td>${esc(s.fecha)}</td><td>${esc(s.estado)}</td><td>${esc(s.fechaEstado)}</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="c"><input type="checkbox" aria-label="No encontré cita"></td>
+          </tr>`).join('');
+        document.getElementById('svc-count').textContent = `1-${lista.length} de ${lista.length}`;
+      }
+      setMsg('svc-msg', msg ? 'ok' : '', msg);
+      showView(SVC_VIEWS, 'svc-lista');
+    }
+
+    function svcIrCiclo() {
+      const tbody = document.getElementById('svc-ciclo-tbody');
+      tbody.innerHTML = CICLOS_SERVICIO.map(c => `
+        <tr class="selectable">
+          <td><input type="radio" name="svc-ciclo" value="${c}" ${c === svcCiclo ? 'checked' : ''} aria-label="${esc(periodoLabel(c))}"></td>
+          <td>${esc(periodoLabel(c))}</td><td>Pregrado</td><td>${INSTITUCION}</td>
+        </tr>`).join('');
+      filaSeleccionable(tbody);
+      setMsg('svc-ciclo-msg');
+      showView(SVC_VIEWS, 'svc-ciclo');
+    }
+
+    function svcIrServicios() {
+      const sel = document.querySelector('input[name="svc-ciclo"]:checked');
+      if (!sel) { setMsg('svc-ciclo-msg', 'error', 'Seleccione un ciclo para continuar.'); return; }
+      svcCiclo = sel.value;
+      document.getElementById('svc-ciclo-elegido').textContent = '— ' + periodoLabel(svcCiclo);
+
+      const tbody = document.getElementById('svc-servicios-tbody');
+      tbody.innerHTML = SERVICIOS.map((s, i) => `
+        <tr class="selectable">
+          <td><input type="radio" name="svc-servicio" value="${i}" aria-label="${esc(s.n)}"></td>
+          <td>${esc(s.cat)}</td><td>${esc(s.n)}</td><td class="num">0,00</td><td></td>
+        </tr>`).join('');
+      filaSeleccionable(tbody);
+      setMsg('svc-crear-msg');
+      showView(SVC_VIEWS, 'svc-crear');
+    }
+
+    function svcCrear() {
+      const sel = document.querySelector('input[name="svc-servicio"]:checked');
+      if (!sel) { setMsg('svc-crear-msg', 'error', 'Seleccione un servicio para continuar.'); return; }
+      const s = SERVICIOS[Number(sel.value)];
+      const ahora = new Date();
+      const ultimo = DATOS.servicios.reduce((m, x) => Math.max(m, Number(x.no)), 41870);
+      const nueva = {
+        no: String(ultimo + 1),
+        grado: 'Pregrado',
+        programa: 'IBIO',
+        servicio: s.n,
+        categoria: s.cat,
+        ciclo: svcCiclo,
+        fecha: fechaCorta(ahora),
+        estado: 'Abierta',
+        fechaEstado: fechaCorta(ahora)
+      };
+      DATOS.servicios.unshift(nueva);
+      guardarDatos();
+      svcCiclo = null;
+      svcIrLista(`Se creó la solicitud N° ${nueva.no}: ${s.n} (${periodoLabel(nueva.ciclo)}).`);
+    }
+
+    /* ================================================
+       GESTIÓN DE CERTIFICADOS
+       ================================================ */
+    const CERT_VIEWS = ['cert-gestion', 'cert-nueva', 'cert-periodo'];
+    let certElegido = null;
+
+    function certIrGestion(msg) {
+      const lista = DATOS.certificados;
+      const tbody = document.getElementById('cert-tbody');
+      tbody.innerHTML = lista.map((r, i) => {
+        const c = certPorCodigo(r.cod) || { catN: '', n: r.cod };
+        return `
+          <tr>
+            <td>${i + 1}</td><td>${esc(r.id)}</td><td>${esc(c.catN)}</td><td>${esc(c.n)}</td>
+            <td>${esc(r.estado)}</td><td>${esc(r.fecha)}</td>
+            <td><button class="ps-link" onclick="certDetalle('${esc(r.id)}')">Detalle</button></td>
+          </tr>`;
+      }).join('') || '<tr><td colspan="7">No hay solicitudes.</td></tr>';
+      document.getElementById('cert-count').textContent = lista.length ? `1-${lista.length} de ${lista.length}` : '0 de 0';
+      setMsg('cert-msg', msg ? 'ok' : '', msg);
+      showView(CERT_VIEWS, 'cert-gestion');
+    }
+
+    function certGoto() {
+      const v = document.getElementById('cert-goto').value;
+      if (v === 'centro') showCentro();
+      else if (v === 'servicios') showServicios();
+    }
+
+    function certGuardar() {
+      const ok = guardarDatos();
+      setMsg('cert-msg', ok ? 'ok' : 'error', ok ? 'Los cambios se han guardado.' : 'No fue posible guardar en este navegador.');
+    }
+
+    /* volviendo = true conserva el certificado ya elegido */
+    function certIrNueva(volviendo) {
+      if (!volviendo) certElegido = null;
+      const tbody = document.getElementById('cert-catalogo-tbody');
+      tbody.innerHTML = CERTIFICADOS.map(c => `
+        <tr class="selectable">
+          <td><input type="radio" name="cert-sel" value="${c.cod}" ${c.cod === certElegido ? 'checked' : ''} aria-label="${esc(c.n)}"></td>
+          <td>${c.cat}</td><td>${esc(c.catN)}</td><td>${c.cod}</td><td>${esc(c.n)}</td>
+          <td><button class="ps-link" onclick="certCatalogoDetalle('${c.cod}')">Detalle</button></td>
+        </tr>`).join('');
+      filaSeleccionable(tbody);
+      setMsg('cert-nueva-msg');
+      showView(CERT_VIEWS, 'cert-nueva');
+    }
+
+    function certConsultar() {
+      setMsg('cert-nueva-msg', 'ok', 'Certificados disponibles para Ingeniería Biomédica (IBIO): 6.');
+    }
+
+    function certIrPeriodo() {
+      const sel = document.querySelector('input[name="cert-sel"]:checked');
+      if (!sel) { setMsg('cert-nueva-msg', 'error', 'Seleccione el certificado de su interés.'); return; }
+      certElegido = sel.value;
+      const c = certPorCodigo(certElegido);
+      document.getElementById('cert-elegido').textContent = `${c.cod} — ${c.n}`;
+      document.getElementById('cert-inicio-label').textContent = periodoLabel(ESTUDIANTE.inicio);
+
+      /* Periodos desde el ingreso del estudiante hasta el último cursado (más reciente primero) */
+      const periodos = periodosEntre(ESTUDIANTE.inicio, ESTUDIANTE.ultimo).reverse();
+      const selP = document.getElementById('cert-sel-periodo');
+      selP.innerHTML =
+        `<option value="">Seleccione…</option>` +
+        `<option value="TODOS">Todos los periodos (${periodoLabel(ESTUDIANTE.inicio)} a ${periodoLabel(ESTUDIANTE.ultimo)})</option>` +
+        periodos.map(p => `<option value="${p}">${periodoLabel(p)}</option>`).join('');
+      document.getElementById('cert-copias').value = '1';
+      document.getElementById('cert-dirigido').value = '';
+      setMsg('cert-periodo-msg');
+      showView(CERT_VIEWS, 'cert-periodo');
+    }
+
+    function certConfirmar() {
+      const periodo = document.getElementById('cert-sel-periodo').value;
+      if (!periodo) { setMsg('cert-periodo-msg', 'error', 'Seleccione el periodo académico.'); return; }
+      const c = certPorCodigo(certElegido);
+      const ultimoId = DATOS.certificados.reduce((m, r) => Math.max(m, Number(r.id)), 88412);
+      const nueva = {
+        id: pad(ultimoId + 1, 10),
+        cod: c.cod,
+        estado: 'Pendiente de pago',
+        fecha: fechaHora(new Date()),
+        periodo,
+        copias: Number(document.getElementById('cert-copias').value),
+        dirigido: document.getElementById('cert-dirigido').value.trim() || 'A quien interese'
+      };
+      DATOS.certificados.unshift(nueva);
+      guardarDatos();
+      certElegido = null;
+      certIrGestion(`Se registró la solicitud ${nueva.id}: ${c.n}. Estado: Pendiente de pago.`);
+    }
+
+    const textoPeriodo = (p) => p === 'TODOS'
+      ? `Todos los periodos (${periodoLabel(ESTUDIANTE.inicio)} a ${periodoLabel(ESTUDIANTE.ultimo)})`
+      : periodoLabel(p);
+
+    function certDetalle(id) {
+      const r = DATOS.certificados.find(x => x.id === id);
+      if (!r) return;
+      const c = certPorCodigo(r.cod) || { n: r.cod, catN: '' };
+      abrirModal('Detalle de la solicitud', [
+        ['ID Petición', r.id],
+        ['Certificado', `${r.cod} — ${c.n}`],
+        ['Categoría', c.catN],
+        ['Periodo académico', r.periodo ? textoPeriodo(r.periodo) : '—'],
+        ['Copias', r.copias || 1],
+        ['Dirigido a', r.dirigido || 'A quien interese'],
+        ['Estado', r.estado],
+        ['Fecha y hora', r.fecha]
+      ]);
+    }
+
+    function certCatalogoDetalle(cod) {
+      const c = certPorCodigo(cod);
+      abrirModal('Detalle del certificado', [
+        ['ID Certificado', c.cod],
+        ['Nombre', c.n],
+        ['Categoría', `${c.cat} — ${c.catN}`],
+        ['Descripción', c.desc]
+      ]);
+    }
+
+    /* ---------- Ventana de detalle ---------- */
+    function abrirModal(titulo, filas) {
+      document.getElementById('ps-modal-title').textContent = titulo;
+      const body = document.getElementById('ps-modal-body');
+      body.className = 'ps-kv';
+      body.closest('.ps-modal-card').classList.remove('wide');
+      body.innerHTML = filas
+        .map(([k, v]) => `<span class="k">${esc(k)}</span><span class="v">${esc(v)}</span>`).join('');
+      document.getElementById('ps-modal').classList.add('open');
+    }
+    /* Variante con contenido HTML propio (tablas) */
+    function abrirModalHTML(titulo, html) {
+      document.getElementById('ps-modal-title').textContent = titulo;
+      const body = document.getElementById('ps-modal-body');
+      body.className = 'ps-modal-table';
+      body.closest('.ps-modal-card').classList.add('wide');
+      body.innerHTML = html;
+      document.getElementById('ps-modal').classList.add('open');
+    }
+    function cerrarModal() {
+      document.getElementById('ps-modal').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarModal(); });
+
+    /* ================================================
+       MI HORARIO DE CLASES
+       ------------------------------------------------
+       HORARIO_INSCRITO está vacío a propósito: aún no hay
+       materias inscritas. Cuando existan, agregue una entrada
+       por cada sesión semanal y el calendario las dibuja solo.
+
+       Formato de cada entrada:
+       {
+         dia: 1,                       // 1 = Lunes … 7 = Domingo
+         inicio: '07:00', fin: '08:30',// formato 24 h
+         catalogo: 'IBIO BIF1R',       // clase
+         titulo: 'Biofísica 1-r',
+         componente: 'LEC',            // LEC, LAB…
+         nro: '4303',                  // N° de clase
+         salon: 'E-301',
+         profesor: 'Por asignar',
+         desde: '2026-01-26',          // opcional: primer día de clases
+         hasta: '2026-05-30'           // opcional: último día de clases
+       }
+       ================================================ */
+    const HORARIO_INSCRITO = [];
+
+    const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+    const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const HOR_SLOT_PX = 31;        // alto de una hora en el calendario
+
+    /* Lunes de la semana que contiene la fecha d */
+    function lunesDe(d) {
+      const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+      return x;
+    }
+    const sumarDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const fechaDMY  = (d) => `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+    const fechaISO  = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const aMinutos  = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+
+    function horaTexto(min, ampm) {
+      const h = Math.floor(min / 60), m = min % 60;
+      if (!ampm) return `${pad(h)}:${pad(m)}`;
+      return `${h % 12 || 12}:${pad(m)}${h >= 12 ? 'PM' : 'AM'}`;
+    }
+
+    let horLunes = lunesDe(new Date());
+    let horIni = 8, horFin = 18;   // horas mostradas (8:00AM – 6:00PM)
+
+    /* Llenar selectores de hora una sola vez */
+    (function initHorarioControles() {
+      const opts = (sel) => Array.from({ length: 17 }, (_, i) => i + 6)
+        .map(h => `<option value="${h}" ${h === sel ? 'selected' : ''}>${horaTexto(h * 60, true)}</option>`).join('');
+      document.getElementById('hor-ini').innerHTML = opts(horIni);
+      document.getElementById('hor-fin').innerHTML = opts(horFin);
+      document.getElementById('hor-fecha').value = fechaISO(new Date());
+    })();
+
+    /* Clases que se dictan en la semana mostrada */
+    function clasesDeLaSemana() {
+      return HORARIO_INSCRITO.filter(c => {
+        const fecha = fechaISO(sumarDias(horLunes, c.dia - 1));
+        return (!c.desde || fecha >= c.desde) && (!c.hasta || fecha <= c.hasta);
+      });
+    }
+
+    function horCambiarSemana(delta) {
+      horLunes = sumarDias(horLunes, delta * 7);
+      document.getElementById('hor-fecha').value = fechaISO(horLunes);
+      renderMiHorario();
+    }
+
+    function horActualizar() {
+      const ini = Number(document.getElementById('hor-ini').value);
+      const fin = Number(document.getElementById('hor-fin').value);
+      if (fin <= ini) {
+        setMsg('hor-msg', 'error', 'La Hora Fin debe ser posterior a la Hora Inicio.');
+        return;
+      }
+      const f = document.getElementById('hor-fecha').value;
+      if (f) {
+        const [y, m, d] = f.split('-').map(Number);
+        horLunes = lunesDe(new Date(y, m - 1, d));
+      }
+      horIni = ini; horFin = fin;
+      renderMiHorario();
+    }
+
+    function renderMiHorario() {
+      setMsg('hor-msg');
+      const listado = document.querySelector('input[name="hor-vista"]:checked').value === 'listado';
+      document.getElementById('hor-semanal').classList.toggle('hidden', listado);
+      document.getElementById('hor-listado').classList.toggle('hidden', !listado);
+      if (listado) { renderHorarioListado(); return; }
+
+      const ampm   = document.getElementById('hor-ampm').checked;
+      const titulo = document.getElementById('hor-titulo').checked;
+      const prof   = document.getElementById('hor-prof').checked;
+      const dias   = [...document.querySelectorAll('.hor-dia:checked')].map(c => Number(c.value)).sort();
+      const hoyISO = fechaISO(new Date());
+
+      document.getElementById('hor-weeklabel').textContent =
+        `Semana de ${fechaDMY(horLunes)} - ${fechaDMY(sumarDias(horLunes, 6))}`;
+
+      const horas  = horFin - horIni;
+      const alto   = horas * HOR_SLOT_PX;
+      const clases = clasesDeLaSemana();
+
+      /* Encabezados */
+      let html = `<div class="hor-grid" style="grid-template-columns: 52px repeat(${dias.length}, minmax(64px, 1fr));">`;
+      html += `<div class="hor-head">Hora</div>`;
+      dias.forEach(d => {
+        const f = sumarDias(horLunes, d - 1);
+        html += `<div class="hor-head ${fechaISO(f) === hoyISO ? 'today' : ''}">${DIAS[d - 1]}<br>${f.getDate()} ${MESES[f.getMonth()]}</div>`;
+      });
+
+      /* Columna de horas */
+      html += `<div class="hor-hours" style="height:${alto}px;">`;
+      for (let h = horIni; h <= horFin; h++) {
+        /* la última etiqueta (Hora Fin) se apoya en el borde inferior */
+        const ultima = h === horFin ? 'transform:translateY(-100%);' : '';
+        html += `<span class="hor-hour-label" style="top:${(h - horIni) * HOR_SLOT_PX}px; ${ultima}">${horaTexto(h * 60, ampm)}</span>`;
+      }
+      html += `</div>`;
+
+      /* Columnas de días con sus clases */
+      dias.forEach(d => {
+        html += `<div class="hor-day" style="height:${alto}px; background-size:100% ${HOR_SLOT_PX / 2}px;">`;
+        clases.filter(c => c.dia === d).forEach(c => {
+          const ini = Math.max(aMinutos(c.inicio), horIni * 60);
+          const fin = Math.min(aMinutos(c.fin), horFin * 60);
+          if (fin <= ini) return;   // fuera del rango de horas mostrado
+          const top = (ini - horIni * 60) / 60 * HOR_SLOT_PX;
+          const h   = (fin - ini) / 60 * HOR_SLOT_PX;
+          html += `<div class="hor-block" style="top:${top}px; height:${h}px;" title="${esc(c.catalogo)} ${esc(c.titulo || '')}">
+              <strong>${esc(c.catalogo)}</strong> - ${esc(c.componente)} (${esc(c.nro)})<br>
+              ${titulo && c.titulo ? esc(c.titulo) + '<br>' : ''}
+              ${horaTexto(aMinutos(c.inicio), ampm)} - ${horaTexto(aMinutos(c.fin), ampm)}<br>
+              ${esc(c.salon || '')}
+              ${prof && c.profesor ? '<br>' + esc(c.profesor) : ''}
+            </div>`;
+        });
+        html += `</div>`;
+      });
+      html += `</div>`;
+
+      if (!HORARIO_INSCRITO.length) {
+        html += `<div class="hor-empty">No tiene materias inscritas. El horario aparecerá aquí cuando se inscriban.</div>`;
+      } else if (!clases.length) {
+        html += `<div class="hor-empty">No hay clases programadas en esta semana.</div>`;
+      }
+      document.getElementById('hor-grid-host').innerHTML = html;
+    }
+
+    function renderHorarioListado() {
+      const tbody = document.getElementById('hor-listado-tbody');
+      if (!HORARIO_INSCRITO.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="hor-empty">No tiene materias inscritas.</td></tr>`;
+        return;
+      }
+      const orden = [...HORARIO_INSCRITO].sort((a, b) => a.catalogo.localeCompare(b.catalogo) || a.dia - b.dia);
+      tbody.innerHTML = orden.map(c => `
+        <tr>
+          <td>${esc(c.catalogo)}<br><span style="color:#777;">${esc(c.titulo || '')}</span></td>
+          <td>${esc(c.componente)}</td><td>${esc(c.nro)}</td>
+          <td>${DIAS[c.dia - 1]} ${horaTexto(aMinutos(c.inicio), true)} - ${horaTexto(aMinutos(c.fin), true)}</td>
+          <td>${esc(c.salon || '')}</td><td>${esc(c.profesor || '')}</td>
+          <td>${(c.desde || c.hasta) ? `${esc(c.desde || '—')} / ${esc(c.hasta || '—')}` : ''}</td>
+        </tr>`).join('');
+    }
+
+    rellenarEstudiante();
 
     /* ---------- Permitir login con tecla Enter ---------- */
     document.addEventListener('keydown', function(e) {
