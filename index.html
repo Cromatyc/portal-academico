@@ -2671,6 +2671,7 @@
 
       /* --- 2025-2 --- */
       { p: '2025-2', cod: 'IBIO MORF',  n: 'Morfofisiología',                    cr: 3, nota: 4.2, malla: 'Morfofisiología-r' },
+      { p: '2025-2', cod: 'IBIO BIEL',  n: 'Bioética y Legislación',             cr: 1, nota: 4.2, malla: 'Bioética y Legislación-r' },
       { p: '2025-2', cod: 'IBIO BINF',  n: 'Bioinformática',                     cr: 2, nota: 4.4, malla: 'Bioinformática-r' },
       { p: '2025-2', cod: 'MATE EDIF',  n: 'Ecuaciones Diferenciales',           cr: 3, nota: 3.6, malla: 'Ecuaciones Diferenciales' },
       { p: '2025-2', cod: 'HUMANID EHU1', n: 'Electiva Humanística 1',           cr: 3, nota: 4.5, malla: 'Eléctiva Humanística 1' },
@@ -2687,8 +2688,6 @@
       /* --- 2026-2 (semestre terminado; también se muestra en Calificaciones Parciales)
              sec: sección · nro: N° de clase · comp: componente · parciales: notas de los 3 cortes
              La nota definitiva = 30 % corte 1 + 30 % corte 2 + 40 % corte 3, redondeada a un decimal. --- */
-      { p: '2026-2', cod: 'IBIO BIEL',  n: 'Bioética y Legislación',             cr: 1, nota: 4.2, malla: 'Bioética y Legislación-r',
-        sec: '80', nro: '6112', comp: 'Clase',       parciales: [4.2, 4.0, 4.4] },
       { p: '2026-2', cod: 'IBIO BIF2R', n: 'Biofísica 2',                        cr: 2, nota: 3.9, malla: 'Biofísica 2-r',
         sec: '80', nro: '6104', comp: 'Clase',       parciales: [3.8, 4.1, 3.9] },
       { p: '2026-2', cod: 'ELEC CIE2',  n: 'Circuitos Eléctricos 2',             cr: 3, nota: 3.7, malla: 'Circuitos Eléctricos 2',
@@ -3086,7 +3085,6 @@
 
     /* Horario de la semana (clases del periodo actual) */
     const HORARIO = [
-      { clase: 'IBIO BIEL',  comp: 'LEC', nro: '6112', horario: ['Miérc 7:00AM - 8:30AM', 'E-205'] },
       { clase: 'IBIO BIF2R', comp: 'LEC', nro: '6104', horario: ['Lun 7:00AM - 8:30AM', 'E-301'] },
       { clase: 'ELEC CIE2',  comp: 'LEC', nro: '6309', horario: ['Mart 10:00AM - 11:30AM', 'G-203', 'Jue 10:00AM - 11:30AM', 'G-203'] },
       { clase: 'ELEC EAN1',  comp: 'LEC', nro: '6321', horario: ['Lun 10:00AM - 11:30AM', 'C4-103', 'Miérc 10:00AM - 11:30AM', 'C4-103'] },
